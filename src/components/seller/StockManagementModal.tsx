@@ -96,7 +96,7 @@ const StockManagementModal = ({
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <AlertTriangle className="h-5 w-5 text-orange-600" />
+            <AlertTriangle className="h-5 w-5 text-accent" />
             Stock Management Center
           </DialogTitle>
         </DialogHeader>
@@ -104,11 +104,11 @@ const StockManagementModal = ({
         <div className="space-y-6">
           {/* Summary Stats */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <Card className="border-red-200">
+            <Card className="border-destructive/20">
               <CardContent className="p-4 text-center">
                 <div className="flex items-center justify-center gap-2 mb-2">
-                  <AlertTriangle className="h-5 w-5 text-red-600" />
-                  <span className="text-lg font-semibold text-red-600">
+                  <AlertTriangle className="h-5 w-5 text-destructive" />
+                  <span className="text-lg font-semibold text-destructive">
                     {lowStockItems.filter(item => getUrgencyLevel(item).level === 'critical').length}
                   </span>
                 </div>
@@ -116,11 +116,11 @@ const StockManagementModal = ({
               </CardContent>
             </Card>
             
-            <Card className="border-orange-200">
+            <Card className="border-accent/20">
               <CardContent className="p-4 text-center">
                 <div className="flex items-center justify-center gap-2 mb-2">
-                  <TrendingDown className="h-5 w-5 text-orange-600" />
-                  <span className="text-lg font-semibold text-orange-600">
+                  <TrendingDown className="h-5 w-5 text-accent" />
+                  <span className="text-lg font-semibold text-accent">
                     {lowStockItems.filter(item => getUrgencyLevel(item).level === 'warning').length}
                   </span>
                 </div>
@@ -131,7 +131,7 @@ const StockManagementModal = ({
             <Card>
               <CardContent className="p-4 text-center">
                 <div className="flex items-center justify-center gap-2 mb-2">
-                  <Package className="h-5 w-5 text-blue-600" />
+                  <Package className="h-5 w-5 text-primary" />
                   <span className="text-lg font-semibold">{lowStockItems.length}</span>
                 </div>
                 <p className="text-sm text-muted-foreground">Total Items</p>
@@ -270,7 +270,7 @@ const StockManagementModal = ({
                   </div>
                   
                   {autoReorderEnabled && (
-                    <div className="space-y-2 pl-4 border-l-2 border-gray-200">
+                    <div className="space-y-2 pl-4 border-l-2 border-muted">
                       <Label>Auto-Reorder Quantity</Label>
                       <Input
                         type="number"

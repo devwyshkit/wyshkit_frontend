@@ -48,28 +48,28 @@ const ExportReportModal = ({ isOpen, onClose, onExport }: ExportReportModalProps
       name: 'Sales Overview',
       description: 'Revenue, orders, and performance metrics',
       icon: TrendingUp,
-      color: 'text-green-600'
+      color: 'text-success'
     },
     {
       id: 'product-performance',
       name: 'Product Performance',
       description: 'Best selling products and inventory analysis',
       icon: Package,
-      color: 'text-blue-600'
+      color: 'text-primary'
     },
     {
       id: 'order-details',
       name: 'Order Details',
       description: 'Complete order history with customer info',
       icon: ShoppingBag,
-      color: 'text-purple-600'
+      color: 'text-secondary'
     },
     {
       id: 'financial-summary',
       name: 'Financial Summary',
       description: 'Payments, commissions, and profit analysis',
       icon: BarChart3,
-      color: 'text-orange-600'
+      color: 'text-accent'
     }
   ];
 
@@ -272,7 +272,7 @@ const ExportReportModal = ({ isOpen, onClose, onExport }: ExportReportModalProps
                     key={report.id}
                     className={`
                       border rounded-lg p-4 cursor-pointer transition-all hover:shadow-md
-                      ${isSelected ? 'border-primary bg-primary/5' : 'border-gray-200 hover:border-gray-300'}
+                      ${isSelected ? 'border-primary bg-primary/5' : 'border-muted hover:border-gray-300'}
                     `}
                     onClick={() => handleReportTypeToggle(report.id)}
                   >
@@ -360,7 +360,7 @@ const ExportReportModal = ({ isOpen, onClose, onExport }: ExportReportModalProps
           <Separator />
 
           {/* Export Summary */}
-          <div className="bg-gray-50 rounded-lg p-4">
+          <div className="bg-muted rounded-lg p-4">
             <h4 className="font-medium text-sm mb-2">Export Summary</h4>
             <div className="text-sm space-y-1 text-muted-foreground">
               <p>• Period: {filters.dateRange.from && filters.dateRange.to ? 

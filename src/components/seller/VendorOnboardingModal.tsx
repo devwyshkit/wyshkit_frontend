@@ -180,8 +180,8 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
                   <div className={`
                     w-12 h-12 rounded-full flex items-center justify-center border-2 transition-colors
                     ${isActive ? 'bg-primary border-primary text-primary-foreground' : 
-                      isCompleted ? 'bg-green-100 border-green-500 text-green-600' : 
-                      'bg-gray-100 border-gray-300 text-gray-500'}
+                      isCompleted ? 'bg-success/20 border-green-500 text-success' : 
+                      'bg-muted border-gray-300 text-muted-foreground'}
                   `}>
                     {isCompleted ? <CheckCircle className="h-6 w-6" /> : <StepIcon className="h-6 w-6" />}
                   </div>
@@ -227,7 +227,7 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
                           <span>Processing OCR...</span>
                         </div>
                       ) : documentData.gst ? (
-                        <div className="flex items-center justify-center gap-2 text-green-600">
+                        <div className="flex items-center justify-center gap-2 text-success">
                           <CheckCircle className="h-6 w-6" />
                           <span>GST Document Processed</span>
                         </div>
@@ -241,10 +241,10 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
                     </label>
                   </div>
                   {documentData.gst && (
-                    <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <div className="bg-success/10 border border-success/20 rounded-lg p-4">
                       <div className="flex items-center gap-2 mb-2">
-                        <CheckCircle className="h-4 w-4 text-green-600" />
-                        <span className="text-sm font-medium text-green-800">Auto-Extracted Information</span>
+                        <CheckCircle className="h-4 w-4 text-success" />
+                        <span className="text-sm font-medium text-success">Auto-Extracted Information</span>
                       </div>
                       <div className="text-sm space-y-1">
                         <p><strong>GST Number:</strong> {documentData.gst.number}</p>
@@ -268,7 +268,7 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
                     />
                     <label htmlFor="pan-upload" className="cursor-pointer">
                       {documentData.pan ? (
-                        <div className="flex items-center justify-center gap-2 text-green-600">
+                        <div className="flex items-center justify-center gap-2 text-success">
                           <CheckCircle className="h-6 w-6" />
                           <span>PAN Document Processed</span>
                         </div>
@@ -282,10 +282,10 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
                     </label>
                   </div>
                   {documentData.pan && (
-                    <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <div className="bg-success/10 border border-success/20 rounded-lg p-4">
                       <div className="flex items-center gap-2 mb-2">
-                        <CheckCircle className="h-4 w-4 text-green-600" />
-                        <span className="text-sm font-medium text-green-800">Auto-Extracted Information</span>
+                        <CheckCircle className="h-4 w-4 text-success" />
+                        <span className="text-sm font-medium text-success">Auto-Extracted Information</span>
                       </div>
                       <div className="text-sm space-y-1">
                         <p><strong>PAN Number:</strong> {documentData.pan.number}</p>
@@ -329,15 +329,15 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Card className="bg-green-50 border-green-200">
+                  <Card className="bg-success/10 border-success/20">
                     <CardContent className="p-4">
                       <div className="flex items-center gap-2 mb-3">
-                        <CheckCircle className="h-5 w-5 text-green-600" />
-                        <span className="font-medium text-green-800">GST Verification</span>
+                        <CheckCircle className="h-5 w-5 text-success" />
+                        <span className="font-medium text-success">GST Verification</span>
                       </div>
                       {documentData.gst && (
                         <div className="space-y-2 text-sm">
-                          <p><strong>Status:</strong> <Badge className="bg-green-100 text-green-800">Verified</Badge></p>
+                          <p><strong>Status:</strong> <Badge className="bg-success/20 text-success">Verified</Badge></p>
                           <p><strong>Business:</strong> {documentData.gst.businessName}</p>
                           <p><strong>GST Number:</strong> {documentData.gst.number}</p>
                         </div>
@@ -345,15 +345,15 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
                     </CardContent>
                   </Card>
                   
-                  <Card className="bg-blue-50 border-blue-200">
+                  <Card className="bg-primary/10 border-primary/20">
                     <CardContent className="p-4">
                       <div className="flex items-center gap-2 mb-3">
-                        <CheckCircle className="h-5 w-5 text-blue-600" />
-                        <span className="font-medium text-blue-800">PAN Verification</span>
+                        <CheckCircle className="h-5 w-5 text-primary" />
+                        <span className="font-medium text-primary">PAN Verification</span>
                       </div>
                       {documentData.pan && (
                         <div className="space-y-2 text-sm">
-                          <p><strong>Status:</strong> <Badge className="bg-blue-100 text-blue-800">Verified</Badge></p>
+                          <p><strong>Status:</strong> <Badge className="bg-primary/20 text-primary">Verified</Badge></p>
                           <p><strong>Name:</strong> {documentData.pan.name}</p>
                           <p><strong>PAN Number:</strong> {documentData.pan.number}</p>
                         </div>
@@ -362,12 +362,12 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
                   </Card>
                 </div>
                 
-                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                <div className="bg-warning/10 border border-warning/20 rounded-lg p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <AlertCircle className="h-4 w-4 text-yellow-600" />
-                    <span className="text-sm font-medium text-yellow-800">Auto-Fill Complete</span>
+                    <AlertCircle className="h-4 w-4 text-warning" />
+                    <span className="text-sm font-medium text-warning">Auto-Fill Complete</span>
                   </div>
-                  <p className="text-sm text-yellow-700">
+                  <p className="text-sm text-warning">
                     Your business details have been automatically populated from the uploaded documents. 
                     Please review and complete any missing information in the next step.
                   </p>
@@ -496,27 +496,27 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
                     <h4 className="font-medium">Document Verification</h4>
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center gap-2">
-                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <CheckCircle className="h-4 w-4 text-success" />
                         <span>GST Certificate Verified</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <CheckCircle className="h-4 w-4 text-success" />
                         <span>PAN Card Verified</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <CheckCircle className="h-4 w-4 text-success" />
                         <span>Shop Photo Uploaded</span>
                       </div>
                     </div>
                   </div>
                 </div>
                 
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <div className="bg-primary/10 border border-primary/20 rounded-lg p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <AlertCircle className="h-4 w-4 text-blue-600" />
-                    <span className="text-sm font-medium text-blue-800">What happens next?</span>
+                    <AlertCircle className="h-4 w-4 text-primary" />
+                    <span className="text-sm font-medium text-primary">What happens next?</span>
                   </div>
-                  <div className="text-sm text-blue-700 space-y-1">
+                  <div className="text-sm text-primary space-y-1">
                     <p>• Your application will be reviewed within 24 hours</p>
                     <p>• You'll receive an email confirmation once approved</p>
                     <p>• You can start adding products immediately after approval</p>

@@ -321,7 +321,7 @@ const KAMDashboardEnhanced = () => {
                         <p className="font-medium">{vendor.name}</p>
                         <p className="text-sm text-muted-foreground">{vendor.category}</p>
                         <div className="flex items-center gap-2">
-                          <Badge className="bg-green-100 text-green-800">
+                          <Badge className="bg-success/20 text-success">
                             {vendor.status}
                           </Badge>
                           <span className="text-xs text-muted-foreground">{vendor.lastContact}</span>

@@ -29,28 +29,28 @@ const UnifiedDashboard = () => {
   const stats = useMemo(() => {
     const baseStats = {
       customer: [
-        { id: 'orders', title: "Orders Placed", value: "12", change: "+3 this month", icon: ShoppingCart, color: "text-blue-600" },
-        { id: 'saved', title: "Saved Items", value: "8", change: "+2 this week", icon: Star, color: "text-yellow-600" },
-        { id: 'wishlist', title: "Wishlist Items", value: "24", change: "+5 this month", icon: Eye, color: "text-green-600" },
-        { id: 'reviews', title: "Reviews Written", value: "7", change: "+1 this week", icon: Star, color: "text-purple-600" }
+        { id: 'orders', title: "Orders Placed", value: "12", change: "+3 this month", icon: ShoppingCart, color: "text-primary" },
+        { id: 'saved', title: "Saved Items", value: "8", change: "+2 this week", icon: Star, color: "text-warning" },
+        { id: 'wishlist', title: "Wishlist Items", value: "24", change: "+5 this month", icon: Eye, color: "text-success" },
+        { id: 'reviews', title: "Reviews Written", value: "7", change: "+1 this week", icon: Star, color: "text-secondary" }
       ],
       seller: [
-        { id: 'products', title: "Active Products", value: "42", change: "+5 this week", icon: Package, color: "text-blue-600" },
-        { id: 'revenue', title: "Monthly Revenue", value: "₹1,24,567", change: "+12% this month", icon: DollarSign, color: "text-green-600" },
-        { id: 'rating', title: "Average Rating", value: "4.6", change: "+0.2 this month", icon: Star, color: "text-yellow-600" },
-        { id: 'orders', title: "Orders This Week", value: "89", change: "+23 from last week", icon: TrendingUp, color: "text-purple-600" }
+        { id: 'products', title: "Active Products", value: "42", change: "+5 this week", icon: Package, color: "text-primary" },
+        { id: 'revenue', title: "Monthly Revenue", value: "₹1,24,567", change: "+12% this month", icon: DollarSign, color: "text-success" },
+        { id: 'rating', title: "Average Rating", value: "4.6", change: "+0.2 this month", icon: Star, color: "text-warning" },
+        { id: 'orders', title: "Orders This Week", value: "89", change: "+23 from last week", icon: TrendingUp, color: "text-secondary" }
       ],
       admin: [
-        { id: 'users', title: "Total Users", value: "1,245", change: "+45 this week", icon: Users, color: "text-blue-600" },
-        { id: 'vendors', title: "Active Vendors", value: "89", change: "+3 this week", icon: Package, color: "text-green-600" },
-        { id: 'revenue', title: "Platform Revenue", value: "₹24,56,780", change: "+18% this month", icon: DollarSign, color: "text-yellow-600" },
-        { id: 'orders', title: "Total Orders", value: "2,567", change: "+156 today", icon: ShoppingCart, color: "text-purple-600" }
+        { id: 'users', title: "Total Users", value: "1,245", change: "+45 this week", icon: Users, color: "text-primary" },
+        { id: 'vendors', title: "Active Vendors", value: "89", change: "+3 this week", icon: Package, color: "text-success" },
+        { id: 'revenue', title: "Platform Revenue", value: "₹24,56,780", change: "+18% this month", icon: DollarSign, color: "text-warning" },
+        { id: 'orders', title: "Total Orders", value: "2,567", change: "+156 today", icon: ShoppingCart, color: "text-secondary" }
       ],
       kam: [
-        { id: 'accounts', title: "Managed Accounts", value: "12", change: "All active", icon: Users, color: "text-blue-600" },
-        { id: 'revenue', title: "Portfolio Value", value: "₹45,67,890", change: "+23% this quarter", icon: DollarSign, color: "text-green-600" },
-        { id: 'performance', title: "Avg Performance", value: "94%", change: "+2% this month", icon: TrendingUp, color: "text-yellow-600" },
-        { id: 'growth', title: "Growth Rate", value: "15%", change: "Above target", icon: Star, color: "text-purple-600" }
+        { id: 'accounts', title: "Managed Accounts", value: "12", change: "All active", icon: Users, color: "text-primary" },
+        { id: 'revenue', title: "Portfolio Value", value: "₹45,67,890", change: "+23% this quarter", icon: DollarSign, color: "text-success" },
+        { id: 'performance', title: "Avg Performance", value: "94%", change: "+2% this month", icon: TrendingUp, color: "text-warning" },
+        { id: 'growth', title: "Growth Rate", value: "15%", change: "Above target", icon: Star, color: "text-secondary" }
       ]
     };
     return baseStats[role] || baseStats.customer;

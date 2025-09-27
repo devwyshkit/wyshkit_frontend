@@ -47,11 +47,11 @@ const OrderCard = ({ order, onAction }: OrderCardProps) => {
         };
       case "in-progress":
         return { 
-          bg: "bg-purple-100", 
-          text: "text-purple-800", 
+          bg: "bg-secondary/20", 
+          text: "text-secondary", 
           label: "In Progress",
           icon: Clock,
-          color: "text-purple-600"
+          color: "text-secondary"
         };
       default:
         return { 

@@ -94,10 +94,10 @@ const PreviewUploader = ({ orderId, onUpload, onCancel }: PreviewUploaderProps) 
         <label className="text-sm font-medium">{label}</label>
         <div className="border-2 border-dashed border-border rounded-lg p-4 transition-colors hover:border-primary/50">
           {file ? (
-            <div className="flex items-center justify-between p-2 bg-green-50 rounded border">
+            <div className="flex items-center justify-between p-2 bg-success/10 rounded border">
               <div className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-green-600" />
-                <span className="text-sm text-green-800">{file.name}</span>
+                <Check className="h-4 w-4 text-success" />
+                <span className="text-sm text-success">{file.name}</span>
               </div>
               <Button
                 size="sm"
@@ -113,10 +113,10 @@ const PreviewUploader = ({ orderId, onUpload, onCancel }: PreviewUploaderProps) 
                 <Upload className="h-6 w-6 text-gray-400" />
                 <Camera className="h-6 w-6 text-gray-400" />
               </div>
-              <p className="text-sm text-gray-600 mb-2">
+              <p className="text-sm text-muted-foreground mb-2">
                 Drop image here or browse
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-muted-foreground">
                 JPG, PNG up to 10MB
               </p>
               <input

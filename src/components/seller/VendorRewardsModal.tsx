@@ -153,7 +153,7 @@ export const VendorRewardsModal: React.FC<VendorRewardsModalProps> = ({ isOpen, 
                       </div>
                       <div>
                         <p className="text-sm font-medium">ROI</p>
-                        <p className="text-lg font-semibold text-green-600">{campaign.roi}x</p>
+                        <p className="text-lg font-semibold text-success">{campaign.roi}x</p>
                       </div>
                     </div>
 
@@ -307,11 +307,11 @@ export const VendorRewardsModal: React.FC<VendorRewardsModalProps> = ({ isOpen, 
               <Card>
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3">
-                    <DollarSign className="h-8 w-8 text-green-500" />
+                    <DollarSign className="h-8 w-8 text-success" />
                     <div>
                       <p className="text-sm font-medium">Total Spent</p>
                       <p className="text-2xl font-bold">₹36,200</p>
-                      <p className="text-xs text-green-600">+12% this month</p>
+                      <p className="text-xs text-success">+12% this month</p>
                     </div>
                   </div>
                 </CardContent>
@@ -320,11 +320,11 @@ export const VendorRewardsModal: React.FC<VendorRewardsModalProps> = ({ isOpen, 
               <Card>
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3">
-                    <Target className="h-8 w-8 text-blue-500" />
+                    <Target className="h-8 w-8 text-primary" />
                     <div>
                       <p className="text-sm font-medium">Orders Generated</p>
                       <p className="text-2xl font-bold">245</p>
-                      <p className="text-xs text-green-600">+8% this month</p>
+                      <p className="text-xs text-success">+8% this month</p>
                     </div>
                   </div>
                 </CardContent>
@@ -333,11 +333,11 @@ export const VendorRewardsModal: React.FC<VendorRewardsModalProps> = ({ isOpen, 
               <Card>
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3">
-                    <TrendingUp className="h-8 w-8 text-purple-500" />
+                    <TrendingUp className="h-8 w-8 text-secondary" />
                     <div>
                       <p className="text-sm font-medium">Average ROI</p>
                       <p className="text-2xl font-bold">2.1x</p>
-                      <p className="text-xs text-green-600">+0.3x this month</p>
+                      <p className="text-xs text-success">+0.3x this month</p>
                     </div>
                   </div>
                 </CardContent>

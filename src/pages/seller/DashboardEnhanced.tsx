@@ -318,7 +318,7 @@ const DashboardEnhanced = () => {
                             className={
                               order.status === 'pending' 
                                 ? 'bg-warning/20 text-warning' 
-                                : 'bg-success/20 text-green-800'
+                                : 'bg-success/20 text-success'
                             }
                           >
                             {order.status}

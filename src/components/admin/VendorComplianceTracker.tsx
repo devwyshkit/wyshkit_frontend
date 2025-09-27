@@ -75,9 +75,9 @@ export const VendorComplianceTracker: React.FC = () => {
   const [selectedRisk, setSelectedRisk] = useState('all');
 
   const getComplianceColor = (score: number) => {
-    if (score >= 90) return 'text-green-600';
-    if (score >= 70) return 'text-yellow-600';
-    return 'text-red-600';
+    if (score >= 90) return 'text-success';
+    if (score >= 70) return 'text-warning';
+    return 'text-destructive';
   };
 
   const getRiskColor = (risk: string) => {
@@ -91,10 +91,10 @@ export const VendorComplianceTracker: React.FC = () => {
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'valid': return <CheckCircle className="h-4 w-4 text-green-500" />;
-      case 'expiring': return <Clock className="h-4 w-4 text-orange-500" />;
-      case 'expired': return <AlertTriangle className="h-4 w-4 text-red-500" />;
-      case 'pending': return <Clock className="h-4 w-4 text-blue-500" />;
+      case 'valid': return <CheckCircle className="h-4 w-4 text-success" />;
+      case 'expiring': return <Clock className="h-4 w-4 text-accent" />;
+      case 'expired': return <AlertTriangle className="h-4 w-4 text-destructive" />;
+      case 'pending': return <Clock className="h-4 w-4 text-primary" />;
       default: return <Shield className="h-4 w-4" />;
     }
   };
@@ -125,7 +125,7 @@ export const VendorComplianceTracker: React.FC = () => {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
-              <Shield className="h-8 w-8 text-blue-500" />
+              <Shield className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-sm font-medium">Avg Compliance</p>
                 <p className="text-2xl font-bold">{avgComplianceScore}%</p>
@@ -137,7 +137,7 @@ export const VendorComplianceTracker: React.FC = () => {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
-              <CheckCircle className="h-8 w-8 text-green-500" />
+              <CheckCircle className="h-8 w-8 text-success" />
               <div>
                 <p className="text-sm font-medium">Low Risk</p>
                 <p className="text-2xl font-bold">{riskBreakdown.low}</p>
@@ -149,7 +149,7 @@ export const VendorComplianceTracker: React.FC = () => {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
-              <Clock className="h-8 w-8 text-orange-500" />
+              <Clock className="h-8 w-8 text-accent" />
               <div>
                 <p className="text-sm font-medium">Medium Risk</p>
                 <p className="text-2xl font-bold">{riskBreakdown.medium}</p>
@@ -161,7 +161,7 @@ export const VendorComplianceTracker: React.FC = () => {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="h-8 w-8 text-red-500" />
+              <AlertTriangle className="h-8 w-8 text-destructive" />
               <div>
                 <p className="text-sm font-medium">High Risk</p>
                 <p className="text-2xl font-bold">{riskBreakdown.high}</p>

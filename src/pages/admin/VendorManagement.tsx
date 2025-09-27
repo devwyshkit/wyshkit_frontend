@@ -147,18 +147,18 @@ const AdminVendorManagement = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active': return 'bg-green-100 text-green-800';
-      case 'under_review': return 'bg-yellow-100 text-yellow-800';
-      case 'suspended': return 'bg-red-100 text-red-800';
-      case 'pending': return 'bg-blue-100 text-blue-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'active': return 'bg-success/20 text-success';
+      case 'under_review': return 'bg-warning/20 text-warning';
+      case 'suspended': return 'bg-destructive/20 text-destructive';
+      case 'pending': return 'bg-primary/20 text-primary';
+      default: return 'bg-muted text-muted-foreground';
     }
   };
 
   const getComplianceColor = (score: number) => {
-    if (score >= 90) return 'text-green-600';
-    if (score >= 75) return 'text-yellow-600';
-    return 'text-red-600';
+    if (score >= 90) return 'text-success';
+    if (score >= 75) return 'text-warning';
+    return 'text-destructive';
   };
 
   const filteredVendors = vendors.filter(vendor => {
@@ -180,10 +180,10 @@ const AdminVendorManagement = () => {
           <p className="text-muted-foreground">Oversee all platform vendors and assignments</p>
         </div>
         <div className="flex gap-2">
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className="bg-success/20 text-success">
             {activeVendors.length} active
           </Badge>
-          <Badge variant="secondary" className="bg-red-100 text-red-800">
+          <Badge variant="secondary" className="bg-destructive/20 text-destructive">
             {suspendedVendors.length} suspended
           </Badge>
         </div>
@@ -326,17 +326,17 @@ const AdminVendorManagement = () => {
                     <div className="w-full bg-muted rounded-full h-2">
                       <div 
                         className={`h-2 rounded-full ${
-                          vendor.compliance >= 90 ? 'bg-green-500' : 
-                          vendor.compliance >= 75 ? 'bg-yellow-500' : 'bg-red-500'
+                          vendor.compliance >= 90 ? 'bg-success' : 
+                          vendor.compliance >= 75 ? 'bg-warning' : 'bg-destructive'
                         }`}
                         style={{ width: `${vendor.compliance}%` }}
                       ></div>
                     </div>
                     <div className="flex items-center gap-2 text-sm">
                       {vendor.compliance >= 90 ? (
-                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <CheckCircle className="h-4 w-4 text-success" />
                       ) : (
-                        <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                        <AlertTriangle className="h-4 w-4 text-warning" />
                       )}
                       <span className="text-muted-foreground">
                         {vendor.compliance >= 90 ? 'Fully Compliant' : 

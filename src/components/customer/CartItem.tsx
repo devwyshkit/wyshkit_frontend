@@ -172,7 +172,7 @@ export const CartItem: React.FC<CartItemProps> = ({
                 <Heart 
                   className={cn(
                     "h-3 w-3",
-                    isWishlisted ? "fill-red-500 text-red-500" : "text-gray-400"
+                    isWishlisted ? "fill-red-500 text-destructive" : "text-gray-400"
                   )} 
                 />
               </Button>

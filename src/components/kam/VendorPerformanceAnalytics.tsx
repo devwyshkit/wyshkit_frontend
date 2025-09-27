@@ -86,10 +86,10 @@ export const VendorPerformanceAnalytics: React.FC = () => {
 
   const getTierColor = (tier: string) => {
     switch (tier) {
-      case 'gold': return 'text-yellow-600 bg-yellow-50 border-yellow-200';
-      case 'silver': return 'text-gray-600 bg-gray-50 border-gray-200';
-      case 'bronze': return 'text-orange-600 bg-orange-50 border-orange-200';
-      default: return 'text-gray-600 bg-gray-50 border-gray-200';
+      case 'gold': return 'text-warning bg-warning/10 border-warning/20';
+      case 'silver': return 'text-muted-foreground bg-muted border-muted';
+      case 'bronze': return 'text-accent bg-accent/10 border-accent/20';
+      default: return 'text-muted-foreground bg-muted border-muted';
     }
   };
 
@@ -104,14 +104,14 @@ export const VendorPerformanceAnalytics: React.FC = () => {
 
   const getTrendIcon = (value: number) => {
     return value > 0 ? (
-      <TrendingUp className="h-4 w-4 text-green-500" />
+      <TrendingUp className="h-4 w-4 text-success" />
     ) : (
-      <TrendingDown className="h-4 w-4 text-red-500" />
+      <TrendingDown className="h-4 w-4 text-destructive" />
     );
   };
 
   const getTrendColor = (value: number) => {
-    return value > 0 ? 'text-green-600' : 'text-red-600';
+    return value > 0 ? 'text-success' : 'text-destructive';
   };
 
   const filteredVendors = mockPerformanceData.filter(vendor =>
@@ -129,11 +129,11 @@ export const VendorPerformanceAnalytics: React.FC = () => {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
-              <ShoppingCart className="h-8 w-8 text-blue-500" />
+              <ShoppingCart className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-sm font-medium">Total Revenue</p>
                 <p className="text-2xl font-bold">₹{(totalRevenue / 100)?.toLocaleString() || 0}</p>
-                <p className="text-xs text-green-600">+12.5% vs last month</p>
+                <p className="text-xs text-success">+12.5% vs last month</p>
               </div>
             </div>
           </CardContent>
@@ -142,11 +142,11 @@ export const VendorPerformanceAnalytics: React.FC = () => {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
-              <Star className="h-8 w-8 text-yellow-500" />
+              <Star className="h-8 w-8 text-warning" />
               <div>
                 <p className="text-sm font-medium">Avg Rating</p>
                 <p className="text-2xl font-bold">{avgRating.toFixed(1)}</p>
-                <p className="text-xs text-green-600">+0.1 vs last month</p>
+                <p className="text-xs text-success">+0.1 vs last month</p>
               </div>
             </div>
           </CardContent>
@@ -155,11 +155,11 @@ export const VendorPerformanceAnalytics: React.FC = () => {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
-              <Target className="h-8 w-8 text-green-500" />
+              <Target className="h-8 w-8 text-success" />
               <div>
                 <p className="text-sm font-medium">Total Orders</p>
                 <p className="text-2xl font-bold">{totalOrders?.toLocaleString() || 0}</p>
-                <p className="text-xs text-green-600">+18.3% vs last month</p>
+                <p className="text-xs text-success">+18.3% vs last month</p>
               </div>
             </div>
           </CardContent>
@@ -168,11 +168,11 @@ export const VendorPerformanceAnalytics: React.FC = () => {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
-              <Users className="h-8 w-8 text-purple-500" />
+              <Users className="h-8 w-8 text-secondary" />
               <div>
                 <p className="text-sm font-medium">Active Vendors</p>
                 <p className="text-2xl font-bold">{filteredVendors.length}</p>
-                <p className="text-xs text-green-600">2 new this month</p>
+                <p className="text-xs text-success">2 new this month</p>
               </div>
             </div>
           </CardContent>

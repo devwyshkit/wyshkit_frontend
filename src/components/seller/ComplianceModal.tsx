@@ -94,10 +94,10 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({ isOpen, onClos
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'valid': return <CheckCircle className="h-4 w-4 text-green-500" />;
-      case 'expiring': return <AlertTriangle className="h-4 w-4 text-orange-500" />;
-      case 'expired': return <AlertTriangle className="h-4 w-4 text-red-500" />;
-      case 'pending': return <AlertTriangle className="h-4 w-4 text-blue-500" />;
+      case 'valid': return <CheckCircle className="h-4 w-4 text-success" />;
+      case 'expiring': return <AlertTriangle className="h-4 w-4 text-accent" />;
+      case 'expired': return <AlertTriangle className="h-4 w-4 text-destructive" />;
+      case 'pending': return <AlertTriangle className="h-4 w-4 text-primary" />;
       default: return <FileText className="h-4 w-4" />;
     }
   };
@@ -162,7 +162,7 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({ isOpen, onClos
               <Card>
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3">
-                    <Shield className="h-8 w-8 text-green-500" />
+                    <Shield className="h-8 w-8 text-success" />
                     <div>
                       <p className="text-sm font-medium">Compliance Score</p>
                       <p className="text-2xl font-bold">{calculateComplianceScore()}%</p>
@@ -175,7 +175,7 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({ isOpen, onClos
               <Card>
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3">
-                    <CheckCircle className="h-8 w-8 text-blue-500" />
+                    <CheckCircle className="h-8 w-8 text-primary" />
                     <div>
                       <p className="text-sm font-medium">Valid Certificates</p>
                       <p className="text-2xl font-bold">
@@ -189,7 +189,7 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({ isOpen, onClos
               <Card>
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3">
-                    <AlertTriangle className="h-8 w-8 text-orange-500" />
+                    <AlertTriangle className="h-8 w-8 text-accent" />
                     <div>
                       <p className="text-sm font-medium">Expiring Soon</p>
                       <p className="text-2xl font-bold">
@@ -425,7 +425,7 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({ isOpen, onClos
                     <div className="mt-2 space-y-1">
                       {uploadedFiles.map((file, index) => (
                         <div key={index} className="flex items-center gap-2 text-sm">
-                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <CheckCircle className="h-4 w-4 text-success" />
                           {file.name}
                         </div>
                       ))}

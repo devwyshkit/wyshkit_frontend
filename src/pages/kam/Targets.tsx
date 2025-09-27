@@ -83,10 +83,10 @@ const KAMTargets = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'on-track': return 'bg-green-100 text-green-800 border-green-200';
-      case 'at-risk': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'behind': return 'bg-red-100 text-red-800 border-red-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case 'on-track': return 'bg-success/20 text-success border-success/20';
+      case 'at-risk': return 'bg-warning/20 text-warning border-warning/20';
+      case 'behind': return 'bg-destructive/20 text-destructive border-destructive/20';
+      default: return 'bg-muted text-muted-foreground border-muted';
     }
   };
 
@@ -312,8 +312,8 @@ const KAMTargets = () => {
                         <Badge 
                           className={
                             item.status === 'exceeded' 
-                              ? 'bg-green-100 text-green-800' 
-                              : 'bg-red-100 text-red-800'
+                              ? 'bg-success/20 text-success' 
+                              : 'bg-destructive/20 text-destructive'
                           }
                         >
                           {item.status}

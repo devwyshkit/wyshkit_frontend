@@ -91,31 +91,31 @@ const KAMDisputes = () => {
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'urgent': return 'bg-red-100 text-red-800';
-      case 'high': return 'bg-orange-100 text-orange-800';
-      case 'medium': return 'bg-yellow-100 text-yellow-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'urgent': return 'bg-destructive/20 text-destructive';
+      case 'high': return 'bg-accent/20 text-accent';
+      case 'medium': return 'bg-warning/20 text-warning';
+      default: return 'bg-muted text-muted-foreground';
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'open': return 'bg-blue-100 text-blue-800';
-      case 'escalated': return 'bg-purple-100 text-purple-800';
-      case 'resolved': return 'bg-green-100 text-green-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'open': return 'bg-primary/20 text-primary';
+      case 'escalated': return 'bg-secondary/20 text-secondary';
+      case 'resolved': return 'bg-success/20 text-success';
+      default: return 'bg-muted text-muted-foreground';
     }
   };
 
   const getTimelineIcon = (type: string) => {
     switch (type) {
-      case 'created': return <AlertTriangle className="h-4 w-4 text-red-500" />;
-      case 'evidence': return <Upload className="h-4 w-4 text-blue-500" />;
-      case 'assigned': return <CheckCircle className="h-4 w-4 text-green-500" />;
-      case 'response': return <MessageSquare className="h-4 w-4 text-purple-500" />;
-      case 'escalated': return <ArrowUp className="h-4 w-4 text-orange-500" />;
-      case 'resolved': return <CheckCircle className="h-4 w-4 text-green-500" />;
-      default: return <Clock className="h-4 w-4 text-gray-500" />;
+      case 'created': return <AlertTriangle className="h-4 w-4 text-destructive" />;
+      case 'evidence': return <Upload className="h-4 w-4 text-primary" />;
+      case 'assigned': return <CheckCircle className="h-4 w-4 text-success" />;
+      case 'response': return <MessageSquare className="h-4 w-4 text-secondary" />;
+      case 'escalated': return <ArrowUp className="h-4 w-4 text-accent" />;
+      case 'resolved': return <CheckCircle className="h-4 w-4 text-success" />;
+      default: return <Clock className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
@@ -131,10 +131,10 @@ const KAMDisputes = () => {
           <p className="text-muted-foreground">Handle customer and vendor disputes</p>
         </div>
         <div className="flex gap-2">
-          <Badge variant="destructive" className="bg-red-100 text-red-800">
+          <Badge variant="destructive" className="bg-destructive/20 text-destructive">
             {activeDisputes.filter(d => d.priority === 'urgent').length} urgent
           </Badge>
-          <Badge variant="secondary" className="bg-orange-100 text-orange-800">
+          <Badge variant="secondary" className="bg-accent/20 text-accent">
             {activeDisputes.length} active
           </Badge>
         </div>
@@ -185,7 +185,7 @@ const KAMDisputes = () => {
                       {dispute.photos} photos
                     </span>
                     {dispute.vendorResponse && (
-                      <span className="text-green-600">Vendor responded</span>
+                      <span className="text-success">Vendor responded</span>
                     )}
                   </div>
                 </div>
@@ -208,7 +208,7 @@ const KAMDisputes = () => {
                           <div className="space-y-4">
                             <div>
                               <h4 className="font-medium mb-2">Customer Message</h4>
-                              <div className="p-3 bg-blue-50 rounded-lg">
+                              <div className="p-3 bg-primary/10 rounded-lg">
                                 <p className="text-sm">{dispute.customerMessage}</p>
                               </div>
                             </div>
@@ -216,7 +216,7 @@ const KAMDisputes = () => {
                             {dispute.vendorResponse && (
                               <div>
                                 <h4 className="font-medium mb-2">Vendor Response</h4>
-                                <div className="p-3 bg-green-50 rounded-lg">
+                                <div className="p-3 bg-success/10 rounded-lg">
                                   <p className="text-sm">{dispute.vendorResponse}</p>
                                 </div>
                               </div>
@@ -334,7 +334,7 @@ const KAMDisputes = () => {
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="p-3 bg-green-50 rounded-lg">
+                <div className="p-3 bg-success/10 rounded-lg">
                   <h4 className="font-medium text-sm mb-1">Resolution</h4>
                   <p className="text-sm text-muted-foreground">{dispute.resolution}</p>
                 </div>
@@ -352,19 +352,19 @@ const KAMDisputes = () => {
         <CardContent>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="text-center">
-              <div className="text-2xl font-bold text-green-600">8</div>
+              <div className="text-2xl font-bold text-success">8</div>
               <p className="text-sm text-muted-foreground">Resolved This Month</p>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600">1.2</div>
+              <div className="text-2xl font-bold text-primary">1.2</div>
               <p className="text-sm text-muted-foreground">Avg Days to Resolve</p>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-purple-600">95%</div>
+              <div className="text-2xl font-bold text-secondary">95%</div>
               <p className="text-sm text-muted-foreground">Customer Satisfaction</p>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-orange-600">2</div>
+              <div className="text-2xl font-bold text-accent">2</div>
               <p className="text-sm text-muted-foreground">Escalated to Admin</p>
             </div>
           </div>

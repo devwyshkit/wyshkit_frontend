@@ -279,7 +279,7 @@ export const GlobalSearch = ({
               variant="ghost"
               className={cn(
                 "h-8 w-8",
-                isVoiceActive && "bg-red-100 text-red-600"
+                isVoiceActive && "bg-destructive/20 text-destructive"
               )}
               onClick={handleVoiceSearch}
               aria-label="Voice search"
@@ -334,7 +334,7 @@ export const GlobalSearch = ({
                       </Badge>
                     )}
                     {suggestion.type === "trending" && (
-                      <Badge variant="outline" className="text-xs border-orange-200 text-orange-600">
+                      <Badge variant="outline" className="text-xs border-accent/20 text-accent">
                         Trending
                       </Badge>
                     )}

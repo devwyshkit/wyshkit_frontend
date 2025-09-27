@@ -87,7 +87,7 @@ const PlatformConfig = () => {
         </div>
         {unsavedChanges && (
           <div className="flex items-center gap-3">
-            <Badge variant="secondary" className="bg-orange-100 text-orange-800">
+            <Badge variant="secondary" className="bg-accent/20 text-accent">
               <AlertCircle className="h-3 w-3 mr-1" />
               Unsaved changes
             </Badge>

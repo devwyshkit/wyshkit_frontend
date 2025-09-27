@@ -50,7 +50,7 @@ const OrderFiltersModal = ({
   const orderStatuses = [
     { id: "new", label: "New Orders", color: "bg-info/10 text-info" },
     { id: "preview-needed", label: "Preview Needed", color: "bg-warning/10 text-warning" },
-    { id: "in-progress", label: "In Progress", color: "bg-purple-100 text-purple-800" },
+    { id: "in-progress", label: "In Progress", color: "bg-secondary/20 text-secondary" },
     { id: "completed", label: "Completed", color: "bg-success/10 text-success" },
     { id: "cancelled", label: "Cancelled", color: "bg-destructive/10 text-destructive" }
   ];

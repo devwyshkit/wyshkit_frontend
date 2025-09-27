@@ -65,10 +65,10 @@ const KAMAnalytics = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'excellent': return 'bg-green-100 text-green-800';
-      case 'good': return 'bg-blue-100 text-blue-800';
-      case 'attention': return 'bg-orange-100 text-orange-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'excellent': return 'bg-success/20 text-success';
+      case 'good': return 'bg-primary/20 text-primary';
+      case 'attention': return 'bg-accent/20 text-accent';
+      default: return 'bg-muted text-muted-foreground';
     }
   };
 
@@ -109,11 +109,11 @@ const KAMAnalytics = () => {
                 <span className="text-sm font-medium text-muted-foreground">{metric.label}</span>
                 <div className="flex items-center gap-1">
                   {metric.trend === 'up' ? (
-                    <TrendingUp className="h-4 w-4 text-green-600" />
+                    <TrendingUp className="h-4 w-4 text-success" />
                   ) : (
-                    <TrendingDown className="h-4 w-4 text-red-600" />
+                    <TrendingDown className="h-4 w-4 text-destructive" />
                   )}
-                  <span className={`text-xs ${metric.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
+                  <span className={`text-xs ${metric.trend === 'up' ? 'text-success' : 'text-destructive'}`}>
                     {metric.change}
                   </span>
                 </div>
@@ -197,7 +197,7 @@ const KAMAnalytics = () => {
                     <span>60% (3 / 5 target)</span>
                   </div>
                   <div className="w-full bg-muted rounded-full h-2">
-                    <div className="bg-blue-500 h-2 rounded-full" style={{ width: '60%' }}></div>
+                    <div className="bg-primary h-2 rounded-full" style={{ width: '60%' }}></div>
                   </div>
                 </div>
                 <div>
@@ -206,7 +206,7 @@ const KAMAnalytics = () => {
                     <span>92% (&lt; 2 day target)</span>
                   </div>
                   <div className="w-full bg-muted rounded-full h-2">
-                    <div className="bg-green-500 h-2 rounded-full" style={{ width: '92%' }}></div>
+                    <div className="bg-success h-2 rounded-full" style={{ width: '92%' }}></div>
                   </div>
                 </div>
               </div>
@@ -232,7 +232,7 @@ const KAMAnalytics = () => {
                       </div>
                       <div className="flex items-center gap-6 text-sm text-muted-foreground">
                         <span>Revenue: ₹{(vendor.revenue / 1000).toFixed(0)}K</span>
-                        <span className={`flex items-center gap-1 ${vendor.growth > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                        <span className={`flex items-center gap-1 ${vendor.growth > 0 ? 'text-success' : 'text-destructive'}`}>
                           {vendor.growth > 0 ? (
                             <TrendingUp className="h-4 w-4" />
                           ) : (
@@ -271,11 +271,11 @@ const KAMAnalytics = () => {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Customer Satisfaction</span>
-                    <span className="font-medium text-green-600">95%</span>
+                    <span className="font-medium text-success">95%</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Escalated to Admin</span>
-                    <span className="font-medium text-orange-600">2</span>
+                    <span className="font-medium text-accent">2</span>
                   </div>
                 </div>
               </CardContent>
@@ -336,12 +336,12 @@ const KAMAnalytics = () => {
                   <div className="grid grid-cols-2 gap-8 text-sm">
                     <div>
                       <p className="font-medium">Revenue Growth</p>
-                      <p className="text-2xl font-bold text-green-600">+23%</p>
+                      <p className="text-2xl font-bold text-success">+23%</p>
                       <p className="text-muted-foreground">vs last quarter</p>
                     </div>
                     <div>
                       <p className="font-medium">Vendor Efficiency</p>
-                      <p className="text-2xl font-bold text-blue-600">+18%</p>
+                      <p className="text-2xl font-bold text-primary">+18%</p>
                       <p className="text-muted-foreground">improvement</p>
                     </div>
                   </div>

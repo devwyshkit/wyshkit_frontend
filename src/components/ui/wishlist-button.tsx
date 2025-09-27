@@ -97,7 +97,7 @@ export const WishlistButton = ({
         className={cn(
           sizeClasses[size],
           "bg-background/90 backdrop-blur border shadow-sm transition-all duration-200",
-          isWishlisted && "bg-red-50 border-red-200",
+          isWishlisted && "bg-destructive/10 border-destructive/20",
           className
         )}
         onClick={handleToggle}

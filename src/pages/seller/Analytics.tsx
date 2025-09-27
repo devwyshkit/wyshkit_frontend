@@ -106,7 +106,7 @@ const Analytics = () => {
               <div className="flex items-start justify-between mb-2">
                 <metric.icon className={`h-5 w-5 ${metric.color}`} />
                 <Badge 
-                  className={metric.trend === "up" ? "bg-success/20 text-green-800" : "bg-red-100 text-red-800"}
+                  className={metric.trend === "up" ? "bg-success/20 text-success" : "bg-destructive/20 text-destructive"}
                 >
                   {metric.trend === "up" ? <TrendingUp className="h-3 w-3 mr-1" /> : <TrendingDown className="h-3 w-3 mr-1" />}
                   {metric.change}
@@ -128,7 +128,7 @@ const Analytics = () => {
           <CardTitle className="text-lg">Sales Trend (Last 30 Days)</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="h-64 bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 rounded-lg flex items-center justify-center border-2 border-dashed border-gray-200">
+          <div className="h-64 bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 rounded-lg flex items-center justify-center border-2 border-dashed border-muted">
             <div className="text-center">
               <TrendingUp className="h-16 w-16 mx-auto mb-4 text-muted-foreground opacity-50" />
               <p className="text-lg font-medium text-muted-foreground">Interactive Sales Chart</p>
@@ -210,7 +210,7 @@ const Analytics = () => {
                   <span>{metric.label}</span>
                   <span className="font-medium">{metric.value}%</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="w-full bg-muted rounded-full h-2">
                   <div 
                     className={`h-2 rounded-full ${metric.color}`} 
                     style={{ width: `${metric.value}%` }}

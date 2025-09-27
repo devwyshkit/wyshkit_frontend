@@ -199,7 +199,7 @@ const Account = () => {
                   value={gstNumber}
                   onChange={(e) => setGstNumber(e.target.value)}
                 />
-                <Badge className="bg-green-100 text-green-800">Verified</Badge>
+                <Badge className="bg-success/20 text-success">Verified</Badge>
               </div>
             </div>
             <div className="space-y-2">
@@ -210,7 +210,7 @@ const Account = () => {
                   value={panNumber}
                   onChange={(e) => setPanNumber(e.target.value)}
                 />
-                <Badge className="bg-green-100 text-green-800">Verified</Badge>
+                <Badge className="bg-success/20 text-success">Verified</Badge>
               </div>
             </div>
           </div>
@@ -221,7 +221,7 @@ const Account = () => {
               <div className="border rounded-lg p-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-medium text-sm">GST Certificate</span>
-                  <Badge className="bg-green-100 text-green-800">Verified</Badge>
+                  <Badge className="bg-success/20 text-success">Verified</Badge>
                 </div>
                 <p className="text-xs text-muted-foreground mb-2">PDF • 1.2 MB • Valid until Mar 2025</p>
                 <Button size="sm" variant="outline" onClick={() => handleDocumentUpload("GST Certificate")}>
@@ -231,7 +231,7 @@ const Account = () => {
               <div className="border rounded-lg p-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-medium text-sm">PAN Card</span>
-                  <Badge className="bg-green-100 text-green-800">Verified</Badge>
+                  <Badge className="bg-success/20 text-success">Verified</Badge>
                 </div>
                 <p className="text-xs text-muted-foreground mb-2">PDF • 0.8 MB • Permanent document</p>
                 <Button size="sm" variant="outline" onClick={() => handleDocumentUpload("PAN Card")}>
@@ -271,9 +271,9 @@ const Account = () => {
               />
             </div>
           </div>
-          <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-            <p className="text-sm font-medium text-blue-800">Weekly Payouts</p>
-            <p className="text-xs text-blue-600">Payments processed every Tuesday for the previous week's sales</p>
+          <div className="p-3 bg-primary/10 border border-primary/20 rounded-lg">
+            <p className="text-sm font-medium text-primary">Weekly Payouts</p>
+            <p className="text-xs text-primary">Payments processed every Tuesday for the previous week's sales</p>
           </div>
         </CardContent>
       </Card>
@@ -403,7 +403,7 @@ const Account = () => {
             </p>
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button variant="outline" className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50">
+                <Button variant="outline" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10">
                   <LogOut className="h-4 w-4 mr-2" />
                   Sign Out of Account
                 </Button>
@@ -417,7 +417,7 @@ const Account = () => {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
-                  <AlertDialogAction onClick={handleLogout} className="bg-red-600 hover:bg-red-700">
+                  <AlertDialogAction onClick={handleLogout} className="bg-destructive hover:bg-destructive">
                     Sign Out
                   </AlertDialogAction>
                 </AlertDialogFooter>

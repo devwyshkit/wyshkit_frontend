@@ -91,7 +91,7 @@ export const LiveChat = ({ className }: LiveChatProps) => {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-green-500 rounded-full" />
+              <div className="w-2 h-2 bg-success rounded-full" />
               <CardTitle className="text-sm">Live Support</CardTitle>
               <Badge variant="secondary" className="text-xs">Online</Badge>
             </div>

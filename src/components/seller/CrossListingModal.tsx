@@ -194,7 +194,7 @@ export const CrossListingModal: React.FC<CrossListingModalProps> = ({ isOpen, on
                       <div>
                         <h4 className="font-semibold flex items-center gap-2">
                           {brand.name}
-                          {brand.verified && <CheckCircle className="h-4 w-4 text-green-500" />}
+                          {brand.verified && <CheckCircle className="h-4 w-4 text-success" />}
                         </h4>
                         <p className="text-sm text-muted-foreground">{brand.category}</p>
                       </div>
@@ -253,7 +253,7 @@ export const CrossListingModal: React.FC<CrossListingModalProps> = ({ isOpen, on
                       <div className="mt-2 space-y-1">
                         {authDocuments.map((file, index) => (
                           <div key={index} className="flex items-center gap-2 text-sm">
-                            <CheckCircle className="h-4 w-4 text-green-500" />
+                            <CheckCircle className="h-4 w-4 text-success" />
                             {file.name}
                           </div>
                         ))}

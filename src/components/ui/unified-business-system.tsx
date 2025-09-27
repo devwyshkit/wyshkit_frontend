@@ -249,7 +249,7 @@ export const BusinessOrderCard = ({
 
           {amount && (
             <div className="flex items-center gap-1">
-              <DollarSign className="h-3 w-3 text-green-600" />
+              <DollarSign className="h-3 w-3 text-success" />
               <span className="text-sm font-semibold text-foreground">
                 ₹{amount.toLocaleString()}
               </span>
@@ -350,9 +350,9 @@ export const BusinessVendorCard = ({
               <h3 className="font-semibold text-sm text-foreground truncate">{name}</h3>
               <Badge className={cn(
                 "text-xs px-2 py-0.5",
-                status === 'active' && "bg-green-100 text-green-800 border-green-200",
-                status === 'inactive' && "bg-gray-100 text-gray-800 border-gray-200",
-                status === 'pending' && "bg-yellow-100 text-yellow-800 border-yellow-200"
+                status === 'active' && "bg-success/20 text-success border-success/20",
+                status === 'inactive' && "bg-muted text-muted-foreground border-muted",
+                status === 'pending' && "bg-warning/20 text-warning border-warning/20"
               )}>
                 {status}
               </Badge>

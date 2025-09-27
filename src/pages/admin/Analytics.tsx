@@ -99,7 +99,7 @@ const AdminAnalytics = () => {
   };
 
   const getTrendColor = (trend: string) => {
-    return trend === 'up' ? 'text-green-600' : 'text-red-600';
+    return trend === 'up' ? 'text-success' : 'text-destructive';
   };
 
   const getTrendIcon = (trend: string) => {
@@ -108,10 +108,10 @@ const AdminAnalytics = () => {
 
   const getAlertColor = (severity: string) => {
     switch (severity) {
-      case 'high': return 'bg-red-100 text-red-800';
-      case 'medium': return 'bg-orange-100 text-orange-800';
-      case 'low': return 'bg-yellow-100 text-yellow-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'high': return 'bg-destructive/20 text-destructive';
+      case 'medium': return 'bg-accent/20 text-accent';
+      case 'low': return 'bg-warning/20 text-warning';
+      default: return 'bg-muted text-muted-foreground';
     }
   };
 
@@ -219,7 +219,7 @@ const AdminAnalytics = () => {
                         </div>
                         <div className="flex items-center gap-2 mt-1">
                           <span className="text-sm text-muted-foreground">{category.revenue}</span>
-                          <span className="text-xs text-green-600">{category.growth}</span>
+                          <span className="text-xs text-success">{category.growth}</span>
                         </div>
                       </div>
                     </div>
@@ -251,7 +251,7 @@ const AdminAnalytics = () => {
                       <p className="font-medium">{vendor.revenue}</p>
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <span>{vendor.orders} orders</span>
-                        <span className="text-green-600">{vendor.growth}</span>
+                        <span className="text-success">{vendor.growth}</span>
                       </div>
                     </div>
                   </div>
@@ -266,7 +266,7 @@ const AdminAnalytics = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                  <CheckCircle className="h-5 w-5 text-success" />
                   <div>
                     <p className="text-2xl font-bold">{platformMetrics.vendorHealth.highPerformers}</p>
                     <p className="text-sm text-muted-foreground">High Performers</p>
@@ -277,7 +277,7 @@ const AdminAnalytics = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-blue-500" />
+                  <Users className="h-5 w-5 text-primary" />
                   <div>
                     <p className="text-2xl font-bold">{platformMetrics.vendorHealth.stable}</p>
                     <p className="text-sm text-muted-foreground">Stable Vendors</p>
@@ -288,7 +288,7 @@ const AdminAnalytics = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <AlertTriangle className="h-5 w-5 text-orange-500" />
+                  <AlertTriangle className="h-5 w-5 text-accent" />
                   <div>
                     <p className="text-2xl font-bold">{platformMetrics.vendorHealth.atRisk}</p>
                     <p className="text-sm text-muted-foreground">At Risk</p>
@@ -299,7 +299,7 @@ const AdminAnalytics = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Store className="h-5 w-5 text-purple-500" />
+                  <Store className="h-5 w-5 text-secondary" />
                   <div>
                     <p className="text-2xl font-bold">{platformMetrics.vendorHealth.newVendors}</p>
                     <p className="text-sm text-muted-foreground">New This Month</p>
@@ -317,7 +317,7 @@ const AdminAnalytics = () => {
               <CardContent className="space-y-4">
                 <div className="flex justify-between items-center">
                   <span className="text-sm">Churn Rate</span>
-                  <span className="font-medium text-orange-600">{platformMetrics.vendorHealth.churnRate}</span>
+                  <span className="font-medium text-accent">{platformMetrics.vendorHealth.churnRate}</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm">Avg Onboarding Time</span>
@@ -352,7 +352,7 @@ const AdminAnalytics = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Clock className="h-5 w-5 text-blue-500" />
+                  <Clock className="h-5 w-5 text-primary" />
                   <div>
                     <p className="text-2xl font-bold">{platformMetrics.kamPerformance.avgApprovalTime}</p>
                     <p className="text-sm text-muted-foreground">Avg Approval Time</p>
@@ -363,7 +363,7 @@ const AdminAnalytics = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                  <CheckCircle className="h-5 w-5 text-success" />
                   <div>
                     <p className="text-2xl font-bold">{platformMetrics.kamPerformance.disputeResolutionRate}</p>
                     <p className="text-sm text-muted-foreground">Resolution Rate</p>
@@ -374,7 +374,7 @@ const AdminAnalytics = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-purple-500" />
+                  <Users className="h-5 w-5 text-secondary" />
                   <div>
                     <p className="text-2xl font-bold">{platformMetrics.kamPerformance.vendorSatisfaction}</p>
                     <p className="text-sm text-muted-foreground">Vendor Satisfaction</p>
@@ -385,7 +385,7 @@ const AdminAnalytics = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5 text-orange-500" />
+                  <TrendingUp className="h-5 w-5 text-accent" />
                   <div>
                     <p className="text-2xl font-bold">{platformMetrics.kamPerformance.teamEfficiency}</p>
                     <p className="text-sm text-muted-foreground">Team Efficiency</p>
@@ -416,7 +416,7 @@ const AdminAnalytics = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-green-500" />
+                  <Users className="h-5 w-5 text-success" />
                   <div>
                     <p className="text-2xl font-bold">{platformMetrics.customerInsights.repeatCustomers}</p>
                     <p className="text-sm text-muted-foreground">Repeat Customers</p>
@@ -427,7 +427,7 @@ const AdminAnalytics = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <DollarSign className="h-5 w-5 text-blue-500" />
+                  <DollarSign className="h-5 w-5 text-primary" />
                   <div>
                     <p className="text-2xl font-bold">{platformMetrics.customerInsights.avgLifetimeValue}</p>
                     <p className="text-sm text-muted-foreground">Avg Lifetime Value</p>
@@ -438,7 +438,7 @@ const AdminAnalytics = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-purple-500" />
+                  <CheckCircle className="h-5 w-5 text-secondary" />
                   <div>
                     <p className="text-2xl font-bold">{platformMetrics.customerInsights.satisfactionScore}</p>
                     <p className="text-sm text-muted-foreground">Satisfaction Score</p>
@@ -449,7 +449,7 @@ const AdminAnalytics = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5 text-orange-500" />
+                  <TrendingUp className="h-5 w-5 text-accent" />
                   <div>
                     <p className="text-2xl font-bold">{platformMetrics.customerInsights.conversionRate}</p>
                     <p className="text-sm text-muted-foreground">Conversion Rate</p>
@@ -499,15 +499,15 @@ const AdminAnalytics = () => {
               <CardContent className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-sm">Next Quarter Revenue</span>
-                  <span className="font-medium text-green-600">₹3.2Cr (+25%)</span>
+                  <span className="font-medium text-success">₹3.2Cr (+25%)</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm">Vendor Growth</span>
-                  <span className="font-medium text-blue-600">+180 vendors</span>
+                  <span className="font-medium text-primary">+180 vendors</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm">Market Expansion</span>
-                  <span className="font-medium text-purple-600">3 new cities</span>
+                  <span className="font-medium text-secondary">3 new cities</span>
                 </div>
               </CardContent>
             </Card>
@@ -519,15 +519,15 @@ const AdminAnalytics = () => {
               <CardContent className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-sm">Seasonal Impact</span>
-                  <Badge className="bg-orange-100 text-orange-800">Medium</Badge>
+                  <Badge className="bg-accent/20 text-accent">Medium</Badge>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm">Competition</span>
-                  <Badge className="bg-yellow-100 text-yellow-800">Low</Badge>
+                  <Badge className="bg-warning/20 text-warning">Low</Badge>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm">Supply Chain</span>
-                  <Badge className="bg-green-100 text-green-800">Stable</Badge>
+                  <Badge className="bg-success/20 text-success">Stable</Badge>
                 </div>
               </CardContent>
             </Card>
@@ -548,7 +548,7 @@ const AdminAnalytics = () => {
             {recentAlerts.map((alert, index) => (
               <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
                 <div className="flex items-center gap-3">
-                  <AlertTriangle className="h-4 w-4 text-orange-500" />
+                  <AlertTriangle className="h-4 w-4 text-accent" />
                   <div>
                     <p className="text-sm font-medium">{alert.message}</p>
                     <p className="text-xs text-muted-foreground">{alert.time}</p>

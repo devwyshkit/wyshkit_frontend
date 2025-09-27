@@ -88,20 +88,20 @@ export const AnalyticsChart: React.FC<AnalyticsChartProps> = ({
 
   const getChangeIcon = (changeType?: string) => {
     if (changeType === 'increase') {
-      return <TrendingUp className="h-4 w-4 text-green-500" />;
+      return <TrendingUp className="h-4 w-4 text-success" />;
     } else if (changeType === 'decrease') {
-      return <TrendingDown className="h-4 w-4 text-red-500" />;
+      return <TrendingDown className="h-4 w-4 text-destructive" />;
     }
     return null;
   };
 
   const getChangeColor = (changeType?: string) => {
     if (changeType === 'increase') {
-      return 'text-green-600';
+      return 'text-success';
     } else if (changeType === 'decrease') {
-      return 'text-red-600';
+      return 'text-destructive';
     }
-    return 'text-gray-600';
+    return 'text-muted-foreground';
   };
 
   const renderChart = () => {

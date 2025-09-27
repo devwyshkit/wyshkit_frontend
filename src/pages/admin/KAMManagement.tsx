@@ -132,7 +132,7 @@ const AdminKAMManagement = () => {
       case 'excellent': return 'bg-success/20 text-success';
       case 'good': return 'bg-primary/20 text-primary';
       case 'needs_attention': return 'bg-warning/20 text-warning';
-      default: return 'bg-muted text-gray-800';
+      default: return 'bg-muted text-muted-foreground';
     }
   };
 

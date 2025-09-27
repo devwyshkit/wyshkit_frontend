@@ -83,7 +83,7 @@ export const SecurityAuditSummary = () => {
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Current User Status */}
-        <div className="p-4 bg-blue-50 rounded-lg">
+        <div className="p-4 bg-primary/10 rounded-lg">
           <h3 className="font-semibold mb-2">Current Authentication Status</h3>
           <div className="grid grid-cols-2 gap-4 text-sm">
             <div>

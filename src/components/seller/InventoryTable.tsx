@@ -132,9 +132,9 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
   const getStatusBadge = (status: string, stock: number, minStock: number) => {
     switch (status) {
       case 'in-stock':
-        return <Badge variant="default" className="bg-green-100 text-green-800">In Stock</Badge>;
+        return <Badge variant="default" className="bg-success/20 text-success">In Stock</Badge>;
       case 'low-stock':
-        return <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">Low Stock</Badge>;
+        return <Badge variant="secondary" className="bg-warning/20 text-warning">Low Stock</Badge>;
       case 'out-of-stock':
         return <Badge variant="destructive">Out of Stock</Badge>;
       case 'discontinued':
@@ -146,11 +146,11 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
 
   const getStockTrend = (stock: number, minStock: number) => {
     if (stock <= 0) {
-      return <AlertTriangle className="h-4 w-4 text-red-500" />;
+      return <AlertTriangle className="h-4 w-4 text-destructive" />;
     } else if (stock <= minStock) {
-      return <TrendingDown className="h-4 w-4 text-yellow-500" />;
+      return <TrendingDown className="h-4 w-4 text-warning" />;
     } else {
-      return <TrendingUp className="h-4 w-4 text-green-500" />;
+      return <TrendingUp className="h-4 w-4 text-success" />;
     }
   };
 
@@ -338,8 +338,8 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
                       {getStockTrend(item.stock, item.minStock)}
                       <span className={cn(
                         "font-medium",
-                        item.stock <= item.minStock ? "text-yellow-600" : 
-                        item.stock === 0 ? "text-red-600" : "text-green-600"
+                        item.stock <= item.minStock ? "text-warning" : 
+                        item.stock === 0 ? "text-destructive" : "text-success"
                       )}>
                         {item.stock}
                       </span>

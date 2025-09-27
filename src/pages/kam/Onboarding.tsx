@@ -71,10 +71,10 @@ const KAMOnboarding = () => {
 
   const getDocumentStatusColor = (status: string) => {
     switch (status) {
-      case 'verified': return 'text-green-600 bg-green-50';
-      case 'pending': return 'text-yellow-600 bg-yellow-50';
-      case 'address_mismatch': return 'text-red-600 bg-red-50';
-      default: return 'text-gray-600 bg-gray-50';
+      case 'verified': return 'text-success bg-success/10';
+      case 'pending': return 'text-warning bg-warning/10';
+      case 'address_mismatch': return 'text-destructive bg-destructive/10';
+      default: return 'text-muted-foreground bg-muted';
     }
   };
 
@@ -95,7 +95,7 @@ const KAMOnboarding = () => {
           <h1 className="text-2xl font-bold text-foreground">Vendor Onboarding</h1>
           <p className="text-muted-foreground">Review and approve new vendor applications</p>
         </div>
-        <Badge variant="secondary" className="bg-orange-100 text-orange-800">
+        <Badge variant="secondary" className="bg-accent/20 text-accent">
           {pendingApplications.length} pending
         </Badge>
       </div>

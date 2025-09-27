@@ -86,11 +86,11 @@ const KAMVendors = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'high-performer': return 'bg-green-100 text-green-800';
-      case 'at-risk': return 'bg-red-100 text-red-800';
-      case 'stable': return 'bg-blue-100 text-blue-800';
-      case 'new': return 'bg-purple-100 text-purple-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'high-performer': return 'bg-success/20 text-success';
+      case 'at-risk': return 'bg-destructive/20 text-destructive';
+      case 'stable': return 'bg-primary/20 text-primary';
+      case 'new': return 'bg-secondary/20 text-secondary';
+      default: return 'bg-muted text-muted-foreground';
     }
   };
 
@@ -124,7 +124,7 @@ const KAMVendors = () => {
       header: 'Rating',
       cell: ({ row }) => (
         <div className="flex items-center gap-1">
-          <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+          <Star className="h-4 w-4 fill-accent text-accent" />
           <span className="font-medium">{row.original.rating}</span>
         </div>
       ),
@@ -136,9 +136,9 @@ const KAMVendors = () => {
         <div className="flex items-center gap-1">
           <span className="font-medium">₹{(row.original.monthlySales / 1000).toFixed(0)}K</span>
           {row.original.trend === 'up' ? (
-            <TrendingUp className="h-4 w-4 text-green-600" />
+            <TrendingUp className="h-4 w-4 text-success" />
           ) : (
-            <TrendingDown className="h-4 w-4 text-red-600" />
+            <TrendingDown className="h-4 w-4 text-destructive" />
           )}
         </div>
       ),
@@ -322,19 +322,19 @@ const KAMVendors = () => {
         <CardContent>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="text-center">
-              <div className="text-2xl font-bold text-green-600">12</div>
+              <div className="text-2xl font-bold text-success">12</div>
               <p className="text-sm text-muted-foreground">High Performers</p>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600">28</div>
+              <div className="text-2xl font-bold text-primary">28</div>
               <p className="text-sm text-muted-foreground">Stable</p>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-red-600">5</div>
+              <div className="text-2xl font-bold text-destructive">5</div>
               <p className="text-sm text-muted-foreground">At Risk</p>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-purple-600">2</div>
+              <div className="text-2xl font-bold text-secondary">2</div>
               <p className="text-sm text-muted-foreground">New This Month</p>
             </div>
           </div>

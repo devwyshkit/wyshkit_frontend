@@ -283,7 +283,7 @@ const BulkEditModal = ({ isOpen, onClose, products, onBulkUpdate }: BulkEditModa
                           className={`text-xs ${
                             product.status === 'active' 
                               ? 'bg-success/10 text-success' 
-                              : 'bg-gray-100 text-gray-800'
+                              : 'bg-muted text-muted-foreground'
                           }`}
                         >
                           {product.status}

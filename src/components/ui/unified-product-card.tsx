@@ -402,7 +402,7 @@ export const UnifiedProductCard = ({
               <div className="flex items-center gap-1">
                 <Truck className="h-3 w-3" />
                 <span>{product.deliveryTime || product.delivery?.time || 'Standard'}</span>
-                {product.deliveryFee === 0 && <span className="text-green-600">• FREE</span>}
+                {product.deliveryFee === 0 && <span className="text-success">• FREE</span>}
               </div>
             </div>
           )}

@@ -69,7 +69,7 @@ export const PriceComparison = ({
 
       {/* Savings Information */}
       {savings > 0 && (
-        <p className="text-sm text-green-600 font-medium">
+        <p className="text-sm text-success font-medium">
           You save ₹{savings.toLocaleString()}
         </p>
       )}
@@ -77,7 +77,7 @@ export const PriceComparison = ({
       {/* Price Advantage */}
       {priceAdvantage > 0 && (
         <div className="flex items-center gap-2">
-          <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+          <Badge variant="outline" className="text-xs bg-success/10 text-success border-success/20">
             {priceAdvantage}% lower than market
           </Badge>
         </div>
@@ -92,8 +92,8 @@ export const PriceComparison = ({
               <>
                 <TrendIcon className={cn(
                   "h-3 w-3",
-                  priceHistory.trend === "down" ? "text-green-600" : 
-                  priceHistory.trend === "up" ? "text-red-500" : "text-gray-500"
+                  priceHistory.trend === "down" ? "text-success" : 
+                  priceHistory.trend === "up" ? "text-destructive" : "text-muted-foreground"
                 )} />
                 <span>
                   Price {priceHistory.trend === "down" ? "dropped" : priceHistory.trend === "up" ? "increased" : "stable"} by {priceHistory.percentage}% in {priceHistory.period}
@@ -130,8 +130,8 @@ export const PriceComparison = ({
                 </div>
                 <span className={cn(
                   "font-medium",
-                  vendor.price > currentPrice ? "text-red-500" : 
-                  vendor.price < currentPrice ? "text-green-600" : "text-foreground"
+                  vendor.price > currentPrice ? "text-destructive" : 
+                  vendor.price < currentPrice ? "text-success" : "text-foreground"
                 )}>
                   ₹{vendor.price.toLocaleString()}
                 </span>

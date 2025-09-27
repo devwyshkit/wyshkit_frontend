@@ -46,10 +46,10 @@ export const ProductPreview: React.FC<ProductPreviewProps> = ({
 
   const getStatusColor = () => {
     switch (status) {
-      case 'in-stock': return 'text-green-600';
-      case 'low-stock': return 'text-yellow-600';
-      case 'out-of-stock': return 'text-red-600';
-      default: return 'text-green-600';
+      case 'in-stock': return 'text-success';
+      case 'low-stock': return 'text-warning';
+      case 'out-of-stock': return 'text-destructive';
+      default: return 'text-success';
     }
   };
 
@@ -150,7 +150,7 @@ export const ProductPreview: React.FC<ProductPreviewProps> = ({
             >
               <Heart 
                 className={`h-4 w-4 ${
-                  isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-400'
+                  isWishlisted ? 'fill-red-500 text-destructive' : 'text-gray-400'
                 }`} 
               />
             </Button>

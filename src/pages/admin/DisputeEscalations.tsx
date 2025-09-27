@@ -124,10 +124,10 @@ const DisputeEscalations = () => {
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'high': return 'bg-red-100 text-red-800';
-      case 'medium': return 'bg-orange-100 text-orange-800';
-      case 'low': return 'bg-yellow-100 text-yellow-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'high': return 'bg-destructive/20 text-destructive';
+      case 'medium': return 'bg-accent/20 text-accent';
+      case 'low': return 'bg-warning/20 text-warning';
+      default: return 'bg-muted text-muted-foreground';
     }
   };
 
@@ -170,7 +170,7 @@ const DisputeEscalations = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-red-500" />
+              <AlertTriangle className="h-5 w-5 text-destructive" />
               <div>
                 <p className="text-2xl font-bold">3</p>
                 <p className="text-sm text-muted-foreground">Active Escalations</p>
@@ -181,7 +181,7 @@ const DisputeEscalations = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <DollarSign className="h-5 w-5 text-green-500" />
+              <DollarSign className="h-5 w-5 text-success" />
               <div>
                 <p className="text-2xl font-bold">₹2.55L</p>
                 <p className="text-sm text-muted-foreground">Total Value</p>
@@ -192,7 +192,7 @@ const DisputeEscalations = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <Clock className="h-5 w-5 text-orange-500" />
+              <Clock className="h-5 w-5 text-accent" />
               <div>
                 <p className="text-2xl font-bold">6.2h</p>
                 <p className="text-sm text-muted-foreground">Avg Response Time</p>
@@ -203,7 +203,7 @@ const DisputeEscalations = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <CheckCircle className="h-5 w-5 text-blue-500" />
+              <CheckCircle className="h-5 w-5 text-primary" />
               <div>
                 <p className="text-2xl font-bold">89%</p>
                 <p className="text-sm text-muted-foreground">Resolution Rate</p>

@@ -13,7 +13,7 @@ interface StatsCardProps {
   color?: string;
 }
 
-const StatsCard = ({ icon: Icon, label, value, trend, format = "number", color = "text-blue-600" }: StatsCardProps) => {
+const StatsCard = ({ icon: Icon, label, value, trend, format = "number", color = "text-primary" }: StatsCardProps) => {
   const formatValue = () => {
     switch (format) {
       case "currency":
@@ -41,7 +41,7 @@ const StatsCard = ({ icon: Icon, label, value, trend, format = "number", color =
       <CardContent className="p-4">
         <div className="flex items-center gap-3">
           {/* Icon */}
-          <div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center shrink-0">
             <Icon className={`h-6 w-6 ${color}`} />
           </div>
           
@@ -53,7 +53,7 @@ const StatsCard = ({ icon: Icon, label, value, trend, format = "number", color =
             <p className="text-sm font-medium text-muted-foreground truncate">{label}</p>
             {trend && (
               <p className="text-xs text-muted-foreground mt-1">
-                <span className={trend.direction === "up" ? "text-green-600" : "text-red-600"}>
+                <span className={trend.direction === "up" ? "text-success" : "text-destructive"}>
                   {trend.direction === "up" ? "↗" : "↘"} {trend.value}
                 </span>
               </p>

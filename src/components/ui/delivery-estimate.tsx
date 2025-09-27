@@ -90,7 +90,7 @@ export const DeliveryEstimate = ({
       {/* Delivery Fee Information */}
       <div className="space-y-1">
         {deliveryFee === 0 ? (
-          <div className="text-sm text-green-600 font-medium">
+          <div className="text-sm text-success font-medium">
             ✓ Free delivery
           </div>
         ) : (
@@ -110,11 +110,11 @@ export const DeliveryEstimate = ({
 
       {/* Express Delivery Option */}
       {expressAvailable && (
-        <div className="flex items-center gap-2 p-2 bg-blue-50 rounded border border-blue-200">
-          <Zap className="h-4 w-4 text-blue-600" />
+        <div className="flex items-center gap-2 p-2 bg-primary/10 rounded border border-primary/20">
+          <Zap className="h-4 w-4 text-primary" />
           <div className="flex-1">
-            <div className="text-sm font-medium text-blue-800">Express Delivery</div>
-            <div className="text-xs text-blue-600">Delivered within 1 hour (+₹99)</div>
+            <div className="text-sm font-medium text-primary">Express Delivery</div>
+            <div className="text-xs text-primary">Delivered within 1 hour (+₹99)</div>
           </div>
         </div>
       )}
