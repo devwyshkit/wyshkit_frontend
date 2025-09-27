@@ -201,7 +201,7 @@ const KAMDashboardEnhanced = () => {
   ];
 
   const handleVendorAction = (vendorId: string, action: string) => {
-    console.log(`${action} vendor:`, vendorId);
+    // TODO: Implement vendor action functionality
   };
 
   const handleViewVendor = (vendorId: string) => {
@@ -235,7 +235,9 @@ const KAMDashboardEnhanced = () => {
             <GlobalSearch
               value={searchQuery}
               onChange={setSearchQuery}
-              onSearch={(query) => console.log('Search:', query)}
+              onSearch={(query) => {
+            // TODO: Implement search functionality
+          }}
               placeholder="Search vendors, orders, performance..."
               context="kam"
               variant="business"

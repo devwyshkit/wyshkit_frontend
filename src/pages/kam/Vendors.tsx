@@ -245,8 +245,12 @@ const KAMVendors = () => {
           { key: 'name', label: 'Name', direction: 'asc' }
         ]}
         currentSort={{ key: 'rating', label: 'Rating', direction: 'desc' }}
-        onSortChange={(sort) => console.log('Sort changed:', sort)}
-        onFiltersChange={(filters) => console.log('Filters changed:', filters)}
+        onSortChange={(sort) => {
+            // TODO: Implement sort functionality
+          }}
+        onFiltersChange={(filters) => {
+            // TODO: Implement filter functionality
+          }}
         viewMode={viewMode === "cards" ? "grid" : "list"}
         onViewModeChange={(mode) => setViewMode(mode === "grid" ? "cards" : "table")}
         showFilters={true}
@@ -263,8 +267,12 @@ const KAMVendors = () => {
           metrics={getKAMAnalytics().metrics}
           charts={getKAMAnalytics().charts}
           context="kam"
-          onRefresh={() => console.log("Refreshing analytics...")}
-          onExportAnalytics={() => console.log("Exporting analytics...")}
+          onRefresh={() => {
+            // TODO: Implement analytics refresh
+          }}
+          onExportAnalytics={() => {
+            // TODO: Implement analytics export
+          }}
         />
       )}
 
@@ -276,7 +284,7 @@ const KAMVendors = () => {
           onSelectAll={() => setSelectedVendors(filteredVendors)}
           onClearSelection={() => setSelectedVendors([])}
           onBulkAction={(action, items) => {
-            console.log(`Bulk action: ${action}`, items);
+            // TODO: Implement bulk actions
           }}
           operations={getKAMBulkOperations()}
           context="kam"
@@ -288,7 +296,7 @@ const KAMVendors = () => {
         data={filteredVendors}
         context="kam"
         onExport={async (format, options) => {
-          console.log(`Exporting ${format}`, options);
+          // TODO: Implement export functionality
         }}
       />
 
@@ -307,9 +315,15 @@ const KAMVendors = () => {
             orders={vendor.orders}
             avatar={vendor.avatar}
             role="kam"
-            onViewDetails={(id) => console.log('View vendor:', id)}
-            onCall={(id) => console.log('Call vendor:', id)}
-            onMessage={(id) => console.log('Message vendor:', id)}
+            onViewDetails={(id) => {
+            // TODO: Implement vendor view
+          }}
+            onCall={(id) => {
+            // TODO: Implement vendor call
+          }}
+            onMessage={(id) => {
+            // TODO: Implement vendor messaging
+          }}
           />
         ))}
       </BusinessGrid>

@@ -17,8 +17,8 @@ const SkeletonCard = ({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
   <div className={cn("space-y-3", className)} {...props}>
     <Skeleton className="h-[200px] w-full rounded-xl" />
     <div className="space-y-2">
-      <Skeleton className="h-4 w-[250px]" />
-      <Skeleton className="h-4 w-[200px]" />
+      <Skeleton className="h-4 w-full max-w-[250px] sm:w-[250px]" />
+      <Skeleton className="h-4 w-full max-w-[200px] sm:w-[200px]" />
     </div>
   </div>
 );
@@ -29,8 +29,8 @@ const SkeletonList = ({ count = 3 }: { count?: number }) => (
       <div key={i} className="flex items-center space-x-4">
         <Skeleton className="h-12 w-12 rounded-full" />
         <div className="space-y-2">
-          <Skeleton className="h-4 w-[250px]" />
-          <Skeleton className="h-4 w-[200px]" />
+          <Skeleton className="h-4 w-full max-w-[250px] sm:w-[250px]" />
+          <Skeleton className="h-4 w-full max-w-[200px] sm:w-[200px]" />
         </div>
       </div>
     ))}

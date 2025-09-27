@@ -102,7 +102,7 @@ export const DeliveryEstimate = ({
 
         {/* Free Delivery Threshold */}
         {freeDeliveryNeeded > 0 && (
-          <div className="text-xs text-amber-600">
+          <div className="text-xs text-warning">
             Add ₹{freeDeliveryNeeded} more for free delivery
           </div>
         )}

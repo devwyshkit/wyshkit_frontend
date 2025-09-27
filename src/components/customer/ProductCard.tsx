@@ -95,7 +95,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <Heart 
               className={cn(
                 "h-4 w-4",
-                isWishlisted ? "fill-red-500 text-destructive" : "text-gray-400"
+                isWishlisted ? "fill-destructive text-destructive" : "text-muted-foreground"
               )} 
             />
           </Button>
