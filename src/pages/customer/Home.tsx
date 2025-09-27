@@ -225,31 +225,31 @@ export default function Home() {
   const trustIndicators = [{
     icon: Zap,
     text: "Free Preview",
-    color: "text-blue-600"
+    color: "text-primary"
   }, {
     icon: Clock,
     text: "Same Day",
-    color: "text-green-600"
+    color: "text-success"
   }, {
     icon: Users,
     text: "1000+ Vendors",
-    color: "text-purple-600"
+    color: "text-secondary"
   }, {
     icon: Shield,
     text: "Secure Pay",
-    color: "text-orange-600"
+    color: "text-accent"
   }, {
     icon: Award,
     text: "Quality Assured",
-    color: "text-yellow-600"
+    color: "text-warning"
   }, {
     icon: HeartHandshake,
     text: "Easy Returns",
-    color: "text-pink-600"
+    color: "text-accent"
   }, {
     icon: Globe,
     text: "Pan India",
-    color: "text-indigo-600"
+    color: "text-accent"
   }];
   const handleSearch = () => {
     if (searchQuery.trim()) {

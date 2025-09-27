@@ -546,7 +546,7 @@ const SellerOnboarding = () => {
                       currentStep === step.id
                         ? 'bg-primary text-primary-foreground'
                         : completedSteps.includes(step.id)
-                        ? 'bg-green-50 text-green-700'
+                        ? 'bg-success/10 text-success'
                         : 'hover:bg-muted'
                     }`}
                     onClick={() => handleStepClick(step.id)}

@@ -317,8 +317,8 @@ const DashboardEnhanced = () => {
                           <Badge 
                             className={
                               order.status === 'pending' 
-                                ? 'bg-yellow-100 text-yellow-800' 
-                                : 'bg-green-100 text-green-800'
+                                ? 'bg-warning/20 text-warning' 
+                                : 'bg-success/20 text-green-800'
                             }
                           >
                             {order.status}

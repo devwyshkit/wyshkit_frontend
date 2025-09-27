@@ -496,7 +496,7 @@ const Orders = () => {
               {selectedOrder.customerNote && (
                 <div>
                   <h4 className="font-medium mb-2">Special Instructions</h4>
-                  <p className="text-sm bg-gray-50 p-3 rounded-lg border">{selectedOrder.customerNote}</p>
+                  <p className="text-sm bg-muted p-3 rounded-lg border">{selectedOrder.customerNote}</p>
                 </div>
               )}
 

@@ -62,7 +62,7 @@ class RoleBasedDataService {
         value: '23',
         change: '+5 today',
         icon: 'Package2',
-        color: 'text-blue-600',
+        color: 'text-primary',
         role: ['seller']
       },
       {
@@ -71,7 +71,7 @@ class RoleBasedDataService {
         value: '₹1,24,567',
         change: '+12% ↗',
         icon: 'DollarSign', 
-        color: 'text-green-600',
+        color: 'text-success',
         role: ['seller']
       },
       {
@@ -80,7 +80,7 @@ class RoleBasedDataService {
         value: '4.3/5',
         change: '+0.2 this month',
         icon: 'Star',
-        color: 'text-yellow-600',
+        color: 'text-warning',
         role: ['seller']
       },
       {
@@ -89,7 +89,7 @@ class RoleBasedDataService {
         value: '1,245',
         change: '+15%',
         icon: 'TrendingUp',
-        color: 'text-purple-600',
+        color: 'text-secondary',
         role: ['seller']
       },
       
@@ -100,7 +100,7 @@ class RoleBasedDataService {
         value: '₹2.4L',
         change: '+15% ↗',
         icon: 'DollarSign',
-        color: 'text-green-600',
+        color: 'text-success',
         role: ['admin']
       },
       {
@@ -109,7 +109,7 @@ class RoleBasedDataService {
         value: '1,245',
         change: '+23 ↗',
         icon: 'Users',
-        color: 'text-blue-600',
+        color: 'text-primary',
         role: ['admin']
       },
       {
@@ -118,7 +118,7 @@ class RoleBasedDataService {
         value: '89',
         change: '+2 ↗',
         icon: 'Store',
-        color: 'text-purple-600',
+        color: 'text-secondary',
         role: ['admin']
       },
       {
@@ -127,7 +127,7 @@ class RoleBasedDataService {
         value: '234',
         change: '+45 ↗',
         icon: 'Package',
-        color: 'text-orange-600',
+        color: 'text-accent',
         role: ['admin']
       },
       
@@ -138,7 +138,7 @@ class RoleBasedDataService {
         value: '₹45.6L',
         change: 'Target: 85%',
         icon: 'DollarSign',
-        color: 'text-green-600',
+        color: 'text-success',
         role: ['kam']
       },
       {
@@ -147,7 +147,7 @@ class RoleBasedDataService {
         value: 'QuickGifts',
         change: '₹12.4L GMV',
         icon: 'Star',
-        color: 'text-yellow-600',
+        color: 'text-warning',
         role: ['kam']
       },
       {
@@ -156,7 +156,7 @@ class RoleBasedDataService {
         value: '8/12',
         change: 'Active Vendors',
         icon: 'Users',
-        color: 'text-blue-600',
+        color: 'text-primary',
         role: ['kam']
       },
       {
@@ -165,7 +165,7 @@ class RoleBasedDataService {
         value: '+23% ↗',
         change: 'YoY Trend',
         icon: 'TrendingUp',
-        color: 'text-purple-600',
+        color: 'text-secondary',
         role: ['kam']
       }
     ];

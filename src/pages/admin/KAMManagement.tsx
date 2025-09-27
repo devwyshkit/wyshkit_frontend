@@ -129,19 +129,19 @@ const AdminKAMManagement = () => {
 
   const getPerformanceColor = (performance: string) => {
     switch (performance) {
-      case 'excellent': return 'bg-green-100 text-green-800';
+      case 'excellent': return 'bg-success/20 text-green-800';
       case 'good': return 'bg-blue-100 text-blue-800';
       case 'needs_attention': return 'bg-orange-100 text-orange-800';
-      default: return 'bg-gray-100 text-gray-800';
+      default: return 'bg-muted text-gray-800';
     }
   };
 
   const getPerformanceIcon = (performance: string) => {
     switch (performance) {
-      case 'excellent': return <CheckCircle className="h-4 w-4 text-green-600" />;
-      case 'good': return <TrendingUp className="h-4 w-4 text-blue-600" />;
-      case 'needs_attention': return <AlertTriangle className="h-4 w-4 text-orange-600" />;
-      default: return <Clock className="h-4 w-4 text-gray-600" />;
+      case 'excellent': return <CheckCircle className="h-4 w-4 text-success" />;
+      case 'good': return <TrendingUp className="h-4 w-4 text-primary" />;
+      case 'needs_attention': return <AlertTriangle className="h-4 w-4 text-accent" />;
+      default: return <Clock className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
@@ -175,7 +175,7 @@ const AdminKAMManagement = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <Users className="h-5 w-5 text-blue-600" />
+                  <Users className="h-5 w-5 text-primary" />
                   <span className="text-sm font-medium">Total KAMs</span>
                 </div>
                 <div className="text-2xl font-bold">{kamTeam.length}</div>
@@ -186,7 +186,7 @@ const AdminKAMManagement = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <BarChart3 className="h-5 w-5 text-green-600" />
+                  <BarChart3 className="h-5 w-5 text-success" />
                   <span className="text-sm font-medium">Avg Efficiency</span>
                 </div>
                 <div className="text-2xl font-bold">
@@ -199,7 +199,7 @@ const AdminKAMManagement = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <Clock className="h-5 w-5 text-orange-600" />
+                  <Clock className="h-5 w-5 text-accent" />
                   <span className="text-sm font-medium">Avg Approval Time</span>
                 </div>
                 <div className="text-2xl font-bold">
@@ -212,7 +212,7 @@ const AdminKAMManagement = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <AlertTriangle className="h-5 w-5 text-red-600" />
+                  <AlertTriangle className="h-5 w-5 text-destructive" />
                   <span className="text-sm font-medium">Active Disputes</span>
                 </div>
                 <div className="text-2xl font-bold">
@@ -268,13 +268,13 @@ const AdminKAMManagement = () => {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Active Disputes:</span>
-                      <span className={`font-medium ${kam.activeDisputes > 5 ? 'text-red-600' : 'text-green-600'}`}>
+                      <span className={`font-medium ${kam.activeDisputes > 5 ? 'text-destructive' : 'text-success'}`}>
                         {kam.activeDisputes}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Vendor Growth:</span>
-                      <span className="font-medium text-green-600">+{kam.vendorGrowth}%</span>
+                      <span className="font-medium text-success">+{kam.vendorGrowth}%</span>
                     </div>
                   </div>
 
@@ -385,8 +385,8 @@ const AdminKAMManagement = () => {
                         <div className="w-full bg-muted rounded-full h-2">
                           <div 
                             className={`h-2 rounded-full ${
-                              kam.assignedVendors > kam.monthlyTarget ? 'bg-red-500' : 
-                              kam.assignedVendors > kam.monthlyTarget * 0.8 ? 'bg-yellow-500' : 'bg-green-500'
+                              kam.assignedVendors > kam.monthlyTarget ? 'bg-destructive' : 
+                              kam.assignedVendors > kam.monthlyTarget * 0.8 ? 'bg-yellow-500' : 'bg-success'
                             }`}
                             style={{ width: `${Math.min((kam.assignedVendors / kam.monthlyTarget) * 100, 100)}%` }}
                           ></div>
@@ -463,7 +463,7 @@ const AdminKAMManagement = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-orange-600">{escalatedCases.length}</div>
+                  <div className="text-2xl font-bold text-accent">{escalatedCases.length}</div>
                   <p className="text-sm text-muted-foreground">Pending Review</p>
                 </div>
               </CardContent>
@@ -471,7 +471,7 @@ const AdminKAMManagement = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-green-600">12</div>
+                  <div className="text-2xl font-bold text-success">12</div>
                   <p className="text-sm text-muted-foreground">Resolved This Month</p>
                 </div>
               </CardContent>
@@ -479,7 +479,7 @@ const AdminKAMManagement = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-blue-600">2.5</div>
+                  <div className="text-2xl font-bold text-primary">2.5</div>
                   <p className="text-sm text-muted-foreground">Avg Days to Resolve</p>
                 </div>
               </CardContent>

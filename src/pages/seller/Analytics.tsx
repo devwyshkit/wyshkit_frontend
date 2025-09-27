@@ -18,7 +18,7 @@ const Analytics = () => {
       trend: "up", 
       period: "vs last month",
       icon: TrendingUp,
-      color: "text-green-600"
+      color: "text-success"
     },
     { 
       label: "Orders", 
@@ -27,7 +27,7 @@ const Analytics = () => {
       trend: "up", 
       period: "this month",
       icon: ShoppingBag,
-      color: "text-blue-600"
+      color: "text-primary"
     },
     { 
       label: "Product Views", 
@@ -36,7 +36,7 @@ const Analytics = () => {
       trend: "down", 
       period: "last 30 days",
       icon: Eye,
-      color: "text-purple-600"
+      color: "text-secondary"
     },
     { 
       label: "Conversion Rate", 
@@ -45,7 +45,7 @@ const Analytics = () => {
       trend: "up", 
       period: "vs last month",
       icon: Users,
-      color: "text-orange-600"
+      color: "text-accent"
     }
   ];
 
@@ -67,10 +67,10 @@ const Analytics = () => {
 
   // Knowledge Base: Order completion rates
   const performanceMetrics = [
-    { label: "Order Completion Rate", value: 94, color: "bg-green-500" },
-    { label: "On-time Delivery", value: 89, color: "bg-blue-500" },
-    { label: "Preview Approval Rate", value: 96, color: "bg-purple-500" },
-    { label: "Customer Satisfaction", value: 92, color: "bg-orange-500" }
+    { label: "Order Completion Rate", value: 94, color: "bg-success" },
+    { label: "On-time Delivery", value: 89, color: "bg-primary" },
+    { label: "Preview Approval Rate", value: 96, color: "bg-secondary" },
+    { label: "Customer Satisfaction", value: 92, color: "bg-accent" }
   ];
 
   const handleExport = (filters: any) => {
@@ -106,7 +106,7 @@ const Analytics = () => {
               <div className="flex items-start justify-between mb-2">
                 <metric.icon className={`h-5 w-5 ${metric.color}`} />
                 <Badge 
-                  className={metric.trend === "up" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}
+                  className={metric.trend === "up" ? "bg-success/20 text-green-800" : "bg-red-100 text-red-800"}
                 >
                   {metric.trend === "up" ? <TrendingUp className="h-3 w-3 mr-1" /> : <TrendingDown className="h-3 w-3 mr-1" />}
                   {metric.change}
@@ -152,7 +152,7 @@ const Analytics = () => {
             {topProducts.map((product, index) => (
               <div key={index} className="flex items-center justify-between p-3 rounded-lg border">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center">
+                  <div className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center">
                     <span className="text-sm font-medium">{index + 1}</span>
                   </div>
                   <div>
@@ -168,11 +168,11 @@ const Analytics = () => {
                   <p className="font-medium text-sm">{product.revenue}</p>
                   <div className="flex items-center gap-1">
                     {product.trend === "up" ? (
-                      <TrendingUp className="h-3 w-3 text-green-600" />
+                      <TrendingUp className="h-3 w-3 text-success" />
                     ) : (
-                      <TrendingDown className="h-3 w-3 text-red-600" />
+                      <TrendingDown className="h-3 w-3 text-destructive" />
                     )}
-                    <span className={`text-xs ${product.trend === "up" ? "text-green-600" : "text-red-600"}`}>
+                    <span className={`text-xs ${product.trend === "up" ? "text-success" : "text-destructive"}`}>
                       {product.trend === "up" ? "↗" : "↘"}
                     </span>
                   </div>
