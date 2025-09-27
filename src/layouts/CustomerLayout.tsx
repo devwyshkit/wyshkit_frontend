@@ -24,6 +24,12 @@ export default function CustomerLayout() {
   const navigate = useNavigate();
   const routerLocation = useRouterLocation();
   const { location, updateLocation } = useLocation();
+  
+  
+  const handleLogoClick = () => {
+    navigate('/');
+  };
+
 
   const handleLocationChange = (locationInfo: LocationInfo) => {
     updateLocation(locationInfo.city);

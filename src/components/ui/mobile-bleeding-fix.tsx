@@ -23,6 +23,7 @@ export const MobileBleedingFix = ({ children }: MobileBleedingFixProps) => {
       // Global mobile styles
       const mobileStyles = document.createElement('style');
       mobileStyles.innerHTML = `
+        
         /* Mobile Container Constraints */
         html, body {
           overflow-x: hidden !important;
@@ -43,11 +44,28 @@ export const MobileBleedingFix = ({ children }: MobileBleedingFixProps) => {
           margin-right: 0.5rem !important;
         }
         
-        /* Prevent Content Overlapping */
+        /* Prevent Content Overlapping - Allow carousel scrolling */
         .mobile-container-fix {
           overflow-x: hidden !important;
           max-width: 100vw !important;
         }
+        
+        /* Allow horizontal scrolling for carousels */
+        .mobile-container-fix [data-horizontal-scroll],
+        .mobile-container-fix .horizontal-scroll,
+        .mobile-container-fix [class*="overflow-x-auto"],
+        .mobile-container-fix [class*="overflow-x-scroll"] {
+          overflow-x: auto !important;
+          overflow-y: hidden !important;
+          -webkit-overflow-scrolling: touch !important;
+          scroll-behavior: smooth !important;
+        }
+        
+        /* Ensure carousel containers can scroll */
+        .mobile-container-fix [class*="flex"] [class*="overflow"] {
+          overflow-x: auto !important;
+        }
+
         
         .mobile-container-fix > * {
           max-width: 100% !important;

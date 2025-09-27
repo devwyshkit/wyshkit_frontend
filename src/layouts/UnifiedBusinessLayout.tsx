@@ -88,6 +88,12 @@ export default function UnifiedBusinessLayout({ role }: UnifiedBusinessLayoutPro
   
   const config = getRoleConfig(role);
   const navigationItems = config.navigation;
+  
+  
+  const handleLogoClick = () => {
+    navigate(`/${role}/dashboard`);
+  };
+
 
   // Mobile Layout - Following Customer UI DLS
   if (isMobile) {
