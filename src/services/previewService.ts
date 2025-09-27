@@ -45,7 +45,8 @@ export const usePreviewService = (): PreviewService => {
       // Fallback: just update state without localStorage
       setPreviews(newPreviews);
     }
-  }, [])
+  }, []);
+
   const clearPreviews = useCallback(() => {
     try {
       setPreviews([]);
@@ -55,8 +56,6 @@ export const usePreviewService = (): PreviewService => {
       setPreviews([]);
     }
   }, []);
-
-;
 
   const getPreview = (id: string): PreviewItem | null => {
     return previews.find(preview => preview.id === id) || null;

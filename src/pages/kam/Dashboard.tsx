@@ -138,12 +138,12 @@ const Dashboard = () => {
   };
 
   const handleViewTask = (taskId: string) => {
-    console.log('View task:', taskId);
+    // TODO: Implement view task functionality
     // Navigate to task details
   };
 
   const handleVendorAction = (vendorId: string, action: string) => {
-    console.log(`${action} vendor:`, vendorId);
+    // TODO: Implement vendor action functionality
     // Handle vendor actions
   };
 
@@ -161,7 +161,9 @@ const Dashboard = () => {
           <BusinessSearch
             value={searchQuery}
             onChange={setSearchQuery}
-            onSearch={(query) => console.log('KAM search:', query)}
+            onSearch={(query) => {
+            // TODO: Implement KAM search functionality
+          }}
             role="kam"
             className="max-w-md"
           />
@@ -185,7 +187,9 @@ const Dashboard = () => {
               status={stat.status}
               description={stat.description}
               role="kam"
-              onClick={() => console.log('View details:', stat.title)}
+              onClick={() => {
+            // TODO: Implement view details functionality
+          }}
             />
           ))}
         </BusinessGrid>
@@ -200,7 +204,9 @@ const Dashboard = () => {
             <Button 
               size="sm" 
               variant="outline"
-              onClick={() => console.log('View all tasks')}
+              onClick={() => {
+            // TODO: Implement view all tasks functionality
+          }}
             >
               View All
             </Button>

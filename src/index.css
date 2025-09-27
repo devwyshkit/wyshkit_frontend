@@ -244,7 +244,7 @@ All colors MUST be HSL. Visual-first approach with warm, gift-focused palette.
   /* Mobile PWA Container Constraints - Fix Bleeding */
   .mobile-container-fix {
     max-width: 100vw;
-    overflow-x: hidden;
+    /* overflow-x: hidden; */
   }
   
   
@@ -372,7 +372,7 @@ All colors MUST be HSL. Visual-first approach with warm, gift-focused palette.
     @media (max-width: 767px) {
       .mobile-product-page {
         /* Prevent horizontal scroll */
-        overflow-x: hidden;
+        /* overflow-x: hidden; */
       }
 
       .mobile-product-page .sticky {
