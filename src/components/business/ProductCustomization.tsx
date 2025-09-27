@@ -12,6 +12,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Layers, Image, AlertTriangle, CheckCircle } from "lucide-react";
 import { useBusinessLogic } from "@/hooks/useBusinessLogic";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface CustomizationZone {
   id: string;
   name: string;
@@ -47,18 +49,18 @@ export const ProductCustomization = ({ product, zones, onCustomizationChange }: 
 
   // Validate MOQ when quantity changes
   useEffect(() => {
-    const moqValidation = validateMOQ(product.name, quantity, selectedZones.length > 0);
+    const moqValidation = validateMOQ(product.name, quantity, selectedZones?.length > 0);
     if (!moqValidation.isValid) {
       setValidationErrors(moqValidation.errors);
     } else {
       setValidationErrors([]);
     }
-  }, [quantity, selectedZones.length, product.name, validateMOQ]);
+  }, [quantity, selectedZones?.length, product.name, validateMOQ]);
 
   const handleZoneToggle = (zoneId: string) => {
     setSelectedZones(prev => 
       prev.includes(zoneId) 
-        ? prev.filter(id => id !== zoneId)
+        ? prev?.filter(id => id !== zoneId)
         : [...prev, zoneId]
     );
   };
@@ -67,12 +69,12 @@ export const ProductCustomization = ({ product, zones, onCustomizationChange }: 
     const validFiles: File[] = [];
     const errors: string[] = [];
     
-    files.forEach(file => {
+    files?.forEach(file => {
       const validation = validateDesignFile(file);
       if (validation.isValid) {
         validFiles.push(file);
       } else {
-        errors.push(...validation.errors.map(e => e.message));
+        errors.push(...validation.errors?.map(e => e.message));
       }
     });
     
@@ -80,8 +82,8 @@ export const ProductCustomization = ({ product, zones, onCustomizationChange }: 
     setFileValidationErrors(prev => ({ ...prev, [zoneId]: errors }));
   };
 
-  const selectedZoneDetails = zones.filter(zone => selectedZones.includes(zone.id));
-  const designCost = selectedZoneDetails.reduce((sum, zone) => sum + zone.price, 0);
+  const selectedZoneDetails = zones?.filter(zone => selectedZones.includes(zone.id));
+  const designCost = selectedZoneDetails?.reduce((sum, zone) => sum + zone.price, 0);
   const addOnCost = Object.values(addOns).reduce((sum, enabled, index) => {
     const costs = [25, 15, 100]; // giftWrap, personalMessage, expressDelivery
     return sum + (enabled ? costs[index] : 0);
@@ -152,7 +154,7 @@ export const ProductCustomization = ({ product, zones, onCustomizationChange }: 
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {zones.map((zone) => (
+            {zones?.map((zone) => (
               <div
                 key={zone.id}
                 className={`p-4 border rounded-lg cursor-pointer transition-colors ${
@@ -179,7 +181,7 @@ export const ProductCustomization = ({ product, zones, onCustomizationChange }: 
                 </div>
                 
                 <div className="mt-2 flex flex-wrap gap-1">
-                  {zone.techniques.map((technique) => (
+                  {zone.techniques?.map((technique) => (
                     <Badge key={technique} variant="secondary" className="text-xs">
                       {technique}
                     </Badge>
@@ -189,7 +191,7 @@ export const ProductCustomization = ({ product, zones, onCustomizationChange }: 
             ))}
           </div>
 
-          {selectedZones.length > 0 && (
+          {selectedZones?.length > 0 && (
             <div className="mt-4 p-4 bg-hsl(var(--surface-variant)) rounded-lg">
               <p className="font-medium mb-2">Design cost: ₹{designCost} per piece × {quantity} = ₹{(designCost * quantity).toLocaleString()}</p>
             </div>
@@ -198,7 +200,7 @@ export const ProductCustomization = ({ product, zones, onCustomizationChange }: 
       </Card>
 
       {/* File Upload for Selected Zones */}
-      {selectedZones.length > 0 && (
+      {selectedZones?.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -209,8 +211,8 @@ export const ProductCustomization = ({ product, zones, onCustomizationChange }: 
           <CardContent className="space-y-4">
             <Tabs defaultValue={selectedZones[0]} className="w-full">
               <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4">
-                {selectedZones.map((zoneId) => {
-                  const zone = zones.find(z => z.id === zoneId);
+                {selectedZones?.map((zoneId) => {
+                  const zone = zones?.find(z => z.id === zoneId);
                   return (
                     <TabsTrigger key={zoneId} value={zoneId} className="text-sm">
                       {zone?.name}
@@ -219,8 +221,8 @@ export const ProductCustomization = ({ product, zones, onCustomizationChange }: 
                 })}
               </TabsList>
               
-              {selectedZones.map((zoneId) => {
-                const zone = zones.find(z => z.id === zoneId);
+              {selectedZones?.map((zoneId) => {
+                const zone = zones?.find(z => z.id === zoneId);
                 return (
                   <TabsContent key={zoneId} value={zoneId}>
                     <div className="space-y-3">
@@ -262,7 +264,7 @@ export const ProductCustomization = ({ product, zones, onCustomizationChange }: 
                 className="mt-2"
               />
               <p className="text-xs text-hsl(var(--on-surface-variant)) mt-1">
-                {instructions.length}/500 characters
+                {instructions?.length}/500 characters
               </p>
             </div>
           </CardContent>
@@ -367,7 +369,7 @@ export const ProductCustomization = ({ product, zones, onCustomizationChange }: 
               className="w-full mt-4" 
               size="lg"
               onClick={handleCustomizationUpdate}
-              disabled={selectedZones.length === 0}
+              disabled={selectedZones?.length === 0}
             >
               Add to Cart - ₹{totalCost.toLocaleString()}
             </Button>

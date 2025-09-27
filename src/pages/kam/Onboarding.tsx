@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 const KAMOnboarding = () => {
   const [selectedApplication, setSelectedApplication] = useState<string | null>(null);
 
@@ -96,20 +98,20 @@ const KAMOnboarding = () => {
           <p className="text-muted-foreground">Review and approve new vendor applications</p>
         </div>
         <Badge variant="secondary" className="bg-accent/20 text-accent">
-          {pendingApplications.length} pending
+          {pendingApplications?.length} pending
         </Badge>
       </div>
 
       {/* Pending Applications */}
       <div className="space-y-4">
-        {pendingApplications.map((application) => (
+        {pendingApplications?.map((application) => (
           <Card key={application.id} className="hover:shadow-md transition-shadow">
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
                   <Avatar className="h-12 w-12">
                     <AvatarFallback>
-                      {application.name.slice(0, 2).toUpperCase()}
+                      {application.name?.slice(0, 2)?.toUpperCase() || 'UN'}
                     </AvatarFallback>
                   </Avatar>
                   <div>
@@ -145,7 +147,7 @@ const KAMOnboarding = () => {
                       <div className="flex items-center gap-1 mb-1">
                         {getStatusIcon(doc.status)}
                         <span className="text-xs font-medium capitalize">
-                          {docType.replace(/([A-Z])/g, ' $1').trim()}
+                          {docType?.replace(/([A-Z])/g, ' $1').trim()}
                         </span>
                       </div>
                       {doc.file && (
@@ -204,10 +206,10 @@ const KAMOnboarding = () => {
                                 <CardHeader className="pb-2">
                                   <div className="flex items-center justify-between">
                                     <h4 className="font-medium capitalize">
-                                      {docType.replace(/([A-Z])/g, ' $1').trim()}
+                                      {docType?.replace(/([A-Z])/g, ' $1').trim()}
                                     </h4>
                                     <Badge className={getDocumentStatusColor(doc.status)}>
-                                      {doc.status.replace('_', ' ')}
+                                      {doc.status?.replace('_', ' ')}
                                     </Badge>
                                   </div>
                                 </CardHeader>

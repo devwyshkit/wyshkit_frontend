@@ -12,6 +12,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { useCartWorkflow, type CartItem } from "@/hooks/useCartWorkflow";
 import { MapPin, CreditCard, Package, Check, Truck } from "lucide-react";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface Address {
   id: string;
   type: 'home' | 'office';
@@ -73,7 +75,7 @@ export const CheckoutFlow = ({ cartItems, onOrderComplete }: CheckoutFlowProps) 
   ];
 
   const handleNext = () => {
-    if (currentStep < steps.length - 1) {
+    if (currentStep < steps?.length - 1) {
       setCurrentStep(currentStep + 1);
     }
   };
@@ -85,7 +87,7 @@ export const CheckoutFlow = ({ cartItems, onOrderComplete }: CheckoutFlowProps) 
   };
 
   const handlePlaceOrder = async () => {
-    const selectedAddr = addresses.find(addr => addr.id === selectedAddress);
+    const selectedAddr = addresses?.find(addr => addr.id === selectedAddress);
     if (!selectedAddr || !paymentMethod) return;
 
     const result = await checkout(selectedAddr, paymentMethod);
@@ -110,7 +112,7 @@ export const CheckoutFlow = ({ cartItems, onOrderComplete }: CheckoutFlowProps) 
         <CardContent className="p-6">
           <Stepper 
             currentStep={currentStep}
-            steps={steps.map((step, index) => ({
+            steps={steps?.map((step, index) => ({
               id: index.toString(),
               title: step.title,
               description: index <= currentStep ? 'Completed' : 'Pending',
@@ -134,7 +136,7 @@ export const CheckoutFlow = ({ cartItems, onOrderComplete }: CheckoutFlowProps) 
               </CardHeader>
               <CardContent className="space-y-4">
                 <RadioGroup value={selectedAddress} onValueChange={setSelectedAddress}>
-                  {addresses.map((address) => (
+                  {addresses?.map((address) => (
                     <div key={address.id} className="flex items-start space-x-3 p-4 border border-hsl(var(--outline-variant)) rounded-lg">
                       <RadioGroupItem value={address.id} className="mt-1" />
                       <div className="flex-1">
@@ -255,14 +257,14 @@ export const CheckoutFlow = ({ cartItems, onOrderComplete }: CheckoutFlowProps) 
               </CardHeader>
               <CardContent className="space-y-4">
                 {/* Vendor Summary */}
-                {cartSummary.vendors.map((vendor) => (
+                {cartSummary.vendors?.map((vendor) => (
                   <div key={vendor.id} className="p-4 bg-hsl(var(--surface-variant)) rounded-lg">
                     <div className="flex items-center justify-between mb-3">
                       <h4 className="font-medium">{vendor.name}</h4>
                       <Badge variant="outline">₹{vendor.subtotal.toLocaleString()}</Badge>
                     </div>
                     <div className="space-y-2">
-                      {vendor.items.map((item) => (
+                      {vendor.items?.map((item) => (
                         <div key={item.id} className="flex justify-between text-sm">
                           <span>{item.productName} × {item.quantity}</span>
                           <span>₹{(item.price * item.quantity).toLocaleString()}</span>
@@ -279,7 +281,7 @@ export const CheckoutFlow = ({ cartItems, onOrderComplete }: CheckoutFlowProps) 
                   <h4 className="font-medium mb-2">Delivery Address</h4>
                   {selectedAddress && (
                     <div className="text-sm text-hsl(var(--on-surface-variant))">
-                      {addresses.find(addr => addr.id === selectedAddress)?.line1}
+                      {addresses?.find(addr => addr.id === selectedAddress)?.line1}
                     </div>
                   )}
                 </div>
@@ -290,7 +292,7 @@ export const CheckoutFlow = ({ cartItems, onOrderComplete }: CheckoutFlowProps) 
                 <div>
                   <h4 className="font-medium mb-2">Payment Method</h4>
                   <div className="text-sm text-hsl(var(--on-surface-variant)) capitalize">
-                    {paymentMethod.replace(/([A-Z])/g, ' $1').trim()}
+                    {paymentMethod?.replace(/([A-Z])/g, ' $1').trim()}
                   </div>
                 </div>
               </CardContent>
@@ -307,7 +309,7 @@ export const CheckoutFlow = ({ cartItems, onOrderComplete }: CheckoutFlowProps) 
               Previous
             </Button>
             
-            {currentStep < steps.length - 1 ? (
+            {currentStep < steps?.length - 1 ? (
               <Button 
                 onClick={handleNext}
                 disabled={!canProceed()}

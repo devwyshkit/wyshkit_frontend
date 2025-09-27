@@ -4,6 +4,8 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle, XCircle, AlertTriangle, Shield } from 'lucide-react';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 export const SecurityAuditSummary = () => {
   const { user, isAuthenticated } = useAuth();
   const location = useLocation();
@@ -105,14 +107,14 @@ export const SecurityAuditSummary = () => {
         <div>
           <h3 className="font-semibold mb-4">Implemented Security Fixes</h3>
           <div className="space-y-3">
-            {securityChecks.map((check) => (
+            {securityChecks?.map((check) => (
               <div key={check.id} className="flex items-start gap-3 p-3 border rounded-lg">
                 {getStatusIcon(check.status)}
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="font-medium">{check.title}</span>
                     <Badge className={getStatusColor(check.status)}>
-                      {check.status.toUpperCase()}
+                      {check.status?.toUpperCase()}
                     </Badge>
                   </div>
                   <p className="text-sm text-muted-foreground">{check.description}</p>
@@ -126,19 +128,19 @@ export const SecurityAuditSummary = () => {
         <div className="grid grid-cols-3 gap-4 pt-4 border-t">
           <div className="text-center">
             <div className="text-2xl font-bold text-success">
-              {securityChecks.filter(c => c.status === 'fixed').length}
+              {securityChecks?.filter(c => c.status === 'fixed').length}
             </div>
             <div className="text-sm text-muted-foreground">Fixed</div>
           </div>
           <div className="text-center">
             <div className="text-2xl font-bold text-warning">
-              {securityChecks.filter(c => c.status === 'warning').length}
+              {securityChecks?.filter(c => c.status === 'warning').length}
             </div>
             <div className="text-sm text-muted-foreground">Warnings</div>
           </div>
           <div className="text-center">
             <div className="text-2xl font-bold text-destructive">
-              {securityChecks.filter(c => c.status === 'error').length}
+              {securityChecks?.filter(c => c.status === 'error').length}
             </div>
             <div className="text-sm text-muted-foreground">Critical</div>
           </div>

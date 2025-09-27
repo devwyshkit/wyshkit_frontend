@@ -9,6 +9,8 @@ import { useIsMobile, useDeviceType } from "@/hooks/use-mobile";
 import { useNavigate, useLocation as useRouterLocation } from "react-router-dom";
 import { useLocation } from "@/hooks/useLocation";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Import LocationInfo type
 interface LocationInfo {
   city: string;
@@ -77,7 +79,7 @@ export default function CustomerLayout() {
       {/* Bottom navigation for mobile - Primary navigation */}
       {isMobile && (
         <BottomAppBar className="border-t border-border/50 bg-card/95 backdrop-blur-md fixed bottom-0 left-0 right-0 z-bottom-bar">
-          {navigationItems.map((item) => (
+          {navigationItems?.map((item) => (
             <BottomAppBarItem
               key={item.href}
               active={routerLocation.pathname === item.href}

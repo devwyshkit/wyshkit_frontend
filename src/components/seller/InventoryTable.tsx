@@ -33,6 +33,8 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface InventoryItem {
   id: string;
   name: string;
@@ -76,13 +78,13 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
 
   // Get unique categories
-  const categories = Array.from(new Set(data.map(item => item.category)));
+  const categories = Array.from(new Set(data?.map(item => item.category)));
 
   // Filter and sort data
   const filteredData = data
     .filter(item => {
-      const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                           item.sku.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesSearch = item.name?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
+                           item.sku?.toLowerCase().includes(searchQuery?.toLowerCase());
       const matchesStatus = statusFilter === 'all' || item.status === statusFilter;
       const matchesCategory = categoryFilter === 'all' || item.category === categoryFilter;
       
@@ -93,7 +95,7 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
       let bValue = b[sortField as keyof InventoryItem];
       
       if (typeof aValue === 'string') {
-        aValue = aValue.toLowerCase();
+        aValue = aValue?.toLowerCase();
         bValue = (bValue as string).toLowerCase();
       }
       
@@ -115,7 +117,7 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
 
   const handleSelectAll = (checked: boolean) => {
     if (checked) {
-      setSelectedItems(filteredData.map(item => item.id));
+      setSelectedItems(filteredData?.map(item => item.id));
     } else {
       setSelectedItems([]);
     }
@@ -125,7 +127,7 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
     if (checked) {
       setSelectedItems(prev => [...prev, id]);
     } else {
-      setSelectedItems(prev => prev.filter(itemId => itemId !== id));
+      setSelectedItems(prev => prev?.filter(itemId => itemId !== id));
     }
   };
 
@@ -207,7 +209,7 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Categories</SelectItem>
-                {categories.map(category => (
+                {categories?.map(category => (
                   <SelectItem key={category} value={category}>{category}</SelectItem>
                 ))}
               </SelectContent>
@@ -215,10 +217,10 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
           </div>
 
           {/* Bulk Actions */}
-          {selectedItems.length > 0 && (
+          {selectedItems?.length > 0 && (
             <div className="flex items-center gap-2 p-3 bg-muted rounded-lg">
               <span className="text-sm font-medium">
-                {selectedItems.length} item{selectedItems.length > 1 ? 's' : ''} selected
+                {selectedItems?.length} item{selectedItems?.length > 1 ? 's' : ''} selected
               </span>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -251,7 +253,7 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
                 <TableHead className="w-12">
                   <input
                     type="checkbox"
-                    checked={selectedItems.length === filteredData.length && filteredData.length > 0}
+                    checked={selectedItems?.length === filteredData?.length && filteredData?.length > 0}
                     onChange={(e) => handleSelectAll(e.target.checked)}
                     className="rounded"
                   />
@@ -297,7 +299,7 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredData.map((item) => (
+              {filteredData?.map((item) => (
                 <TableRow key={item.id}>
                   <TableCell>
                     <input
@@ -393,11 +395,11 @@ export const InventoryTable: React.FC<InventoryTableProps> = ({
         {/* Summary */}
         <div className="flex justify-between items-center mt-4 text-sm text-muted-foreground">
           <div>
-            Showing {filteredData.length} of {data.length} products
+            Showing {filteredData?.length} of {data?.length} products
           </div>
           <div className="flex gap-4">
-            <span>Total Value: ${data.reduce((sum, item) => sum + (item.price * item.stock), 0).toLocaleString()}</span>
-            <span>Low Stock: {data.filter(item => item.stock <= item.minStock).length}</span>
+            <span>Total Value: ${data?.reduce((sum, item) => sum + (item.price * item.stock), 0).toLocaleString()}</span>
+            <span>Low Stock: {data?.filter(item => item.stock <= item.minStock).length}</span>
           </div>
         </div>
       </CardContent>

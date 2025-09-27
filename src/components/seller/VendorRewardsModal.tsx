@@ -13,6 +13,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Gift, Target, TrendingUp, DollarSign } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface VendorRewardsModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -65,7 +67,7 @@ export const VendorRewardsModal: React.FC<VendorRewardsModalProps> = ({ isOpen, 
   const { toast } = useToast();
 
   const handleCreateCampaign = () => {
-    if (!campaignName.trim()) {
+    if (!campaignName?.trim()) {
       toast({
         title: "Campaign Name Required",
         description: "Please enter a campaign name",
@@ -122,7 +124,7 @@ export const VendorRewardsModal: React.FC<VendorRewardsModalProps> = ({ isOpen, 
 
           <TabsContent value="campaigns" className="space-y-4">
             <div className="grid gap-4">
-              {mockCampaigns.map(campaign => (
+              {mockCampaigns?.map(campaign => (
                 <Card key={campaign.id}>
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start mb-4">
@@ -350,7 +352,7 @@ export const VendorRewardsModal: React.FC<VendorRewardsModalProps> = ({ isOpen, 
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {mockCampaigns.map(campaign => (
+                  {mockCampaigns?.map(campaign => (
                     <div key={campaign.id} className="flex items-center justify-between p-4 border rounded-lg">
                       <div className="flex items-center gap-3">
                         {getCampaignIcon(campaign.type)}

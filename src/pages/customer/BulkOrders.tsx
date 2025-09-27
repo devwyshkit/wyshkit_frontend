@@ -11,6 +11,8 @@ import { Package, Users, Phone, Mail, Calendar, CheckCircle } from "lucide-react
 import { useNavigate } from "react-router-dom";
 import { toast } from "@/hooks/use-toast";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Global E-commerce Bulk Orders - B2B/Corporate Standard
 // Dedicated enterprise interface for large orders
 
@@ -91,7 +93,7 @@ export default function BulkOrders() {
 
         <TabsContent value="categories">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {bulkCategories.map((category) => (
+            {bulkCategories?.map((category) => (
               <Card key={category.id} className="hover:shadow-md transition-shadow cursor-pointer group">
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center justify-between">
@@ -186,7 +188,7 @@ export default function BulkOrders() {
                         <SelectValue placeholder="Select category" />
                       </SelectTrigger>
                       <SelectContent>
-                        {bulkCategories.map((cat) => (
+                        {bulkCategories?.map((cat) => (
                           <SelectItem key={cat.id} value={cat.id}>
                             {cat.name}
                           </SelectItem>
@@ -260,7 +262,7 @@ export default function BulkOrders() {
 
         <TabsContent value="benefits">
           <div className="grid md:grid-cols-2 gap-6">
-            {benefits.map((benefit, index) => (
+            {benefits?.map((benefit, index) => (
               <Card key={index}>
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">

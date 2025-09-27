@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface PreviewItem {
   id: string;
   src: string;
@@ -58,7 +60,7 @@ export const usePreviewService = (): PreviewService => {
   }, []);
 
   const getPreview = (id: string): PreviewItem | null => {
-    return previews.find(preview => preview.id === id) || null;
+    return previews?.find(preview => preview.id === id) || null;
   };
 
   const getAllPreviews = (): PreviewItem[] => {
@@ -71,22 +73,22 @@ export const usePreviewService = (): PreviewService => {
   };
 
   const updatePreview = (id: string, updates: Partial<PreviewItem>): void => {
-    const newPreviews = previews.map(preview =>
+    const newPreviews = previews?.map(preview =>
       preview.id === id ? { ...preview, ...updates } : preview
     );
     savePreviews(newPreviews);
   };
 
   const deletePreview = (id: string): void => {
-    const newPreviews = previews.filter(preview => preview.id !== id);
+    const newPreviews = previews?.filter(preview => preview.id !== id);
     savePreviews(newPreviews);
   };
 
   const searchPreviews = (query: string): PreviewItem[] => {
-    const lowercaseQuery = query.toLowerCase();
-    return previews.filter(preview =>
+    const lowercaseQuery = query?.toLowerCase();
+    return previews?.filter(preview =>
       preview.title?.toLowerCase().includes(lowercaseQuery) ||
-      preview.alt.toLowerCase().includes(lowercaseQuery) ||
+      preview.alt?.toLowerCase().includes(lowercaseQuery) ||
       preview.description?.toLowerCase().includes(lowercaseQuery)
     );
   };

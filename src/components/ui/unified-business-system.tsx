@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './dialog';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './dropdown-menu';
 import { cn } from '@/lib/utils';
+import { getInitials, safeString, safeNumber } from '@/utils/safe-operations';
 import { 
   LucideIcon, 
   TrendingUp, 
@@ -341,13 +342,13 @@ export const BusinessVendorCard = ({
           <Avatar className="h-12 w-12">
             <AvatarImage src={avatar} alt={name} />
             <AvatarFallback className="bg-muted">
-              {name.split(' ').map(n => n[0]).join('').toUpperCase()}
+              {getInitials(name)}
             </AvatarFallback>
           </Avatar>
           
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <h3 className="font-semibold text-sm text-foreground truncate">{name}</h3>
+              <h3 className="font-semibold text-sm text-foreground truncate">{safeString(name, 'Unknown')}</h3>
               <Badge className={cn(
                 "text-xs px-2 py-0.5",
                 status === 'active' && "bg-success/20 text-success border-success/20",
@@ -357,8 +358,8 @@ export const BusinessVendorCard = ({
                 {status}
               </Badge>
             </div>
-            <p className="text-sm text-muted-foreground truncate">{business}</p>
-            <p className="text-xs text-muted-foreground truncate">{location}</p>
+            <p className="text-sm text-muted-foreground truncate">{safeString(business, 'No business info')}</p>
+            <p className="text-xs text-muted-foreground truncate">{safeString(location, 'No location')}</p>
           </div>
         </div>
 
@@ -366,11 +367,11 @@ export const BusinessVendorCard = ({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1">
               <Star className="h-3 w-3 fill-accent text-accent" />
-              <span className="text-sm font-medium">{rating}</span>
+              <span className="text-sm font-medium">{safeNumber(rating).toFixed(1)}</span>
             </div>
             <div className="flex items-center gap-3 text-xs text-muted-foreground">
-              {sales && <span>{sales} sales</span>}
-              {orders && <span>{orders} orders</span>}
+              {sales && <span>{safeNumber(sales).toLocaleString()} sales</span>}
+              {orders && <span>{safeNumber(orders)} orders</span>}
             </div>
           </div>
 

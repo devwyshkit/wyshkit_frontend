@@ -24,6 +24,8 @@ import {
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Advanced Filters Component - E-commerce Standard
 // Following Amazon/Myntra filtering patterns with mobile-first design
 
@@ -104,7 +106,7 @@ export const AdvancedFilters = ({
   const getActiveFilterCount = () => {
     return Object.values(localFilters).filter(value => 
       value !== undefined && value !== null && 
-      (Array.isArray(value) ? value.length > 0 : true)
+      (Array.isArray(value) ? value?.length > 0 : true)
     ).length;
   };
 
@@ -124,7 +126,7 @@ export const AdvancedFilters = ({
               <CardTitle className="text-sm font-medium">{group.title}</CardTitle>
               {showCount && group.options && (
                 <Badge variant="secondary" className="text-xs">
-                  {group.options.length}
+                  {group.options?.length}
                 </Badge>
               )}
             </div>
@@ -165,7 +167,7 @@ export const AdvancedFilters = ({
                       if (Array.isArray(currentValue)) {
                         const newValue = checked
                           ? [...currentValue, option.value]
-                          : currentValue.filter((v: any) => v !== option.value);
+                          : currentValue?.filter((v: any) => v !== option.value);
                         handleFilterChange(group.id, newValue);
                       } else {
                         handleFilterChange(group.id, checked ? option.value : undefined);
@@ -252,7 +254,7 @@ export const AdvancedFilters = ({
             onValueChange={(value) => handleFilterChange(group.id, value)}
           >
             <SelectTrigger>
-              <SelectValue placeholder={`Select ${group.title.toLowerCase()}`} />
+              <SelectValue placeholder={`Select ${group.title?.toLowerCase()}`} />
             </SelectTrigger>
             <SelectContent>
               {group.options?.map((option) => (
@@ -354,7 +356,7 @@ export const AdvancedFilters = ({
         className="space-y-3 overflow-y-auto"
         style={{ maxHeight: variant === 'modal' ? maxHeight : 'none' }}
       >
-        {filters.map(renderFilterGroup)}
+        {filters?.map(renderFilterGroup)}
       </div>
 
       {/* Actions */}

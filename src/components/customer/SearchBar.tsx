@@ -6,6 +6,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Search, X, Filter, Mic, Camera, TrendingUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface SearchSuggestion {
   id: string;
   text: string;
@@ -57,7 +59,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeFilters, setActiveFilters] = useState<SearchFilter[]>(
-    filters.filter(f => f.active)
+    filters?.filter(f => f.active)
   );
   const [inputValue, setInputValue] = useState(value);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -87,7 +89,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     setInputValue(newValue);
     onChange?.(newValue);
     
-    if (newValue.length > 0) {
+    if (newValue?.length > 0) {
       setIsOpen(true);
     }
   };
@@ -127,8 +129,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   };
 
   const toggleFilter = (filter: SearchFilter) => {
-    const newActiveFilters = activeFilters.some(f => f.id === filter.id)
-      ? activeFilters.filter(f => f.id !== filter.id)
+    const newActiveFilters = activeFilters?.some(f => f.id === filter.id)
+      ? activeFilters?.filter(f => f.id !== filter.id)
       : [...activeFilters, { ...filter, active: true }];
     
     setActiveFilters(newActiveFilters);
@@ -221,9 +223,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       </div>
 
       {/* Active Filters */}
-      {activeFilters.length > 0 && (
+      {activeFilters?.length > 0 && (
         <div className="flex flex-wrap gap-1 mt-2">
-          {activeFilters.map((filter) => (
+          {activeFilters?.map((filter) => (
             <Badge
               key={filter.id}
               variant="secondary"
@@ -246,16 +248,16 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       )}
 
       {/* Suggestions Dropdown */}
-      {isOpen && (suggestions.length > 0 || recentSearches.length > 0 || trendingSearches.length > 0) && (
+      {isOpen && (suggestions?.length > 0 || recentSearches?.length > 0 || trendingSearches?.length > 0) && (
         <Card ref={suggestionsRef} className="absolute top-full left-0 right-0 mt-1 z-50 max-h-96 overflow-y-auto">
           <CardContent className="p-0">
             {/* Suggestions */}
-            {suggestions.length > 0 && (
+            {suggestions?.length > 0 && (
               <div className="p-2">
                 <div className="text-xs font-medium text-muted-foreground mb-2 px-2">
                   Suggestions
                 </div>
-                {suggestions.map((suggestion) => (
+                {suggestions?.map((suggestion) => (
                   <div
                     key={suggestion.id}
                     className="flex items-center justify-between p-2 hover:bg-muted rounded cursor-pointer"
@@ -276,12 +278,12 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             )}
 
             {/* Recent Searches */}
-            {recentSearches.length > 0 && (
+            {recentSearches?.length > 0 && (
               <div className="p-2 border-t">
                 <div className="text-xs font-medium text-muted-foreground mb-2 px-2">
                   Recent Searches
                 </div>
-                {recentSearches.map((search, index) => (
+                {recentSearches?.map((search, index) => (
                   <div
                     key={index}
                     className="flex items-center gap-2 p-2 hover:bg-muted rounded cursor-pointer"
@@ -295,13 +297,13 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             )}
 
             {/* Trending Searches */}
-            {trendingSearches.length > 0 && (
+            {trendingSearches?.length > 0 && (
               <div className="p-2 border-t">
                 <div className="text-xs font-medium text-muted-foreground mb-2 px-2 flex items-center gap-1">
                   <TrendingUp className="h-3 w-3" />
                   Trending
                 </div>
-                {trendingSearches.map((search, index) => (
+                {trendingSearches?.map((search, index) => (
                   <div
                     key={index}
                     className="flex items-center gap-2 p-2 hover:bg-muted rounded cursor-pointer"
@@ -315,17 +317,17 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             )}
 
             {/* Filters */}
-            {showFilters && filters.length > 0 && (
+            {showFilters && filters?.length > 0 && (
               <div className="p-2 border-t">
                 <div className="text-xs font-medium text-muted-foreground mb-2 px-2 flex items-center gap-1">
                   <Filter className="h-3 w-3" />
                   Filters
                 </div>
                 <div className="flex flex-wrap gap-1 px-2">
-                  {filters.map((filter) => (
+                  {filters?.map((filter) => (
                     <Badge
                       key={filter.id}
-                      variant={activeFilters.some(f => f.id === filter.id) ? "default" : "outline"}
+                      variant={activeFilters?.some(f => f.id === filter.id) ? "default" : "outline"}
                       className="cursor-pointer"
                       onClick={() => toggleFilter(filter)}
                     >

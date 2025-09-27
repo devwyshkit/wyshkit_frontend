@@ -3,6 +3,8 @@ import { toast } from '@/hooks/use-toast';
 import { CartItem, Product } from '@/types/product';
 import { debounce, memoize } from '@/utils/performance-optimizer';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Unified Cart Hook - WYSHKIT Customer UI
 // Consolidates all cart functionality into a single, powerful hook
 // Replaces: useCart, useCartWorkflow, and related cart logic
@@ -135,10 +137,10 @@ export const useUnifiedCart = (options: UseUnifiedCartOptions = {}) => {
 
   // Memoized computed values for performance
   const computedValues = useMemo(() => {
-    const totalItems = cartState.items.reduce((sum, item) => sum + item.quantity, 0);
-    const totalPrice = cartState.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    const vendors = [...new Set(cartState.items.map(item => item.vendorId))];
-    const isMultiVendor = vendors.length > 1;
+    const totalItems = cartState.items?.reduce((sum, item) => sum + item.quantity, 0);
+    const totalPrice = cartState.items?.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const vendors = [...new Set(cartState.items?.map(item => item.vendorId))];
+    const isMultiVendor = vendors?.length > 1;
 
     return {
       totalItems,
@@ -151,14 +153,14 @@ export const useUnifiedCart = (options: UseUnifiedCartOptions = {}) => {
   // Memoized utility functions for performance
   const getVendorItems = useMemo(
     () => memoize((vendorId: string) => 
-      cartState.items.filter(item => item.vendorId === vendorId)
+      cartState.items?.filter(item => item.vendorId === vendorId)
     ),
     [cartState.items]
   );
 
   const getItemCount = useMemo(
     () => memoize((productId: string) => {
-      const item = cartState.items.find(item => item.id === productId);
+      const item = cartState.items?.find(item => item.id === productId);
       return item ? item.quantity : 0;
     }),
     [cartState.items]
@@ -166,7 +168,7 @@ export const useUnifiedCart = (options: UseUnifiedCartOptions = {}) => {
 
   const isItemInCart = useMemo(
     () => memoize((productId: string) => 
-      cartState.items.some(item => item.id === productId)
+      cartState.items?.some(item => item.id === productId)
     ),
     [cartState.items]
   );
@@ -211,7 +213,7 @@ export const useUnifiedCart = (options: UseUnifiedCartOptions = {}) => {
         };
 
         // Check max items limit
-        if (cartState.items.length >= maxItems) {
+        if (cartState.items?.length >= maxItems) {
           throw new Error(`Cart is full. Maximum ${maxItems} items allowed.`);
         }
 
@@ -243,7 +245,7 @@ export const useUnifiedCart = (options: UseUnifiedCartOptions = {}) => {
   const removeItem = useCallback((cartId: string) => {
     setCartState(prev => ({
       ...prev,
-      items: prev.items.filter(item => item.cartId !== cartId)
+      items: prev.items?.filter(item => item.cartId !== cartId)
     }));
 
     toast({
@@ -261,7 +263,7 @@ export const useUnifiedCart = (options: UseUnifiedCartOptions = {}) => {
 
     setCartState(prev => ({
       ...prev,
-      items: prev.items.map(item =>
+      items: prev.items?.map(item =>
         item.cartId === cartId ? { ...item, quantity } : item
       )
     }));
@@ -292,7 +294,7 @@ export const useUnifiedCart = (options: UseUnifiedCartOptions = {}) => {
   const clearVendorItems = useCallback((vendorId: string) => {
     setCartState(prev => ({
       ...prev,
-      items: prev.items.filter(item => item.vendorId !== vendorId)
+      items: prev.items?.filter(item => item.vendorId !== vendorId)
     }));
 
     toast({
@@ -310,16 +312,16 @@ export const useUnifiedCart = (options: UseUnifiedCartOptions = {}) => {
     try {
       // Mock promo code validation - replace with actual API call
       const validCodes = ['SAVE10', 'WELCOME20', 'FIRST15'];
-      const isValid = validCodes.includes(code.toUpperCase());
+      const isValid = validCodes.includes(code?.toUpperCase());
 
       if (isValid) {
-        const discountPercentage = code.toUpperCase() === 'SAVE10' ? 10 : 
-                                 code.toUpperCase() === 'WELCOME20' ? 20 : 15;
+        const discountPercentage = code?.toUpperCase() === 'SAVE10' ? 10 : 
+                                 code?.toUpperCase() === 'WELCOME20' ? 20 : 15;
         const discount = (cartState.totalPrice * discountPercentage) / 100;
 
         setWorkflow(prev => ({
           ...prev,
-          promoCode: code.toUpperCase(),
+          promoCode: code?.toUpperCase(),
           promoDiscount: discount
         }));
 
@@ -376,7 +378,7 @@ export const useUnifiedCart = (options: UseUnifiedCartOptions = {}) => {
 
   // Start checkout process
   const startCheckout = useCallback(() => {
-    if (cartState.items.length === 0) {
+    if (cartState.items?.length === 0) {
       toast({
         title: "Cart is empty",
         description: "Please add items to your cart before checkout",
@@ -390,7 +392,7 @@ export const useUnifiedCart = (options: UseUnifiedCartOptions = {}) => {
       isCheckingOut: true,
       currentStep: 'address'
     }));
-  }, [cartState.items.length]);
+  }, [cartState.items?.length]);
 
   // Complete order
   const completeOrder = useCallback(async (): Promise<void> => {
@@ -471,8 +473,8 @@ export const useUnifiedCart = (options: UseUnifiedCartOptions = {}) => {
     
     // Computed values
     finalTotal: cartState.totalPrice + workflow.deliveryFee + workflow.tax - workflow.promoDiscount,
-    hasItems: cartState.items.length > 0,
-    isEmpty: cartState.items.length === 0,
+    hasItems: cartState.items?.length > 0,
+    isEmpty: cartState.items?.length === 0,
     
     // Memoized utility functions
     getVendorItems,

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Hook for focus management
 export function useFocusManagement() {
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -21,7 +23,7 @@ export function useFocusManagement() {
     );
     
     const firstElement = focusableElements[0] as HTMLElement;
-    const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
+    const lastElement = focusableElements[focusableElements?.length - 1] as HTMLElement;
 
     const handleTabKey = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return;
@@ -62,18 +64,18 @@ export function useKeyboardNavigation(
   const currentIndexRef = useRef(0);
 
   const navigate = useCallback((direction: 'next' | 'previous') => {
-    if (items.length === 0) return;
+    if (items?.length === 0) return;
 
     let nextIndex;
     if (direction === 'next') {
       nextIndex = currentIndexRef.current + 1;
-      if (nextIndex >= items.length) {
-        nextIndex = loop ? 0 : items.length - 1;
+      if (nextIndex >= items?.length) {
+        nextIndex = loop ? 0 : items?.length - 1;
       }
     } else {
       nextIndex = currentIndexRef.current - 1;
       if (nextIndex < 0) {
-        nextIndex = loop ? items.length - 1 : 0;
+        nextIndex = loop ? items?.length - 1 : 0;
       }
     }
 
@@ -98,8 +100,8 @@ export function useKeyboardNavigation(
       items[0]?.focus();
     } else if (e.key === 'End') {
       e.preventDefault();
-      currentIndexRef.current = items.length - 1;
-      items[items.length - 1]?.focus();
+      currentIndexRef.current = items?.length - 1;
+      items[items?.length - 1]?.focus();
     }
   }, [navigate, orientation, items]);
 
@@ -161,7 +163,7 @@ export function useSkipLinks(links: Array<{ href: string; text: string }>) {
     skipContainer.style.left = '6px';
     skipContainer.style.zIndex = '1000';
 
-    links.forEach(({ href, text }) => {
+    links?.forEach(({ href, text }) => {
       const skipLink = document.createElement('a');
       skipLink.href = href;
       skipLink.textContent = text;

@@ -4,6 +4,8 @@
 import React from 'react';
 import { Product, CartItem, Vendor } from '@/types/product';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Mock Data Generators
 export const generateMockProduct = (overrides: Partial<Product> = {}): Product => ({
   id: 'p001',
@@ -175,7 +177,7 @@ export const accessibilityTests = {
     const interactiveElements = element.querySelectorAll('button, input, select, textarea, [role="button"]');
     let hasAllLabels = true;
     
-    interactiveElements.forEach(el => {
+    interactiveElements?.forEach(el => {
       const hasLabel = el.hasAttribute('aria-label') || 
                       el.hasAttribute('aria-labelledby') ||
                       el.closest('label') !== null;
@@ -194,8 +196,8 @@ export const accessibilityTests = {
     let isValidHierarchy = true;
     let lastLevel = 0;
     
-    headings.forEach(heading => {
-      const level = parseInt(heading.tagName.charAt(1));
+    headings?.forEach(heading => {
+      const level = parseInt(heading.tagName?.charAt(1));
       if (level > lastLevel + 1) {
         console.warn('Invalid heading hierarchy:', heading);
         isValidHierarchy = false;
@@ -213,7 +215,7 @@ export const accessibilityTests = {
     const textElements = element.querySelectorAll('p, span, div, h1, h2, h3, h4, h5, h6');
     let hasProperContrast = true;
     
-    textElements.forEach(el => {
+    textElements?.forEach(el => {
       const computedStyle = window.getComputedStyle(el);
       const color = computedStyle.color;
       const backgroundColor = computedStyle.backgroundColor;
@@ -338,7 +340,7 @@ export const errorTests = {
   
   // Test validation errors
   testValidationErrors: (validator: (data: any) => boolean, invalidData: any[]): boolean => {
-    return invalidData.every(data => {
+    return invalidData?.every(data => {
       try {
         const result = validator(data);
         return !result; // Should return false for invalid data

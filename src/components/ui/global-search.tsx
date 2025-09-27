@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Search, Clock, TrendingUp, X, Mic, Camera } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // GlobalSearch with Suggestions - Google/Amazon Standard
 // Voice search, image search, autocomplete, trending searches
 
@@ -133,14 +135,14 @@ export const GlobalSearch = ({
 
   // Filter suggestions based on input
   useEffect(() => {
-    if (value.trim()) {
-      const filtered = mockSuggestions.filter(s => 
-        s.text.toLowerCase().includes(value.toLowerCase())
+    if (value?.trim()) {
+      const filtered = mockSuggestions?.filter(s => 
+        s.text?.toLowerCase().includes(value?.toLowerCase())
       );
-      setSuggestions(filtered.slice(0, 6));
+      setSuggestions(filtered?.slice(0, 6));
     } else {
       // Show recent searches and trending when no input
-      const recentSuggestions = recentSearches.slice(0, 3).map(search => ({
+      const recentSuggestions = recentSearches?.slice(0, 3).map(search => ({
         id: `recent-${search}`, 
         text: search, 
         type: "recent" as const
@@ -165,9 +167,9 @@ export const GlobalSearch = ({
   }, []);
 
   const handleSearch = (query: string) => {
-    if (query.trim()) {
+    if (query?.trim()) {
       // Add to recent searches
-      const updatedRecent = [query, ...recentSearches.filter(s => s !== query)].slice(0, 10);
+      const updatedRecent = [query, ...recentSearches?.filter(s => s !== query)].slice(0, 10);
       setRecentSearches(updatedRecent);
       localStorage.setItem("wyshkit-recent-searches", JSON.stringify(updatedRecent));
       
@@ -194,7 +196,7 @@ export const GlobalSearch = ({
   const clearRecentSearches = () => {
     setRecentSearches([]);
     localStorage.removeItem("wyshkit-recent-searches");
-    setSuggestions(mockSuggestions.filter(s => s.type === "trending").slice(0, 3));
+    setSuggestions(mockSuggestions?.filter(s => s.type === "trending").slice(0, 3));
   };
 
   const handleVoiceSearch = async () => {
@@ -298,12 +300,12 @@ export const GlobalSearch = ({
         <Card className="absolute top-full left-0 right-0 mt-2 z-50 border shadow-lg">
           <CardContent className="p-0">
             {/* Header */}
-            {suggestions.length > 0 && (
+            {suggestions?.length > 0 && (
               <div className="flex items-center justify-between p-3 border-b">
                 <span className="text-sm font-medium text-muted-foreground">
-                  {value.trim() ? "Suggestions" : "Recent & Trending"}
+                  {value?.trim() ? "Suggestions" : "Recent & Trending"}
                 </span>
-                {!value.trim() && recentSearches.length > 0 && (
+                {!value?.trim() && recentSearches?.length > 0 && (
                   <Button
                     variant="ghost"
                     size="sm"
@@ -318,7 +320,7 @@ export const GlobalSearch = ({
 
             {/* Suggestions List */}
             <div className="max-h-64 overflow-y-auto">
-              {suggestions.map((suggestion) => {
+              {suggestions?.map((suggestion) => {
                 const Icon = getSuggestionIcon(suggestion.type);
                 return (
                   <button
@@ -344,7 +346,7 @@ export const GlobalSearch = ({
             </div>
 
             {/* No Results */}
-            {value.trim() && suggestions.length === 0 && (
+            {value?.trim() && suggestions?.length === 0 && (
               <div className="p-6 text-center text-muted-foreground">
                 <Search className="h-8 w-8 mx-auto mb-2 opacity-50" />
                 <p className="text-sm">No suggestions found for "{value}"</p>

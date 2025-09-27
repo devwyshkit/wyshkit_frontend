@@ -9,6 +9,8 @@ import { Heart, ShoppingCart, Trash2, Share2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "@/hooks/use-toast";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Global E-commerce Wishlist Page - Amazon/Myntra Standard
 // Save for later functionality with sharing and bulk actions
 
@@ -51,7 +53,7 @@ export default function Wishlist() {
         if (stored) {
           const items = JSON.parse(stored);
           // Mock product data for wishlist items
-          const itemsWithProducts = items.map((item: WishlistItem) => ({
+          const itemsWithProducts = items?.map((item: WishlistItem) => ({
             ...item,
             product: {
               id: item.productId,
@@ -86,11 +88,11 @@ export default function Wishlist() {
   }, []);
 
   const handleRemoveItem = (productId: string) => {
-    const updated = wishlistItems.filter(item => item.productId !== productId);
+    const updated = wishlistItems?.filter(item => item.productId !== productId);
     setWishlistItems(updated);
     
     // Update localStorage
-    const storageItems = updated.map(({ product, ...item }) => item);
+    const storageItems = updated?.map(({ product, ...item }) => item);
     localStorage.setItem('wyshkit-wishlist', JSON.stringify(storageItems));
     
     toast({
@@ -168,7 +170,7 @@ export default function Wishlist() {
     );
   }
 
-  if (wishlistItems.length === 0) {
+  if (wishlistItems?.length === 0) {
     return (
       <div className="container mx-auto px-4 py-12 text-center">
         <div className="max-w-md mx-auto">
@@ -192,7 +194,7 @@ export default function Wishlist() {
         <div className="flex items-center gap-3">
           <Heart className="h-6 w-6 text-primary" />
           <h1 className="text-2xl font-bold">My Wishlist</h1>
-          <Badge variant="secondary">{wishlistItems.length} items</Badge>
+          <Badge variant="secondary">{wishlistItems?.length} items</Badge>
         </div>
         
         <div className="flex items-center gap-2">
@@ -214,10 +216,10 @@ export default function Wishlist() {
             <div className="flex items-center gap-3">
               <input
                 type="checkbox"
-                checked={selectedItems.size === wishlistItems.length && wishlistItems.length > 0}
+                checked={selectedItems.size === wishlistItems?.length && wishlistItems?.length > 0}
                 onChange={(e) => {
                   if (e.target.checked) {
-                    setSelectedItems(new Set(wishlistItems.map(item => item.productId)));
+                    setSelectedItems(new Set(wishlistItems?.map(item => item.productId)));
                   } else {
                     setSelectedItems(new Set());
                   }
@@ -226,7 +228,7 @@ export default function Wishlist() {
               />
               <span className="text-sm text-muted-foreground">
                 {selectedItems.size > 0 
-                  ? `${selectedItems.size} of ${wishlistItems.length} selected`
+                  ? `${selectedItems.size} of ${wishlistItems?.length} selected`
                   : "Select all items"
                 }
               </span>
@@ -244,7 +246,7 @@ export default function Wishlist() {
 
       {/* Wishlist Items */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {wishlistItems.map((item) => (
+        {wishlistItems?.map((item) => (
           <div key={item.productId} className="relative group">
             {/* Selection Checkbox */}
             <div className="absolute top-2 left-2 z-10">

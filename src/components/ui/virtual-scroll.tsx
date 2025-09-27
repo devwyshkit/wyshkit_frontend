@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Virtual Scroll Component - Performance optimization for large lists
 // Following React Window patterns with mobile-first optimization
 
@@ -36,16 +38,16 @@ export const VirtualScroll = ({
   const visibleRange = useMemo(() => {
     const startIndex = Math.max(0, Math.floor(scrollTop / itemHeight) - overscan);
     const endIndex = Math.min(
-      items.length - 1,
+      items?.length - 1,
       Math.ceil((scrollTop + containerHeight) / itemHeight) + overscan
     );
     return { startIndex, endIndex };
-  }, [scrollTop, itemHeight, containerHeight, items.length, overscan]);
+  }, [scrollTop, itemHeight, containerHeight, items?.length, overscan]);
 
   // Get visible items
   const visibleItems = useMemo(() => {
     const { startIndex, endIndex } = visibleRange;
-    return items.slice(startIndex, endIndex + 1).map((item, index) => ({
+    return items?.slice(startIndex, endIndex + 1).map((item, index) => ({
       item,
       index: startIndex + index
     }));
@@ -93,7 +95,7 @@ export const VirtualScroll = ({
     );
   }
 
-  if (items.length === 0) {
+  if (items?.length === 0) {
     return (
       <div className={cn("flex items-center justify-center", className)} style={{ height: containerHeight }}>
         {emptyComponent || (
@@ -113,9 +115,9 @@ export const VirtualScroll = ({
       onScroll={handleScroll}
     >
       {/* Total height spacer */}
-      <div style={{ height: items.length * itemHeight, position: 'relative' }}>
+      <div style={{ height: items?.length * itemHeight, position: 'relative' }}>
         {/* Visible items */}
-        {visibleItems.map(({ item, index }) => (
+        {visibleItems?.map(({ item, index }) => (
           <div
             key={index}
             style={{
@@ -155,18 +157,18 @@ export const useVirtualScroll = (
     // Check if we need to load more
     if (onLoadMore && hasMore && !loading) {
       const scrollBottom = newScrollTop + containerHeight;
-      const totalHeight = items.length * itemHeight;
+      const totalHeight = items?.length * itemHeight;
       
       if (scrollBottom >= totalHeight - threshold) {
         onLoadMore();
       }
     }
-  }, [items.length, itemHeight, containerHeight, threshold, onLoadMore, hasMore, loading]);
+  }, [items?.length, itemHeight, containerHeight, threshold, onLoadMore, hasMore, loading]);
 
   return {
     scrollTop,
     handleScroll,
-    isNearBottom: scrollTop + containerHeight >= (items.length * itemHeight) - threshold
+    isNearBottom: scrollTop + containerHeight >= (items?.length * itemHeight) - threshold
   };
 };
 
@@ -200,7 +202,7 @@ export const VirtualGrid = ({
   // Calculate grid dimensions
   const gridDimensions = useMemo(() => {
     const itemsPerRow = Math.floor((containerWidth + gap) / (itemWidth + gap));
-    const totalRows = Math.ceil(items.length / itemsPerRow);
+    const totalRows = Math.ceil(items?.length / itemsPerRow);
     const rowHeight = itemHeight + gap;
     
     return {
@@ -209,7 +211,7 @@ export const VirtualGrid = ({
       rowHeight,
       totalHeight: totalRows * rowHeight
     };
-  }, [items.length, itemWidth, itemHeight, gap, containerWidth]);
+  }, [items?.length, itemWidth, itemHeight, gap, containerWidth]);
 
   // Calculate visible range
   const visibleRange = useMemo(() => {
@@ -230,7 +232,7 @@ export const VirtualGrid = ({
     for (let row = startRow; row <= endRow; row++) {
       for (let col = 0; col < gridDimensions.itemsPerRow; col++) {
         const index = row * gridDimensions.itemsPerRow + col;
-        if (index < items.length) {
+        if (index < items?.length) {
           items.push({
             item: items[index],
             index,
@@ -256,7 +258,7 @@ export const VirtualGrid = ({
       onScroll={handleScroll}
     >
       <div style={{ height: gridDimensions.totalHeight, position: 'relative' }}>
-        {visibleItems.map(({ item, index, row, col }) => (
+        {visibleItems?.map(({ item, index, row, col }) => (
           <div
             key={index}
             style={{

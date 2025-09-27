@@ -7,6 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { useIsMobile, useDeviceType } from "@/hooks/use-mobile";
 import { Toaster } from "@/components/ui/toaster";
 import { MobileBleedingFix } from "@/components/ui/mobile-bleeding-fix";
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   LayoutDashboard, 
   Package, 
@@ -76,19 +78,6 @@ const getRoleConfig = (role: "seller" | "admin" | "kam") => {
       ]
     }
   };
-  const handleLogoClick = () => {
-    if (role === 'seller') {
-      navigate('/seller/dashboard');
-    } else if (role === 'kam') {
-      navigate('/kam/dashboard');
-    } else if (role === 'admin') {
-      navigate('/admin/dashboard');
-    } else {
-      navigate('/');
-    }
-  };
-
-
   
   return configs[role];
 };
@@ -101,6 +90,18 @@ export default function UnifiedBusinessLayout({ role }: UnifiedBusinessLayoutPro
   
   const config = getRoleConfig(role);
   const navigationItems = config.navigation;
+
+  const handleLogoClick = () => {
+    if (role === 'seller') {
+      navigate('/seller/dashboard');
+    } else if (role === 'kam') {
+      navigate('/kam/dashboard');
+    } else if (role === 'admin') {
+      navigate('/admin/dashboard');
+    } else {
+      navigate('/');
+    }
+  };
 
   // Mobile Layout - Following Customer UI DLS
   if (isMobile) {
@@ -155,7 +156,7 @@ export default function UnifiedBusinessLayout({ role }: UnifiedBusinessLayoutPro
 
         {/* PWA Bottom Navigation - Business Context */}
         <BottomAppBar className="border-t border-border/50 bg-card/95 backdrop-blur-md fixed bottom-0 left-0 right-0 z-bottom-bar">
-          {navigationItems.slice(0, 5).map((item) => (
+          {navigationItems?.slice(0, 5).map((item) => (
             <BottomAppBarItem
               key={item.path}
               active={location.pathname === item.path}
@@ -205,7 +206,7 @@ export default function UnifiedBusinessLayout({ role }: UnifiedBusinessLayoutPro
           
           {/* Desktop Navigation */}
           <nav className="flex items-center gap-1">
-            {navigationItems.map((item) => (
+            {navigationItems?.map((item) => (
               <Button
                 key={item.path}
                 variant={location.pathname === item.path ? "default" : "ghost"}

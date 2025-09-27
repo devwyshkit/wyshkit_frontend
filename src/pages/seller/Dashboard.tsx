@@ -11,12 +11,15 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { 
   BusinessStatsCard, 
   BusinessOrderCard, 
+  BusinessSearch,
   BusinessGrid,
   BusinessSectionHeader,
   BusinessActionBar
 } from "@/components/ui/unified-business-system";
 import { ShoppingBag, TrendingUp, Star, Eye, Plus, AlertCircle, Package, DollarSign, Users, CheckCircle, Clock, AlertTriangle } from "lucide-react";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Mobile-First Seller Dashboard using Customer UI DLS
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -125,7 +128,7 @@ const Dashboard = () => {
           subtitle="Key metrics for your business"
         />
         <BusinessGrid columns={{ mobile: 2, tablet: 2, desktop: 4 }} gap="md">
-          {metrics.map((metric, index) => (
+          {metrics?.map((metric, index) => (
             <BusinessStatsCard
               key={index}
               title={metric.title}
@@ -157,7 +160,7 @@ const Dashboard = () => {
           }
         />
         <BusinessGrid columns={{ mobile: 1, tablet: 1, desktop: 1 }} gap="md">
-          {urgentOrders.map((order) => (
+          {urgentOrders?.map((order) => (
             <BusinessOrderCard
               key={order.id}
               id={order.id}

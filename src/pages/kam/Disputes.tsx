@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 const KAMDisputes = () => {
   const [selectedDispute, setSelectedDispute] = useState<string | null>(null);
   const [resolutionNote, setResolutionNote] = useState('');
@@ -119,8 +121,8 @@ const KAMDisputes = () => {
     }
   };
 
-  const activeDisputes = disputes.filter(d => d.status !== 'resolved');
-  const resolvedDisputes = disputes.filter(d => d.status === 'resolved');
+  const activeDisputes = disputes?.filter(d => d.status !== 'resolved');
+  const resolvedDisputes = disputes?.filter(d => d.status === 'resolved');
 
   return (
     <div className="p-4 space-y-6 bg-background min-h-screen">
@@ -132,10 +134,10 @@ const KAMDisputes = () => {
         </div>
         <div className="flex gap-2">
           <Badge variant="destructive" className="bg-destructive/20 text-destructive">
-            {activeDisputes.filter(d => d.priority === 'urgent').length} urgent
+            {activeDisputes?.filter(d => d.priority === 'urgent').length} urgent
           </Badge>
           <Badge variant="secondary" className="bg-accent/20 text-accent">
-            {activeDisputes.length} active
+            {activeDisputes?.length} active
           </Badge>
         </div>
       </div>
@@ -143,12 +145,12 @@ const KAMDisputes = () => {
       {/* Dispute Tabs */}
       <Tabs defaultValue="active" className="w-full">
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="active">Active Disputes ({activeDisputes.length})</TabsTrigger>
-          <TabsTrigger value="resolved">Resolved ({resolvedDisputes.length})</TabsTrigger>
+          <TabsTrigger value="active">Active Disputes ({activeDisputes?.length})</TabsTrigger>
+          <TabsTrigger value="resolved">Resolved ({resolvedDisputes?.length})</TabsTrigger>
         </TabsList>
         
         <TabsContent value="active" className="space-y-4">
-          {activeDisputes.map((dispute) => (
+          {activeDisputes?.map((dispute) => (
             <Card key={dispute.id} className="hover:shadow-md transition-shadow">
               <CardHeader className="pb-3">
                 <div className="flex items-start justify-between">
@@ -239,7 +241,7 @@ const KAMDisputes = () => {
                             <div>
                               <h4 className="font-medium mb-2">Dispute Timeline</h4>
                               <div className="space-y-3">
-                                {dispute.timeline.map((event, index) => (
+                                {dispute.timeline?.map((event, index) => (
                                   <div key={index} className="flex items-start gap-3">
                                     <div className="flex-shrink-0 mt-0.5">
                                       {getTimelineIcon(event.type)}
@@ -315,7 +317,7 @@ const KAMDisputes = () => {
         </TabsContent>
 
         <TabsContent value="resolved" className="space-y-4">
-          {resolvedDisputes.map((dispute) => (
+          {resolvedDisputes?.map((dispute) => (
             <Card key={dispute.id} className="opacity-75">
               <CardHeader className="pb-3">
                 <div className="flex items-start justify-between">

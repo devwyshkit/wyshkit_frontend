@@ -13,6 +13,8 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { toast } from "@/hooks/use-toast";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface ExportFilters {
   dateRange: {
     from: Date | null;
@@ -83,7 +85,7 @@ const ExportReportModal = ({ isOpen, onClose, onExport }: ExportReportModalProps
     setFilters(prev => ({
       ...prev,
       reportTypes: prev.reportTypes.includes(reportId)
-        ? prev.reportTypes.filter(id => id !== reportId)
+        ? prev.reportTypes?.filter(id => id !== reportId)
         : [...prev.reportTypes, reportId]
     }));
   };
@@ -99,7 +101,7 @@ const ExportReportModal = ({ isOpen, onClose, onExport }: ExportReportModalProps
   };
 
   const handleExport = () => {
-    if (filters.reportTypes.length === 0) {
+    if (filters.reportTypes?.length === 0) {
       toast({
         title: "Select Report Types",
         description: "Please select at least one report type to export",
@@ -112,7 +114,7 @@ const ExportReportModal = ({ isOpen, onClose, onExport }: ExportReportModalProps
     
     toast({
       title: "Export Started!",
-      description: `Generating ${filters.reportTypes.length} report(s) in ${filters.format.toUpperCase()} format`,
+      description: `Generating ${filters.reportTypes?.length} report(s) in ${filters.format?.toUpperCase()} format`,
     });
     
     // Mock download process
@@ -126,7 +128,7 @@ const ExportReportModal = ({ isOpen, onClose, onExport }: ExportReportModalProps
     onClose();
   };
 
-  const getSelectedReportsCount = () => filters.reportTypes.length;
+  const getSelectedReportsCount = () => filters.reportTypes?.length;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -263,7 +265,7 @@ const ExportReportModal = ({ isOpen, onClose, onExport }: ExportReportModalProps
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              {reportTypes.map(report => {
+              {reportTypes?.map(report => {
                 const ReportIcon = report.icon;
                 const isSelected = filters.reportTypes.includes(report.id);
                 
@@ -303,7 +305,7 @@ const ExportReportModal = ({ isOpen, onClose, onExport }: ExportReportModalProps
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-3 gap-3">
-                {formatOptions.map(format => {
+                {formatOptions?.map(format => {
                   const FormatIcon = format.icon;
                   const isSelected = filters.format === format.id;
                   
@@ -367,7 +369,7 @@ const ExportReportModal = ({ isOpen, onClose, onExport }: ExportReportModalProps
                 `${format(filters.dateRange.from, "MMM d")} - ${format(filters.dateRange.to, "MMM d, yyyy")}` :
                 'Select date range'}</p>
               <p>• Reports: {getSelectedReportsCount()} type(s) selected</p>
-              <p>• Format: {filters.format.toUpperCase()}</p>
+              <p>• Format: {filters.format?.toUpperCase()}</p>
               <p>• Options: {filters.includeCharts ? 'Charts included' : 'No charts'}, {filters.includeDetails ? 'Detailed data' : 'Summary only'}</p>
             </div>
           </div>
@@ -380,7 +382,7 @@ const ExportReportModal = ({ isOpen, onClose, onExport }: ExportReportModalProps
             <Button
               onClick={handleExport}
               className="flex-1"
-              disabled={filters.reportTypes.length === 0}
+              disabled={filters.reportTypes?.length === 0}
             >
               <Download className="h-4 w-4 mr-2" />
               Export Report{getSelectedReportsCount() > 1 ? 's' : ''}

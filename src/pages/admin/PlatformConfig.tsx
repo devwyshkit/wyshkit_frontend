@@ -8,6 +8,8 @@ import { Slider } from '@/components/ui/slider';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   Settings, 
   DollarSign, 
@@ -367,7 +369,7 @@ const PlatformConfig = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            {recentChanges.map((change, index) => (
+            {recentChanges?.map((change, index) => (
               <div key={index} className="flex items-center justify-between p-3 rounded-lg border bg-card">
                 <div className="flex-1">
                   <p className="text-sm font-medium">{change.change}</p>

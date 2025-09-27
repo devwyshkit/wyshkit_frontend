@@ -21,6 +21,8 @@ import { cn } from '@/lib/utils';
 import { useUnifiedCart } from '@/hooks/use-unified-cart';
 import { CartItem } from '@/types/product';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Unified Cart Component - WYSHKIT Customer UI
 // Consolidates all cart functionality into a single, powerful component
 // Replaces: Cart, MultiVendorCart, FloatingCart, and related components
@@ -77,7 +79,7 @@ export const UnifiedCart = ({
 
   // Handle promo code application
   const handleApplyPromo = async () => {
-    if (!promoCode.trim()) return;
+    if (!promoCode?.trim()) return;
     
     setIsApplyingPromo(true);
     try {
@@ -166,7 +168,7 @@ export const UnifiedCart = ({
   const renderVendorGroup = (vendorId: string) => {
     const vendorItems = getVendorItems(vendorId);
     const vendor = vendorItems[0]?.vendor;
-    const vendorTotal = vendorItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const vendorTotal = vendorItems?.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
     return (
       <div key={vendorId} className="space-y-2">
@@ -180,7 +182,7 @@ export const UnifiedCart = ({
             </div>
             <div>
               <p className="text-sm font-medium">{vendor?.name}</p>
-              <p className="text-xs text-muted-foreground">{vendorItems.length} items</p>
+              <p className="text-xs text-muted-foreground">{vendorItems?.length} items</p>
             </div>
           </div>
           <div className="text-right">
@@ -198,7 +200,7 @@ export const UnifiedCart = ({
 
         {/* Vendor Items */}
         <div className="space-y-1">
-          {vendorItems.map(renderCartItem)}
+          {vendorItems?.map(renderCartItem)}
         </div>
       </div>
     );
@@ -268,11 +270,11 @@ export const UnifiedCart = ({
         <div className="max-h-64 overflow-y-auto">
           {showVendorGrouping && isMultiVendor ? (
             <div className="space-y-4 p-3">
-              {vendors.map(renderVendorGroup)}
+              {vendors?.map(renderVendorGroup)}
             </div>
           ) : (
             <div className="space-y-1">
-              {items.map(renderCartItem)}
+              {items?.map(renderCartItem)}
             </div>
           )}
         </div>
@@ -314,7 +316,7 @@ export const UnifiedCart = ({
                 <Button
                   size="sm"
                   onClick={handleApplyPromo}
-                  disabled={!promoCode.trim() || isApplyingPromo}
+                  disabled={!promoCode?.trim() || isApplyingPromo}
                   className="h-8 px-3"
                 >
                   Apply

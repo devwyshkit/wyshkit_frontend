@@ -6,6 +6,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 import { useToast } from '@/hooks/use-toast';
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   TrendingUp, 
   TrendingDown,
@@ -153,7 +155,7 @@ const AdminAnalytics = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground capitalize">
-                      {key.replace(/([A-Z])/g, ' $1').trim()}
+                      {key?.replace(/([A-Z])/g, ' $1').trim()}
                     </p>
                     <p className="text-2xl font-bold">{data.value}</p>
                     <div className={`flex items-center gap-1 text-sm ${getTrendColor(data.trend)}`}>
@@ -210,7 +212,7 @@ const AdminAnalytics = () => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {categoryPerformance.map((category, index) => (
+                  {categoryPerformance?.map((category, index) => (
                     <div key={index} className="flex items-center justify-between">
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
@@ -236,7 +238,7 @@ const AdminAnalytics = () => {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {topPerformingVendors.map((vendor, index) => (
+                {topPerformingVendors?.map((vendor, index) => (
                   <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold">
@@ -545,7 +547,7 @@ const AdminAnalytics = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            {recentAlerts.map((alert, index) => (
+            {recentAlerts?.map((alert, index) => (
               <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
                 <div className="flex items-center gap-3">
                   <AlertTriangle className="h-4 w-4 text-accent" />

@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface ExportFormat {
   id: string;
   label: string;
@@ -133,18 +135,18 @@ export function ExportSystem<T>({
               Export {getContextLabel()}
             </CardTitle>
             <p className="text-sm text-muted-foreground">
-              Export {data.length} {getContextLabel().toLowerCase()} in various formats
+              Export {data?.length} {getContextLabel().toLowerCase()} in various formats
             </p>
           </div>
           <Badge variant="secondary">
-            {data.length} items
+            {data?.length} items
           </Badge>
         </div>
       </CardHeader>
       
       <CardContent className="pt-0">
         <div className="grid grid-cols-2 gap-2">
-          {formats.map((format) => {
+          {formats?.map((format) => {
             const Icon = format.icon;
             const isCurrentlyExporting = isExporting === format.id;
             

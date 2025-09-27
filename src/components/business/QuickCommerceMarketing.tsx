@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Quick Commerce Marketing Components - Swiggy/Zomato Pattern for Gifting
 // Flash sales, time-sensitive offers, quick delivery promises
 
@@ -119,7 +121,7 @@ export const QuickCommerceMarketing = ({ className }: QuickCommerceMarketingProp
           snapAlign="start"
           className="pb-4"
         >
-          {flashSales.map((sale) => (
+          {flashSales?.map((sale) => (
             <Card key={sale.id} className="w-64 border-0 shadow-md bg-card overflow-hidden group cursor-pointer hover:shadow-lg transition-all duration-200 h-fit">
               <CardContent className="p-0">
                 {/* Flash Sale Image with Clean Overlay */}

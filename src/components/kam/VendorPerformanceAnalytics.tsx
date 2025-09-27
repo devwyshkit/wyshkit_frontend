@@ -7,6 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Progress } from '@/components/ui/progress';
 import { TrendingUp, TrendingDown, Star, Target, Users, ShoppingCart, Calendar, Award } from 'lucide-react';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface VendorPerformance {
   id: string;
   vendorName: string;
@@ -114,13 +116,13 @@ export const VendorPerformanceAnalytics: React.FC = () => {
     return value > 0 ? 'text-success' : 'text-destructive';
   };
 
-  const filteredVendors = mockPerformanceData.filter(vendor =>
+  const filteredVendors = mockPerformanceData?.filter(vendor =>
     selectedCategory === 'all' || vendor.category === selectedCategory
   );
 
-  const totalRevenue = filteredVendors.reduce((sum, v) => sum + v.monthlyRevenue, 0);
-  const avgRating = filteredVendors.reduce((sum, v) => sum + v.rating, 0) / filteredVendors.length;
-  const totalOrders = filteredVendors.reduce((sum, v) => sum + v.orderCount, 0);
+  const totalRevenue = filteredVendors?.reduce((sum, v) => sum + v.monthlyRevenue, 0);
+  const avgRating = filteredVendors?.reduce((sum, v) => sum + v.rating, 0) / filteredVendors?.length;
+  const totalOrders = filteredVendors?.reduce((sum, v) => sum + v.orderCount, 0);
 
   return (
     <div className="space-y-6">
@@ -171,7 +173,7 @@ export const VendorPerformanceAnalytics: React.FC = () => {
               <Users className="h-8 w-8 text-secondary" />
               <div>
                 <p className="text-sm font-medium">Active Vendors</p>
-                <p className="text-2xl font-bold">{filteredVendors.length}</p>
+                <p className="text-2xl font-bold">{filteredVendors?.length}</p>
                 <p className="text-xs text-success">2 new this month</p>
               </div>
             </div>
@@ -227,7 +229,7 @@ export const VendorPerformanceAnalytics: React.FC = () => {
 
         <TabsContent value="overview" className="space-y-4">
           <div className="grid gap-4">
-            {filteredVendors.map(vendor => (
+            {filteredVendors?.map(vendor => (
               <Card key={vendor.id}>
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between mb-4">
@@ -240,7 +242,7 @@ export const VendorPerformanceAnalytics: React.FC = () => {
                         <p className="text-sm text-muted-foreground">{vendor.category}</p>
                         <div className="flex items-center gap-2 mt-1">
                           <Badge variant="outline" className={getTierColor(vendor.tier)}>
-                            {vendor.tier.toUpperCase()} TIER
+                            {vendor.tier?.toUpperCase()} TIER
                           </Badge>
                           <div className="flex items-center gap-1">
                             <Star className="h-3 w-3 fill-accent text-accent" />
@@ -328,7 +330,7 @@ export const VendorPerformanceAnalytics: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredVendors.map(vendor => (
+                    {filteredVendors?.map(vendor => (
                       <tr key={vendor.id} className="border-b">
                         <td className="p-2">
                           <div>

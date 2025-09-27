@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { useMemo } from "react";
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   Package, 
   DollarSign, 
@@ -134,7 +136,7 @@ const UnifiedDashboard = () => {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {stats.map((stat) => {
+          {stats?.map((stat) => {
             const Icon = stat.icon;
             return (
               <Card key={stat.id} className="h-32 cursor-pointer hover:shadow-lg transition-shadow border border-border">
@@ -173,7 +175,7 @@ const UnifiedDashboard = () => {
                 </Button>
               </CardHeader>
               <CardContent className="space-y-4">
-                {activities.map((activity) => (
+                {activities?.map((activity) => (
                   <Card 
                     key={activity.id} 
                     className="p-4 cursor-pointer hover:shadow-sm transition-shadow border border-border"
@@ -206,7 +208,7 @@ const UnifiedDashboard = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                {alerts.map((alert, index) => (
+                {alerts?.map((alert, index) => (
                   <Card 
                     key={index}
                     className="p-3 cursor-pointer bg-warning/10 border-warning/20"

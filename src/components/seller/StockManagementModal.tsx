@@ -11,6 +11,8 @@ import { Separator } from "@/components/ui/separator";
 import { AlertTriangle, Package, Plus, TrendingDown, Bell } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface LowStockItem {
   id: string;
   name: string;
@@ -109,7 +111,7 @@ const StockManagementModal = ({
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <AlertTriangle className="h-5 w-5 text-destructive" />
                   <span className="text-lg font-semibold text-destructive">
-                    {lowStockItems.filter(item => getUrgencyLevel(item).level === 'critical').length}
+                    {lowStockItems?.filter(item => getUrgencyLevel(item).level === 'critical').length}
                   </span>
                 </div>
                 <p className="text-sm text-muted-foreground">Critical Stock</p>
@@ -121,7 +123,7 @@ const StockManagementModal = ({
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <TrendingDown className="h-5 w-5 text-accent" />
                   <span className="text-lg font-semibold text-accent">
-                    {lowStockItems.filter(item => getUrgencyLevel(item).level === 'warning').length}
+                    {lowStockItems?.filter(item => getUrgencyLevel(item).level === 'warning').length}
                   </span>
                 </div>
                 <p className="text-sm text-muted-foreground">Warning Level</p>
@@ -132,7 +134,7 @@ const StockManagementModal = ({
               <CardContent className="p-4 text-center">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Package className="h-5 w-5 text-primary" />
-                  <span className="text-lg font-semibold">{lowStockItems.length}</span>
+                  <span className="text-lg font-semibold">{lowStockItems?.length}</span>
                 </div>
                 <p className="text-sm text-muted-foreground">Total Items</p>
               </CardContent>
@@ -143,7 +145,7 @@ const StockManagementModal = ({
           <div className="space-y-3">
             <h4 className="font-medium">Items Requiring Attention</h4>
             <div className="space-y-2 max-h-96 overflow-y-auto">
-              {lowStockItems.map((item) => {
+              {lowStockItems?.map((item) => {
                 const urgency = getUrgencyLevel(item);
                 const daysLeft = estimatedDaysLeft(item);
                 
@@ -155,7 +157,7 @@ const StockManagementModal = ({
                           <div className="flex items-center gap-2 mb-2">
                             <h5 className="font-medium">{item.name}</h5>
                             <Badge className={`${urgency.bg} ${urgency.color} text-xs`}>
-                              {urgency.level.toUpperCase()}
+                              {urgency.level?.toUpperCase()}
                             </Badge>
                           </div>
                           

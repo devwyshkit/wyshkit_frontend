@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import { UserRole } from "@/utils/roleUtils";
 import { User, Shield, Store, Target } from "lucide-react";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface RoleOption {
   role: UserRole;
   title: string;
@@ -71,7 +73,7 @@ const RoleSwitcher = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {roleOptions.map((option) => (
+          {roleOptions?.map((option) => (
             <Card 
               key={option.role} 
               className="cursor-pointer hover:shadow-lg transition-shadow border-2 hover:border-primary/50"

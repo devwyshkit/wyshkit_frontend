@@ -7,6 +7,8 @@ import { useOrderWorkflow, type Order, type OrderStatus } from "@/hooks/useOrder
 import { useState } from "react";
 import { Clock, CheckCircle, AlertCircle, Package, Truck } from "lucide-react";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface OrderTimelineProps {
   order: Order;
   canUpdate?: boolean;
@@ -43,16 +45,16 @@ export const OrderTimeline = ({ order, canUpdate = false }: OrderTimelineProps) 
   const [showUpdate, setShowUpdate] = useState(false);
 
   const handleStatusUpdate = async (newStatus: OrderStatus) => {
-    if (updateNote.trim()) {
+    if (updateNote?.trim()) {
       await updateOrderStatus(order.id, newStatus, updateNote);
       setUpdateNote('');
       setShowUpdate(false);
     }
   };
 
-  const timelineItems = order.timeline.map((event, index) => ({
+  const timelineItems = order.timeline?.map((event, index) => ({
     id: index.toString(),
-    title: event.status.replace('_', ' ').toUpperCase(),
+    title: event.status?.replace('_', ' ').toUpperCase(),
     description: event.note || `Order status changed to ${event.status}`,
     timestamp: event.timestamp.toLocaleDateString(),
     icon: getStatusIcon(event.status),
@@ -77,7 +79,7 @@ export const OrderTimeline = ({ order, canUpdate = false }: OrderTimelineProps) 
         <CardTitle className="flex items-center justify-between">
           <span>Order Timeline</span>
           <Badge variant="outline" className="ml-2">
-            {order.status.replace('_', ' ').toUpperCase()}
+            {order.status?.replace('_', ' ').toUpperCase()}
           </Badge>
         </CardTitle>
       </CardHeader>
@@ -104,7 +106,7 @@ export const OrderTimeline = ({ order, canUpdate = false }: OrderTimelineProps) 
                 <div className="flex gap-2">
                   <Button 
                     onClick={() => handleStatusUpdate(nextStatus[order.status]!)}
-                    disabled={!updateNote.trim() || isLoading}
+                    disabled={!updateNote?.trim() || isLoading}
                     className="flex-1"
                   >
                     {isLoading ? 'Updating...' : 'Update Status'}

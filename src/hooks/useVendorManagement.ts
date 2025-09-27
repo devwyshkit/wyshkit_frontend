@@ -1,6 +1,8 @@
 import { useState, useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 export type VendorStatus = 'pending' | 'approved' | 'suspended' | 'rejected';
 
 export interface Vendor {
@@ -36,7 +38,7 @@ export const useVendorManagement = () => {
     await new Promise(resolve => setTimeout(resolve, 1500));
     
     queryClient.setQueryData(['vendors'], (oldVendors: Vendor[] = []) => {
-      return oldVendors.map(vendor => {
+      return oldVendors?.map(vendor => {
         if (vendor.id === vendorId) {
           return {
             ...vendor,
@@ -57,7 +59,7 @@ export const useVendorManagement = () => {
     await new Promise(resolve => setTimeout(resolve, 1000));
     
     queryClient.setQueryData(['vendors'], (oldVendors: Vendor[] = []) => {
-      return oldVendors.map(vendor => {
+      return oldVendors?.map(vendor => {
         if (vendor.id === vendorId) {
           return {
             ...vendor,
@@ -78,11 +80,11 @@ export const useVendorManagement = () => {
     await new Promise(resolve => setTimeout(resolve, 800));
     
     queryClient.setQueryData(['vendors'], (oldVendors: Vendor[] = []) => {
-      return oldVendors.map(vendor => {
+      return oldVendors?.map(vendor => {
         if (vendor.id === vendorId) {
           return {
             ...vendor,
-            documents: vendor.documents.map(doc => 
+            documents: vendor.documents?.map(doc => 
               doc.type === documentType ? { ...doc, verified } : doc
             )
           };

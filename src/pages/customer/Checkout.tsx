@@ -23,6 +23,8 @@ import {
 import { useCartWorkflow } from "@/hooks/useCartWorkflow";
 import { useToast } from "@/hooks/use-toast";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // WYSHKIT Checkout Page - Amazon one-page checkout pattern
 // Following specification for streamlined order completion
 export default function Checkout() {
@@ -110,7 +112,7 @@ export default function Checkout() {
     setIsProcessing(true);
     
     try {
-      const selectedAddr = addresses.find(addr => addr.id === selectedAddress);
+      const selectedAddr = addresses?.find(addr => addr.id === selectedAddress);
       const result = await checkout(selectedAddr, selectedPayment);
       
       if (result.success) {
@@ -167,7 +169,7 @@ export default function Checkout() {
           </CardHeader>
           <CardContent>
             <RadioGroup value={selectedAddress} onValueChange={setSelectedAddress}>
-              {addresses.map((address) => (
+              {addresses?.map((address) => (
                 <div key={address.id} className="flex items-start space-x-3 space-y-0 p-3 border border-border/50 rounded-lg">
                   <RadioGroupItem value={address.id} id={address.id} className="mt-1" />
                   <div className="flex-1">
@@ -250,7 +252,7 @@ export default function Checkout() {
           </CardHeader>
           <CardContent>
             <RadioGroup value={selectedPayment} onValueChange={setSelectedPayment}>
-              {paymentMethods.map((method) => (
+              {paymentMethods?.map((method) => (
                 <div key={method.id} className="flex items-center space-x-3 space-y-0 p-3 border border-border/50 rounded-lg">
                   <RadioGroupItem value={method.id} id={method.id} />
                   <method.icon className="h-5 w-5 text-muted-foreground" />

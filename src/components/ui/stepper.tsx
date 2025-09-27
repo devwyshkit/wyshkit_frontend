@@ -2,6 +2,8 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Check } from "lucide-react"
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface StepperItem {
   id: string
   title: string
@@ -27,7 +29,7 @@ export function Stepper({
   if (orientation === "vertical") {
     return (
       <div className={cn("space-y-4", className)}>
-        {steps.map((step, index) => {
+        {steps?.map((step, index) => {
           const stepNumber = index + 1
           const isCompleted = stepNumber < currentStep
           const isCurrent = stepNumber === currentStep
@@ -36,7 +38,7 @@ export function Stepper({
           return (
             <div key={step.id} className="relative flex items-start">
               {/* Vertical line */}
-              {index !== steps.length - 1 && (
+              {index !== steps?.length - 1 && (
                 <div className="absolute left-4 top-8 w-0.5 h-8 bg-border" />
               )}
               
@@ -84,12 +86,12 @@ export function Stepper({
 
   return (
     <div className={cn("flex items-center", className)}>
-      {steps.map((step, index) => {
+      {steps?.map((step, index) => {
         const stepNumber = index + 1
         const isCompleted = stepNumber < currentStep
         const isCurrent = stepNumber === currentStep
         const isPending = stepNumber > currentStep
-        const isLast = index === steps.length - 1
+        const isLast = index === steps?.length - 1
 
         return (
           <React.Fragment key={step.id}>

@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Timeline } from "@/components/ui/timeline";
 import { useOrderRealtimeUpdates } from "@/hooks/use-realtime-updates";
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   ArrowLeft, 
   Package, 
@@ -38,10 +40,10 @@ export default function Orders() {
   const { isConnected, connectionStatus } = useOrderRealtimeUpdates(
     activeOrderIds[0] || '', // Subscribe to first active order for demo
     {
-      enabled: activeOrderIds.length > 0,
+      enabled: activeOrderIds?.length > 0,
       onStatusUpdate: (status) => {
         // Update order status in real-time
-        setOrders(prev => prev.map(order => 
+        setOrders(prev => prev?.map(order => 
           order.id === activeOrderIds[0] 
             ? { ...order, status }
             : order
@@ -49,7 +51,7 @@ export default function Orders() {
       },
       onDeliveryUpdate: (update) => {
         // Update delivery information
-        setOrders(prev => prev.map(order => 
+        setOrders(prev => prev?.map(order => 
           order.id === activeOrderIds[0] 
             ? { ...order, deliveryPartner: update.deliveryPartner, progress: update.progress }
             : order
@@ -57,7 +59,7 @@ export default function Orders() {
       },
       onPreviewReady: () => {
         // Handle preview ready notification
-        setOrders(prev => prev.map(order => 
+        setOrders(prev => prev?.map(order => 
           order.id === activeOrderIds[0] 
             ? { ...order, status: 'preview_ready' }
             : order
@@ -152,7 +154,7 @@ export default function Orders() {
     }
   };
 
-  const filteredOrders = orders.filter(order => {
+  const filteredOrders = orders?.filter(order => {
     switch (selectedTab) {
       case "delivered": return order.status === "delivered";
       case "custom": return order.type === "custom";
@@ -201,7 +203,7 @@ export default function Orders() {
             </Button>
             <div>
               <h1 className="text-lg font-semibold">Your Orders</h1>
-              <p className="text-sm text-muted-foreground">{orders.length} total orders</p>
+              <p className="text-sm text-muted-foreground">{orders?.length} total orders</p>
             </div>
           </div>
           
@@ -233,7 +235,7 @@ export default function Orders() {
           </TabsList>
 
           <TabsContent value={selectedTab} className="mt-6 space-y-4">
-            {filteredOrders.map((order) => (
+            {filteredOrders?.map((order) => (
               <Card 
                 key={order.id} 
                 className="cursor-pointer hover:shadow-md transition-shadow"
@@ -365,7 +367,7 @@ export default function Orders() {
 
                   {/* Compact Timeline */}
                   <div className="space-y-2">
-                    {order.timeline.map((item, index) => (
+                    {order.timeline?.map((item, index) => (
                       <div key={index} className="flex items-center gap-3 text-xs">
                         <div className={`w-2 h-2 rounded-full ${item.completed ? 'bg-primary' : 'bg-muted'}`} />
                         <span className={item.completed ? 'text-foreground' : 'text-muted-foreground'}>
@@ -390,7 +392,7 @@ export default function Orders() {
               </Card>
             ))}
 
-            {filteredOrders.length === 0 && (
+            {filteredOrders?.length === 0 && (
               <div className="text-center py-12">
                 <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
                   <Package className="h-8 w-8 text-muted-foreground" />

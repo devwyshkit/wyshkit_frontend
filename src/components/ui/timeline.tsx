@@ -1,6 +1,8 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface TimelineItem {
   id: string
   title: string
@@ -18,10 +20,10 @@ interface TimelineProps {
 export function Timeline({ items, className }: TimelineProps) {
   return (
     <div className={cn("relative", className)}>
-      {items.map((item, index) => (
+      {items?.map((item, index) => (
         <div key={item.id} className="relative flex items-start group">
           {/* Timeline line */}
-          {index !== items.length - 1 && (
+          {index !== items?.length - 1 && (
             <div className="absolute left-4 top-8 w-0.5 h-full bg-border group-last:hidden" />
           )}
           
@@ -66,7 +68,7 @@ export function Timeline({ items, className }: TimelineProps) {
 export function TimelineVertical({ items, className }: TimelineProps) {
   return (
     <div className={cn("space-y-6", className)}>
-      {items.map((item, index) => (
+      {items?.map((item, index) => (
         <div key={item.id} className="relative">
           <div className="flex items-center space-x-4">
             <div
@@ -99,7 +101,7 @@ export function TimelineVertical({ items, className }: TimelineProps) {
               )}
             </div>
           </div>
-          {index !== items.length - 1 && (
+          {index !== items?.length - 1 && (
             <div className="ml-5 mt-2 h-6 w-0.5 bg-border" />
           )}
         </div>

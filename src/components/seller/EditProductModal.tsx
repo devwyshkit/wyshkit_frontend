@@ -13,6 +13,8 @@ import { Separator } from "@/components/ui/separator";
 import { Upload, X, Camera, Edit, Package, Settings, DollarSign, Image } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface Product {
   id: string;
   name: string;
@@ -73,7 +75,7 @@ const EditProductModal = ({ isOpen, onClose, product, onUpdate }: EditProductMod
     setFormData(prev => {
       const currentVariants = prev.variants?.[type] || [];
       const newVariants = currentVariants.includes(item)
-        ? currentVariants.filter(v => v !== item)
+        ? currentVariants?.filter(v => v !== item)
         : [...currentVariants, item];
       
       return {
@@ -178,7 +180,7 @@ const EditProductModal = ({ isOpen, onClose, product, onUpdate }: EditProductMod
                         value={formData.category || ''}
                         onChange={(e) => handleBasicUpdate('category', e.target.value)}
                       >
-                        {categories.map(category => (
+                        {categories?.map(category => (
                           <option key={category} value={category}>{category}</option>
                         ))}
                       </select>
@@ -239,7 +241,7 @@ const EditProductModal = ({ isOpen, onClose, product, onUpdate }: EditProductMod
                   <div className="space-y-3">
                     <Label>Available Colors</Label>
                     <div className="grid grid-cols-4 gap-2">
-                      {colors.map(color => (
+                      {colors?.map(color => (
                         <Button
                           key={color}
                           variant={formData.variants?.colors?.includes(color) ? "default" : "outline"}
@@ -255,7 +257,7 @@ const EditProductModal = ({ isOpen, onClose, product, onUpdate }: EditProductMod
                   <div className="space-y-3">
                     <Label>Available Sizes</Label>
                     <div className="grid grid-cols-5 gap-2">
-                      {sizes.map(size => (
+                      {sizes?.map(size => (
                         <Button
                           key={size}
                           variant={formData.variants?.sizes?.includes(size) ? "default" : "outline"}

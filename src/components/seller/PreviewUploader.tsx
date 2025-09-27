@@ -6,6 +6,8 @@ import { Progress } from "@/components/ui/progress";
 import { Upload, X, Check, Camera } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface PreviewUploaderProps {
   orderId: string;
   onUpload?: (files: File[], message: string) => void;
@@ -50,7 +52,7 @@ const PreviewUploader = ({ orderId, onUpload, onCancel }: PreviewUploaderProps) 
   const handleSubmit = async () => {
     const uploadedFiles = Object.values(files).filter(Boolean) as File[];
     
-    if (uploadedFiles.length === 0) {
+    if (uploadedFiles?.length === 0) {
       toast({
         title: "No files selected",
         description: "Please upload at least one preview image",
@@ -172,7 +174,7 @@ const PreviewUploader = ({ orderId, onUpload, onCancel }: PreviewUploaderProps) 
             maxLength={500}
           />
           <p className="text-xs text-muted-foreground text-right">
-            {message.length}/500 characters
+            {message?.length}/500 characters
           </p>
         </div>
 

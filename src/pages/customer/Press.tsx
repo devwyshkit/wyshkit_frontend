@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Download, ExternalLink, Users } from "lucide-react";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Press & Media Page
 export default function Press() {
   const pressReleases = [
@@ -55,7 +57,7 @@ export default function Press() {
 
       {/* Company Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {stats.map((stat, index) => (
+        {stats?.map((stat, index) => (
           <Card key={index} className="text-center">
             <CardContent className="p-6">
               <div className="text-2xl font-bold text-primary">{stat.value}</div>
@@ -75,7 +77,7 @@ export default function Press() {
         </CardHeader>
         <CardContent>
           <div className="space-y-6">
-            {pressReleases.map((release, index) => (
+            {pressReleases?.map((release, index) => (
               <div key={index} className="border-l-4 border-primary pl-6 space-y-2">
                 <div className="flex items-center gap-2">
                   <Badge variant="outline">{release.category}</Badge>
@@ -100,7 +102,7 @@ export default function Press() {
         </CardHeader>
         <CardContent>
           <div className="grid md:grid-cols-2 gap-4">
-            {mediaKit.map((item, index) => (
+            {mediaKit?.map((item, index) => (
               <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
                 <div>
                   <div className="font-medium">{item.name}</div>

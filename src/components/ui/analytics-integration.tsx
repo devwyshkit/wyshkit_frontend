@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface AnalyticsMetric {
   id: string;
   label: string;
@@ -137,11 +139,11 @@ export function AnalyticsIntegration({
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm">
                     <Calendar className="h-4 w-4 mr-2" />
-                    {timeRanges.find(r => r.id === selectedTimeRange)?.label}
+                    {timeRanges?.find(r => r.id === selectedTimeRange)?.label}
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
-                  {timeRanges.map((range) => (
+                  {timeRanges?.map((range) => (
                     <DropdownMenuItem
                       key={range.id}
                       onClick={() => setSelectedTimeRange(range.id)}
@@ -175,7 +177,7 @@ export function AnalyticsIntegration({
 
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {metrics.map((metric) => {
+        {metrics?.map((metric) => {
           const Icon = metric.icon;
           return (
             <Card key={metric.id} className="border">
@@ -201,7 +203,7 @@ export function AnalyticsIntegration({
 
       {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {charts.map((chart) => {
+        {charts?.map((chart) => {
           const Icon = chart.icon;
           return (
             <Card key={chart.id} className="border">
@@ -222,7 +224,7 @@ export function AnalyticsIntegration({
                       Chart visualization would go here
                     </p>
                     <p className="text-xs text-muted-foreground mt-1">
-                      {chart.data.length} data points
+                      {chart.data?.length} data points
                     </p>
                   </div>
                 </div>

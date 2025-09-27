@@ -32,6 +32,8 @@ import {
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { VendorComplianceTracker } from '@/components/admin/VendorComplianceTracker';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 const AdminVendorManagement = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('all');
@@ -161,15 +163,15 @@ const AdminVendorManagement = () => {
     return 'text-destructive';
   };
 
-  const filteredVendors = vendors.filter(vendor => {
+  const filteredVendors = vendors?.filter(vendor => {
     if (selectedFilter !== 'all' && vendor.status !== selectedFilter) return false;
-    if (searchQuery && !vendor.name.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+    if (searchQuery && !vendor.name?.toLowerCase().includes(searchQuery?.toLowerCase())) return false;
     return true;
   });
 
-  const activeVendors = vendors.filter(v => v.status === 'active');
-  const suspendedVendors = vendors.filter(v => v.status === 'suspended');
-  const underReviewVendors = vendors.filter(v => v.status === 'under_review');
+  const activeVendors = vendors?.filter(v => v.status === 'active');
+  const suspendedVendors = vendors?.filter(v => v.status === 'suspended');
+  const underReviewVendors = vendors?.filter(v => v.status === 'under_review');
 
   return (
     <div className="p-4 space-y-6 bg-background min-h-screen">
@@ -181,10 +183,10 @@ const AdminVendorManagement = () => {
         </div>
         <div className="flex gap-2">
           <Badge variant="secondary" className="bg-success/20 text-success">
-            {activeVendors.length} active
+            {activeVendors?.length} active
           </Badge>
           <Badge variant="secondary" className="bg-destructive/20 text-destructive">
-            {suspendedVendors.length} suspended
+            {suspendedVendors?.length} suspended
           </Badge>
         </div>
       </div>
@@ -242,7 +244,7 @@ const AdminVendorManagement = () => {
         <TabsContent value="overview" className="space-y-4">
           {/* Vendor Grid */}
           <BusinessGrid columns={{ mobile: 1, tablet: 2, desktop: 2 }} gap="md">
-            {filteredVendors.map((vendor) => (
+            {filteredVendors?.map((vendor) => (
               <BusinessVendorCard
                 key={vendor.id}
                 id={vendor.id}
@@ -266,7 +268,7 @@ const AdminVendorManagement = () => {
         <TabsContent value="assignments" className="space-y-4">
           {/* KAM Assignment Overview */}
           <BusinessGrid columns={{ mobile: 2, tablet: 3, desktop: 4 }} gap="md">
-            {kamList.map((kam, index) => (
+            {kamList?.map((kam, index) => (
               <BusinessStatsCard
                 key={index}
                 title={kam.title}
@@ -305,7 +307,7 @@ const AdminVendorManagement = () => {
         <TabsContent value="compliance" className="space-y-4">
           {/* Compliance Overview */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {filteredVendors.map((vendor) => (
+            {filteredVendors?.map((vendor) => (
               <Card key={vendor.id}>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">

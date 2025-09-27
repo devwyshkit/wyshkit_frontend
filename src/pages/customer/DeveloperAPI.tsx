@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Code, Database, Zap, Shield, BookOpen, ExternalLink } from "lucide-react";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Developer API Documentation Page
 export default function DeveloperAPI() {
   const apiEndpoints = [
@@ -68,7 +70,7 @@ export default function DeveloperAPI() {
       </div>
 
       <div className="grid md:grid-cols-3 gap-6">
-        {features.map((feature, index) => (
+        {features?.map((feature, index) => (
           <Card key={index} className="text-center">
             <CardHeader>
               <div className="mx-auto w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
@@ -97,7 +99,7 @@ export default function DeveloperAPI() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {apiEndpoints.map((endpoint, index) => (
+                {apiEndpoints?.map((endpoint, index) => (
                   <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">

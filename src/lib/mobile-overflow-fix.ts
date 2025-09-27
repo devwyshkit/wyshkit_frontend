@@ -165,7 +165,7 @@ export class MobileOverflowFix {
 
     if (imageContain) {
       const images = element.querySelectorAll('img');
-      images.forEach(img => {
+      images?.forEach(img => {
         img.style.width = '100%';
         img.style.height = '100%';
         img.style.objectFit = 'cover';
@@ -178,7 +178,7 @@ export class MobileOverflowFix {
   static fixProductCards() {
     const productCards = document.querySelectorAll('[data-product-card]');
     
-    productCards.forEach(card => {
+    productCards?.forEach(card => {
       const element = card as HTMLElement;
       
       // Container constraints
@@ -188,7 +188,7 @@ export class MobileOverflowFix {
       
       // Text elements
       const textElements = element.querySelectorAll('h3, p, span');
-      textElements.forEach(text => {
+      textElements?.forEach(text => {
         const textEl = text as HTMLElement;
         textEl.style.minWidth = '0';
         textEl.style.wordWrap = 'break-word';
@@ -197,7 +197,7 @@ export class MobileOverflowFix {
       
       // Price elements
       const priceElements = element.querySelectorAll('[data-price]');
-      priceElements.forEach(price => {
+      priceElements?.forEach(price => {
         const priceEl = price as HTMLElement;
         priceEl.style.whiteSpace = 'nowrap';
         priceEl.style.overflow = 'hidden';
@@ -206,7 +206,7 @@ export class MobileOverflowFix {
       
       // Image containers
       const imageContainers = element.querySelectorAll('[data-image-container]');
-      imageContainers.forEach(container => {
+      imageContainers?.forEach(container => {
         const containerEl = container as HTMLElement;
         containerEl.style.overflow = 'hidden';
         containerEl.style.position = 'relative';
@@ -234,7 +234,7 @@ export class MobileOverflowFix {
     (container.style as any).msOverflowStyle = 'none';
     
     const children = Array.from(container.children) as HTMLElement[];
-    children.forEach(child => {
+    children?.forEach(child => {
       child.style.flexShrink = '0';
       child.style.scrollSnapAlign = 'start';
     });
@@ -255,8 +255,8 @@ export class MobileOverflowFix {
     
     // Set up mutation observer for dynamic content
     const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        mutation.addedNodes.forEach((node) => {
+      mutations?.forEach((mutation) => {
+        mutation.addedNodes?.forEach((node) => {
           if (node.nodeType === Node.ELEMENT_NODE) {
             const element = node as HTMLElement;
             

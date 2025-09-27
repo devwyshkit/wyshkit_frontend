@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Handshake, Building, Users, TrendingUp, Mail, Phone } from "lucide-react";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Partnerships Page - Business Development Information
 export default function Partnerships() {
   const partnershipTypes = [
@@ -42,7 +44,7 @@ export default function Partnerships() {
       </div>
 
       <div className="grid md:grid-cols-3 gap-6">
-        {partnershipTypes.map((partnership, index) => (
+        {partnershipTypes?.map((partnership, index) => (
           <Card key={index} className="text-center hover:shadow-lg transition-shadow">
             <CardHeader>
               <div className="mx-auto w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
@@ -54,7 +56,7 @@ export default function Partnerships() {
               <p className="text-muted-foreground">{partnership.description}</p>
               
               <div className="space-y-2">
-                {partnership.benefits.map((benefit, benefitIndex) => (
+                {partnership.benefits?.map((benefit, benefitIndex) => (
                   <Badge key={benefitIndex} variant="secondary" className="block">
                     {benefit}
                   </Badge>

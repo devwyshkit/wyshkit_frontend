@@ -58,7 +58,7 @@ export const useBusinessLogic = () => {
     }
     
     return {
-      isValid: errors.length === 0,
+      isValid: errors?.length === 0,
       errors
     };
   };
@@ -86,7 +86,7 @@ export const useBusinessLogic = () => {
   };
 
   const analyzePaymentFlow = (items: any[]): PaymentFlow => {
-    const hasCustomItems = items.some(item => item.customization);
+    const hasCustomItems = items?.some(item => item.customization);
     
     return {
       hasCustomItems,

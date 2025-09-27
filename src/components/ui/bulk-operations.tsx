@@ -23,6 +23,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface BulkOperation {
   id: string;
   label: string;
@@ -81,7 +83,7 @@ export function BulkOperations<T>({
     setShowConfirmation(null);
   };
 
-  if (selectedItems.length === 0) {
+  if (selectedItems?.length === 0) {
     return null;
   }
 
@@ -91,7 +93,7 @@ export function BulkOperations<T>({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Checkbox
-              checked={selectedItems.length === totalItems}
+              checked={selectedItems?.length === totalItems}
               onCheckedChange={(checked) => {
                 if (checked) {
                   onSelectAll();
@@ -102,7 +104,7 @@ export function BulkOperations<T>({
             />
             <div>
               <CardTitle className="text-lg">
-                {selectedItems.length} of {totalItems} selected
+                {selectedItems?.length} of {totalItems} selected
               </CardTitle>
               <p className="text-sm text-muted-foreground">
                 Choose an action to perform on selected items
@@ -117,7 +119,7 @@ export function BulkOperations<T>({
       
       <CardContent className="pt-0">
         <div className="flex flex-wrap gap-2">
-          {operations.map((operation) => {
+          {operations?.map((operation) => {
             const Icon = operation.icon;
             return (
               <Button
@@ -142,14 +144,14 @@ export function BulkOperations<T>({
               <div className="flex-1">
                 <h4 className="font-medium text-foreground">Confirm Action</h4>
                 <p className="text-sm text-muted-foreground mt-1">
-                  {operations.find(op => op.id === showConfirmation)?.confirmationMessage || 
+                  {operations?.find(op => op.id === showConfirmation)?.confirmationMessage || 
                    "Are you sure you want to perform this action on the selected items?"}
                 </p>
                 <div className="flex gap-2 mt-3">
                   <Button
                     size="sm"
                     variant="destructive"
-                    onClick={() => confirmAction(operations.find(op => op.id === showConfirmation)!)}
+                    onClick={() => confirmAction(operations?.find(op => op.id === showConfirmation)!)}
                   >
                     Confirm
                   </Button>

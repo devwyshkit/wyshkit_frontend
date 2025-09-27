@@ -8,6 +8,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { AlertTriangle, CheckCircle, Clock, Shield, Search, Filter, Download } from 'lucide-react';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface VendorCompliance {
   id: string;
   vendorName: string;
@@ -99,9 +101,9 @@ export const VendorComplianceTracker: React.FC = () => {
     }
   };
 
-  const filteredVendors = mockVendorCompliance.filter(vendor => {
-    const matchesSearch = vendor.vendorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         vendor.businessName.toLowerCase().includes(searchQuery.toLowerCase());
+  const filteredVendors = mockVendorCompliance?.filter(vendor => {
+    const matchesSearch = vendor.vendorName?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
+                         vendor.businessName?.toLowerCase().includes(searchQuery?.toLowerCase());
     const matchesCategory = selectedCategory === 'all' || vendor.category === selectedCategory;
     const matchesRisk = selectedRisk === 'all' || vendor.riskLevel === selectedRisk;
     
@@ -109,13 +111,13 @@ export const VendorComplianceTracker: React.FC = () => {
   });
 
   const avgComplianceScore = Math.round(
-    mockVendorCompliance.reduce((sum, v) => sum + v.complianceScore, 0) / mockVendorCompliance.length
+    mockVendorCompliance?.reduce((sum, v) => sum + v.complianceScore, 0) / mockVendorCompliance?.length
   );
 
   const riskBreakdown = {
-    low: mockVendorCompliance.filter(v => v.riskLevel === 'low').length,
-    medium: mockVendorCompliance.filter(v => v.riskLevel === 'medium').length,
-    high: mockVendorCompliance.filter(v => v.riskLevel === 'high').length
+    low: mockVendorCompliance?.filter(v => v.riskLevel === 'low').length,
+    medium: mockVendorCompliance?.filter(v => v.riskLevel === 'medium').length,
+    high: mockVendorCompliance?.filter(v => v.riskLevel === 'high').length
   };
 
   return (
@@ -220,7 +222,7 @@ export const VendorComplianceTracker: React.FC = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            {filteredVendors.map(vendor => (
+            {filteredVendors?.map(vendor => (
               <div key={vendor.id} className="p-4 border rounded-lg">
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
@@ -245,7 +247,7 @@ export const VendorComplianceTracker: React.FC = () => {
                   <div>
                     <p className="text-sm font-medium mb-2">Certificates</p>
                     <div className="space-y-1">
-                      {vendor.certificates.map((cert, index) => (
+                      {vendor.certificates?.map((cert, index) => (
                         <div key={index} className="flex items-center gap-2 text-sm">
                           {getStatusIcon(cert.status)}
                           <span>{cert.type}</span>

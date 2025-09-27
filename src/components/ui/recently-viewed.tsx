@@ -5,6 +5,8 @@ import { Eye, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { RecentlyViewedProduct } from "@/types/product";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Recently Viewed Products - Amazon/Myntra Standard - DLS Unified
 // Uses unified ProductCard component
 
@@ -29,7 +31,7 @@ export const RecentlyViewed = ({
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
-        setRecentProducts(parsed.slice(0, maxItems));
+        setRecentProducts(parsed?.slice(0, maxItems));
       } catch (error) {
         // Error parsing recently viewed
       }
@@ -38,7 +40,7 @@ export const RecentlyViewed = ({
 
   // Save to localStorage when products change
   useEffect(() => {
-    if (recentProducts.length > 0) {
+    if (recentProducts?.length > 0) {
       localStorage.setItem("wyshkit-recently-viewed", JSON.stringify(recentProducts));
     }
   }, [recentProducts]);
@@ -51,7 +53,7 @@ export const RecentlyViewed = ({
 
   const removeProduct = (productId: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    const updated = recentProducts.filter(p => p.id !== productId);
+    const updated = recentProducts?.filter(p => p.id !== productId);
     setRecentProducts(updated);
   };
 
@@ -59,18 +61,18 @@ export const RecentlyViewed = ({
   const addProduct = (product: RecentlyViewedProduct) => {
     setRecentProducts(prev => {
       // Remove if already exists
-      const filtered = prev.filter(p => p.id !== product.id);
+      const filtered = prev?.filter(p => p.id !== product.id);
       // Add to beginning
       const updated = [{ ...product, viewedAt: new Date() }, ...filtered];
       // Limit to maxItems
-      return updated.slice(0, maxItems);
+      return updated?.slice(0, maxItems);
     });
   };
 
   // Export addProduct function for use in other components
   (RecentlyViewed as any).addProduct = addProduct;
 
-  if (recentProducts.length === 0) {
+  if (recentProducts?.length === 0) {
     return null;
   }
 
@@ -81,7 +83,7 @@ export const RecentlyViewed = ({
         <div className="flex items-center gap-2">
           <Eye className="h-5 w-5 text-muted-foreground" />
           <h2 className="text-lg font-semibold">Recently Viewed</h2>
-          <span className="text-sm text-muted-foreground">({recentProducts.length})</span>
+          <span className="text-sm text-muted-foreground">({recentProducts?.length})</span>
         </div>
         
         <Button 
@@ -101,7 +103,7 @@ export const RecentlyViewed = ({
         cardType="product"
         snapAlign="start"
       >
-        {recentProducts.map((product) => (
+        {recentProducts?.map((product) => (
           <div key={product.id} className="relative group">
             <UnifiedProductCard
               product={{
@@ -158,11 +160,11 @@ export const addToRecentlyViewed = (product: Omit<RecentlyViewedProduct, 'viewed
   }
 
   // Remove if already exists
-  const filtered = recentProducts.filter(p => p.id !== product.id);
+  const filtered = recentProducts?.filter(p => p.id !== product.id);
   // Add to beginning
   const updated = [{ ...product, viewedAt: new Date() }, ...filtered];
   // Limit to 20 items
-  const limited = updated.slice(0, 20);
+  const limited = updated?.slice(0, 20);
 
   localStorage.setItem("wyshkit-recently-viewed", JSON.stringify(limited));
 };

@@ -9,6 +9,8 @@ import { Stepper } from "@/components/ui/stepper";
 import { Timeline } from "@/components/ui/timeline";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   BusinessStatsCard, 
   BusinessVendorCard, 
@@ -253,7 +255,7 @@ const KAMDashboardEnhanced = () => {
             subtitle="Your KAM metrics and targets"
           />
           <BusinessGrid columns={{ mobile: 1, tablet: 2, desktop: 4 }} gap="md">
-            {metrics.map((metric, index) => (
+            {metrics?.map((metric, index) => (
               <BusinessStatsCard
                 key={index}
                 title={metric.title}
@@ -289,7 +291,7 @@ const KAMDashboardEnhanced = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  {quickActions.map((action, index) => (
+                  {quickActions?.map((action, index) => (
                     <Button
                       key={index}
                       variant={action.variant}
@@ -317,7 +319,7 @@ const KAMDashboardEnhanced = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  {topVendors.map((vendor) => (
+                  {topVendors?.map((vendor) => (
                     <div key={vendor.id} className="flex items-center justify-between p-3 border rounded-lg">
                       <div className="space-y-1">
                         <p className="font-medium">{vendor.name}</p>
@@ -357,7 +359,7 @@ const KAMDashboardEnhanced = () => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {topVendors.map((vendor) => (
+                  {topVendors?.map((vendor) => (
                     <BusinessVendorCard
                       key={vendor.id}
                       id={vendor.id}
@@ -387,7 +389,7 @@ const KAMDashboardEnhanced = () => {
               </CardHeader>
               <CardContent>
                 <Timeline
-                  items={recentActivity.map(activity => ({
+                  items={recentActivity?.map(activity => ({
                     id: activity.id,
                     title: activity.title,
                     description: activity.description,

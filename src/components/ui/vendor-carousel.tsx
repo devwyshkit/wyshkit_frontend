@@ -6,6 +6,8 @@ import { Star, Clock, Truck, Heart, Eye, Users } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Global E-commerce Vendor Carousel - Swiggy/Zomato Pattern
 // Mobile-first horizontal vendor discovery with product previews
 
@@ -80,7 +82,7 @@ export const VendorCarousel = ({
         cardType="vendor"
         snapAlign="start"
       >
-        {vendors.map((vendor) => (
+        {vendors?.map((vendor) => (
           <Card 
             key={vendor.id}
             className={cn(
@@ -127,7 +129,7 @@ export const VendorCarousel = ({
                 </div>
 
                 {/* Promotion Banner */}
-                {vendor.promotions && vendor.promotions.length > 0 && (
+                {vendor.promotions && vendor.promotions?.length > 0 && (
                   <div className="absolute bottom-2 left-2">
                     <Badge variant="destructive" className="text-xs">
                       {vendor.promotions[0]}
@@ -182,7 +184,7 @@ export const VendorCarousel = ({
 
                 {/* Categories */}
                 <div className="flex gap-1 overflow-x-auto scrollbar-hide">
-                  {vendor.categories.slice(0, 3).map((category) => (
+                  {vendor.categories?.slice(0, 3).map((category) => (
                     <Badge 
                       key={category} 
                       variant="outline" 
@@ -207,12 +209,12 @@ export const VendorCarousel = ({
                 </div>
 
                 {/* Product Previews - Swiggy Pattern */}
-                {vendor.topProducts.length > 0 && (
+                {vendor.topProducts?.length > 0 && (
                   <div className="pt-2 border-t border-border/50">
                     <p className="text-xs text-muted-foreground font-medium mb-2">Popular items</p>
                     
                     <div className="flex gap-2 overflow-x-auto scrollbar-hide">
-                      {vendor.topProducts.slice(0, 3).map((product) => (
+                      {vendor.topProducts?.slice(0, 3).map((product) => (
                         <div 
                           key={product.id}
                           className="flex-shrink-0 group cursor-pointer"
@@ -255,9 +257,9 @@ export const VendorCarousel = ({
                 )}
 
                 {/* Vendor Badges */}
-                {vendor.badges.length > 0 && (
+                {vendor.badges?.length > 0 && (
                   <div className="flex flex-wrap gap-1">
-                    {vendor.badges.slice(0, 2).map((badge) => (
+                    {vendor.badges?.slice(0, 2).map((badge) => (
                       <Badge 
                         key={badge} 
                         variant="secondary" 

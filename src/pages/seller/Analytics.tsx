@@ -5,6 +5,8 @@ import { TrendingUp, TrendingDown, ShoppingBag, Eye, Users, Star, Download, Cale
 import { ExportReportModal } from "@/components/seller/ExportReportModal";
 import { useState } from "react";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Mobile-First Analytics Dashboard for B2C Gifting Marketplace
 // Knowledge Base: Sales overview chart, Top performing products, Customer insights, Revenue trends, Export functionality
 const Analytics = () => {
@@ -100,7 +102,7 @@ const Analytics = () => {
 
       {/* Key Metrics - Knowledge Base: Revenue trends */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {metrics.map((metric, index) => (
+        {metrics?.map((metric, index) => (
           <Card key={index} className="border">
             <CardContent className="p-4">
               <div className="flex items-start justify-between mb-2">
@@ -149,7 +151,7 @@ const Analytics = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            {topProducts.map((product, index) => (
+            {topProducts?.map((product, index) => (
               <div key={index} className="flex items-center justify-between p-3 rounded-lg border">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center">
@@ -185,7 +187,7 @@ const Analytics = () => {
 
       {/* Customer Insights - Knowledge Base: Customer insights */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        {customerInsights.map((insight, index) => (
+        {customerInsights?.map((insight, index) => (
           <Card key={index} className="border">
             <CardContent className="p-4 text-center">
               <insight.icon className="h-8 w-8 mx-auto mb-3 text-muted-foreground" />
@@ -204,7 +206,7 @@ const Analytics = () => {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {performanceMetrics.map((metric, index) => (
+            {performanceMetrics?.map((metric, index) => (
               <div key={index} className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span>{metric.label}</span>

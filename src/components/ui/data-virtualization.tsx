@@ -4,6 +4,8 @@ import { Card, CardContent } from "./card";
 import { LoadingSpinner } from "./loading-spinner";
 import { cn } from "@/lib/utils";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface VirtualizedListProps<T> {
   items: T[];
   height: number;
@@ -34,7 +36,7 @@ export function VirtualizedList<T>({
       <List
         ref={listRef}
         height={height}
-        itemCount={items.length}
+        itemCount={items?.length}
         itemSize={itemHeight}
         itemData={items}
         overscanCount={overscan}
@@ -73,7 +75,7 @@ export function VirtualizedTable<T>({
   onRowClick
 }: VirtualizedTableProps<T>) {
   const totalWidth = useMemo(() => 
-    columns.reduce((sum, col) => sum + col.width, 0), 
+    columns?.reduce((sum, col) => sum + col.width, 0), 
     [columns]
   );
 
@@ -89,7 +91,7 @@ export function VirtualizedTable<T>({
         )}
         onClick={() => onRowClick?.(item, index)}
       >
-        {columns.map((column) => (
+        {columns?.map((column) => (
           <div
             key={column.key}
             className="px-4 py-2 flex-shrink-0"
@@ -106,7 +108,7 @@ export function VirtualizedTable<T>({
     <div className="w-full border border-border rounded-lg overflow-hidden">
       {/* Header */}
       <div className="flex items-center bg-muted/50 border-b border-border">
-        {columns.map((column) => (
+        {columns?.map((column) => (
           <div
             key={column.key}
             className="px-4 py-3 font-medium text-sm text-muted-foreground flex-shrink-0"
@@ -120,7 +122,7 @@ export function VirtualizedTable<T>({
       {/* Virtualized Body */}
       <List
         height={height - 50} // Subtract header height
-        itemCount={data.length}
+        itemCount={data?.length}
         itemSize={rowHeight}
         width={totalWidth}
       >
@@ -170,18 +172,18 @@ export function VirtualizedGrid<T>({
   }, [containerWidth, itemWidth, gap]);
 
   const rowCount = useMemo(() => 
-    Math.ceil(items.length / itemsPerRow), 
-    [items.length, itemsPerRow]
+    Math.ceil(items?.length / itemsPerRow), 
+    [items?.length, itemsPerRow]
   );
 
   const Row = useCallback(({ index, style }: { index: number; style: React.CSSProperties }) => {
     const startIndex = index * itemsPerRow;
-    const endIndex = Math.min(startIndex + itemsPerRow, items.length);
-    const rowItems = items.slice(startIndex, endIndex);
+    const endIndex = Math.min(startIndex + itemsPerRow, items?.length);
+    const rowItems = items?.slice(startIndex, endIndex);
 
     return (
       <div style={style} className="flex gap-4">
-        {rowItems.map((item, itemIndex) => (
+        {rowItems?.map((item, itemIndex) => (
           <div
             key={startIndex + itemIndex}
             style={{ width: itemWidth, height: itemHeight }}

@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Global E-commerce Order Tracking - Domino's/Amazon Style
 // Real-time order status with live tracking
 
@@ -127,7 +129,7 @@ export default function TrackOrder() {
   };
 
   const handleTrackOrder = async () => {
-    if (!orderIdInput.trim()) return;
+    if (!orderIdInput?.trim()) return;
     
     setIsLoading(true);
     
@@ -221,7 +223,7 @@ export default function TrackOrder() {
               
               <Button 
                 onClick={handleTrackOrder} 
-                disabled={isLoading || !orderIdInput.trim()}
+                disabled={isLoading || !orderIdInput?.trim()}
                 className="w-full"
                 size="lg"
               >
@@ -251,7 +253,7 @@ export default function TrackOrder() {
                       variant={currentOrder.currentStatus === "delivered" ? "default" : "secondary"}
                       className="text-sm px-3 py-1"
                     >
-                      {currentOrder.currentStatus.replace("_", " ").toUpperCase()}
+                      {currentOrder.currentStatus?.replace("_", " ").toUpperCase()}
                     </Badge>
                   </div>
 
@@ -270,7 +272,7 @@ export default function TrackOrder() {
                       <div 
                         className="bg-primary h-2 rounded-full transition-all duration-500"
                         style={{ 
-                          width: `${(currentOrder.statuses.length / 7) * 100}%` 
+                          width: `${(currentOrder.statuses?.length / 7) * 100}%` 
                         }}
                       />
                     </div>
@@ -334,7 +336,7 @@ export default function TrackOrder() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {currentOrder.statuses.map((status, index) => {
+                    {currentOrder.statuses?.map((status, index) => {
                       const StatusIcon = getStatusIcon(status.status);
                       const isCompleted = isStatusCompleted(status.status, currentOrder.currentStatus);
                       const isCurrent = status.status === currentOrder.currentStatus;
@@ -378,7 +380,7 @@ export default function TrackOrder() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    {currentOrder.items.map((item, index) => (
+                    {currentOrder.items?.map((item, index) => (
                       <div key={index} className="flex items-center gap-3 p-3 border rounded-lg">
                         <img 
                           src={item.image} 
@@ -466,12 +468,12 @@ export default function TrackOrder() {
                       <div>
                         <p className="font-medium">Order #{order.id}</p>
                         <p className="text-sm text-muted-foreground">
-                          {order.items.length} items • ₹{order.total} • {order.vendor.name}
+                          {order.items?.length} items • ₹{order.total} • {order.vendor.name}
                         </p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <Badge variant="secondary">{order.currentStatus.replace("_", " ")}</Badge>
+                      <Badge variant="secondary">{order.currentStatus?.replace("_", " ")}</Badge>
                       <p className="text-sm text-muted-foreground mt-1">
                         {new Date(order.placedAt).toLocaleDateString()}
                       </p>

@@ -20,6 +20,8 @@ import {
 import { useUnifiedCart } from "@/hooks/use-unified-cart";
 import { UnifiedCheckoutFlow } from "@/components/ui/unified-checkout-flow";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // WYSHKIT Unified Cart - Consolidated cart system
 // Using unified cart hook and components
 export default function Cart() {
@@ -125,7 +127,7 @@ export default function Cart() {
             <div>
               <h1 className="text-lg font-semibold">Your Cart</h1>
               <p className="text-sm text-muted-foreground">
-                {totalItems} items • {vendors.length} vendors
+                {totalItems} items • {vendors?.length} vendors
               </p>
             </div>
           </div>
@@ -142,7 +144,7 @@ export default function Cart() {
         {/* Vendor Sections */}
         <Tabs defaultValue={vendors[0]} className="w-full">
           <TabsList className="w-full">
-            {vendors.map((vendorId) => {
+            {vendors?.map((vendorId) => {
               const vendorItems = getVendorItems(vendorId);
               const vendor = vendorItems[0]?.vendor;
               return (
@@ -153,10 +155,10 @@ export default function Cart() {
             })}
           </TabsList>
 
-          {vendors.map((vendorId) => {
+          {vendors?.map((vendorId) => {
             const vendorItems = getVendorItems(vendorId);
             const vendor = vendorItems[0]?.vendor;
-            const hasCustomOrders = vendorItems.some(item => item.customization);
+            const hasCustomOrders = vendorItems?.some(item => item.customization);
             
             return (
               <TabsContent key={vendorId} value={vendorId} className="space-y-4">
@@ -181,7 +183,7 @@ export default function Cart() {
                   </CardHeader>
                   
                   <CardContent className="space-y-4">
-                    {vendorItems.map((item) => (
+                    {vendorItems?.map((item) => (
                       <div key={item.cartId} className="flex gap-3 p-3 border border-border/50 rounded-lg">
                         <div className="w-16 h-16 bg-muted rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
                           <img 
@@ -199,9 +201,9 @@ export default function Cart() {
                                 Custom: {item.customization.message || 'Customized item'}
                               </p>
                             )}
-                            {item.features && item.features.length > 0 && (
+                            {item.features && item.features?.length > 0 && (
                               <div className="flex gap-1 mt-1">
-                                {item.features.slice(0, 2).map((feature, index) => (
+                                {item.features?.slice(0, 2).map((feature, index) => (
                                   <Badge key={index} variant="secondary" className="text-xs">
                                     {feature}
                                   </Badge>
@@ -268,23 +270,23 @@ export default function Cart() {
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
                         <span>Items:</span>
-                        <span>₹{vendorItems.reduce((sum, item) => sum + (item.price * item.quantity), 0).toLocaleString()}</span>
+                        <span>₹{vendorItems?.reduce((sum, item) => sum + (item.price * item.quantity), 0).toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between">
                         <span>Platform fee:</span>
-                        <span>₹{Math.round(vendorItems.reduce((sum, item) => sum + (item.price * item.quantity), 0) * 0.02)}</span>
+                        <span>₹{Math.round(vendorItems?.reduce((sum, item) => sum + (item.price * item.quantity), 0) * 0.02)}</span>
                       </div>
                       <div className="flex justify-between">
                         <span>Delivery:</span>
-                        <span>₹{vendorItems.reduce((sum, item) => sum + (item.price * item.quantity), 0) > 1000 ? 0 : 50}</span>
+                        <span>₹{vendorItems?.reduce((sum, item) => sum + (item.price * item.quantity), 0) > 1000 ? 0 : 50}</span>
                       </div>
                       <Separator />
                       <div className="flex justify-between font-semibold">
                         <span>Vendor Total:</span>
                         <span className="text-primary">
-                          ₹{(vendorItems.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 
-                              Math.round(vendorItems.reduce((sum, item) => sum + (item.price * item.quantity), 0) * 0.02) + 
-                              (vendorItems.reduce((sum, item) => sum + (item.price * item.quantity), 0) > 1000 ? 0 : 50)).toLocaleString()}
+                          ₹{(vendorItems?.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 
+                              Math.round(vendorItems?.reduce((sum, item) => sum + (item.price * item.quantity), 0) * 0.02) + 
+                              (vendorItems?.reduce((sum, item) => sum + (item.price * item.quantity), 0) > 1000 ? 0 : 50)).toLocaleString()}
                         </span>
                       </div>
                     </div>

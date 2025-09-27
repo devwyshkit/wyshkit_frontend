@@ -29,6 +29,8 @@ import { useDeviceType } from "@/hooks/use-mobile";
 import { useCarouselGestures } from "@/hooks/use-mobile-gestures";
 import { cn } from "@/lib/utils";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // WYSHKIT Product Detail Modal - Unified template for all product types
 // Following Myntra/Amazon product page pattern from specification
 export default function Product() {
@@ -46,7 +48,7 @@ export default function Product() {
 
   // Touch gestures for image carousel
   const carouselRef = useCarouselGestures(
-    () => setCurrentImageIndex(prev => Math.min(prev + 1, product.images.length - 1)),
+    () => setCurrentImageIndex(prev => Math.min(prev + 1, product.images?.length - 1)),
     () => setCurrentImageIndex(prev => Math.max(prev - 1, 0))
   );
 
@@ -121,7 +123,7 @@ export default function Product() {
     let addOnPrice = 0;
     Object.entries(selectedAddOns).forEach(([key, selected]) => {
       if (selected) {
-        const addOn = product.addOns.find(a => a.id === key);
+        const addOn = product.addOns?.find(a => a.id === key);
         if (addOn) {
           addOnPrice += addOn.price * (addOn.unit === 'pc' ? quantity : 1);
         }
@@ -275,7 +277,7 @@ export default function Product() {
       <div ref={carouselRef} className={getImageCarouselClasses()}>
         <Carousel className="w-full h-full">
           <CarouselContent className="h-full">
-            {product.images.map((image, index) => (
+            {product.images?.map((image, index) => (
               <CarouselItem key={index} className="h-full">
                 <div className={cn(
                   "w-full h-full bg-muted flex items-center justify-center",
@@ -296,7 +298,7 @@ export default function Product() {
           "absolute flex gap-1",
           deviceType === 'mobile' ? "bottom-3 right-3" : "bottom-4 right-4"
         )}>
-          {product.images.map((_, index) => (
+          {product.images?.map((_, index) => (
             <div 
               key={index} 
               className={cn(
@@ -467,7 +469,7 @@ export default function Product() {
         <div className="space-y-4">
           <h3 className="font-medium">Customization Options</h3>
           
-          {product.addOns.map((addOn) => (
+          {product.addOns?.map((addOn) => (
             <div key={addOn.id} className="space-y-2">
               <div className="flex items-center space-x-3">
                 <Checkbox

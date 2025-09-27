@@ -125,9 +125,9 @@ export class RateLimiter {
     const requests = this.requests.get(key) || [];
     
     // Remove old requests outside the window
-    const validRequests = requests.filter(time => now - time < this.windowMs);
+    const validRequests = requests?.filter(time => now - time < this.windowMs);
     
-    if (validRequests.length >= this.maxRequests) {
+    if (validRequests?.length >= this.maxRequests) {
       return false;
     }
     

@@ -18,6 +18,8 @@ import { useLocation } from "@/hooks/useLocation";
 import { Search, Gift, Heart, Cake, Shirt, Coffee, Star, Clock, Truck, Shield, Users, Zap, Award, HeartHandshake, Globe, Lock, CheckCircle } from "lucide-react";
 import { QuickCommerceMarketing } from '@/components/business/QuickCommerceMarketing';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // WYSHKIT Home Page - Mobile-first discovery & navigation
 // Following comprehensive specification from knowledge base
 export default function Home() {
@@ -252,7 +254,7 @@ export default function Home() {
     color: "text-accent"
   }];
   const handleSearch = () => {
-    if (searchQuery.trim()) {
+    if (searchQuery?.trim()) {
       navigate(`/search?q=${encodeURIComponent(searchQuery)}`);
     }
   };
@@ -280,7 +282,7 @@ export default function Home() {
       <div className="px-4">
         <Carousel className="w-full">
           <CarouselContent className="-ml-2">
-            {heroOffers.map(offer => <CarouselItem key={offer.id} className="basis-[85%] pl-2 md:basis-1/2 lg:basis-1/3">
+            {heroOffers?.map(offer => <CarouselItem key={offer.id} className="basis-[85%] pl-2 md:basis-1/2 lg:basis-1/3">
                 <Card className="cursor-pointer hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 bg-gradient-hero border-0 overflow-hidden" onClick={() => navigate(`/search?occasion=${offer.occasion}`)}>
                   <CardContent className="p-0 relative h-32">
                     {/* Background Pattern */}
@@ -308,7 +310,7 @@ export default function Home() {
       <OccasionGrid onOccasionClick={handleQuickCategory} variant="horizontal" />
 
       {/* Vendors Near You - Horizontal Carousel */}
-      <VendorCarousel title="Vendors near you" vendors={nearbyVendors.map(vendor => ({
+      <VendorCarousel title="Vendors near you" vendors={nearbyVendors?.map(vendor => ({
       ...vendor,
       topProducts: [{
         id: 'p1',
@@ -341,7 +343,7 @@ export default function Home() {
         </div>
         
         <HorizontalScroll gap="sm" paddingX="md" showArrows cardType="product" snapAlign="start" className="mobile-container-fix">
-          {trendingProducts.map(product => <UnifiedProductCard key={product.id} product={product} onProductClick={product => {
+          {trendingProducts?.map(product => <UnifiedProductCard key={product.id} product={product} onProductClick={product => {
           addToRecentlyViewed(product);
           handleProductClick(product.id);
         }} variant="modern" features={{
@@ -383,7 +385,7 @@ export default function Home() {
       <div className="px-4">
         <div className="bg-muted/30 rounded-lg p-4">
           <div className="grid grid-cols-3 md:grid-cols-7 gap-4 text-center">
-            {trustIndicators.map((indicator, index) => (
+            {trustIndicators?.map((indicator, index) => (
               <div key={index} className="flex flex-col items-center gap-1">
                 <indicator.icon className={`h-4 w-4 ${indicator.color}`} />
                 <span className="text-xs font-medium text-muted-foreground">{indicator.text}</span>

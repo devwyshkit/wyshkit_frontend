@@ -1,5 +1,7 @@
 import { useEffect, useRef, useCallback, useState } from 'react';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Performance Optimization Hook - Mobile-first performance monitoring
 // Following modern web performance best practices
 
@@ -65,7 +67,7 @@ export const usePerformance = (options: UsePerformanceOptions = {}) => {
       // First Contentful Paint
       const fcpObserver = new PerformanceObserver((list) => {
         const entries = list.getEntries();
-        const fcp = entries[entries.length - 1]?.startTime;
+        const fcp = entries[entries?.length - 1]?.startTime;
         if (fcp) {
           setMetrics(prev => ({ ...prev, fcp }));
         }
@@ -75,7 +77,7 @@ export const usePerformance = (options: UsePerformanceOptions = {}) => {
       // Largest Contentful Paint
       const lcpObserver = new PerformanceObserver((list) => {
         const entries = list.getEntries();
-        const lcp = entries[entries.length - 1]?.startTime;
+        const lcp = entries[entries?.length - 1]?.startTime;
         if (lcp) {
           setMetrics(prev => ({ ...prev, lcp }));
         }
@@ -96,7 +98,7 @@ export const usePerformance = (options: UsePerformanceOptions = {}) => {
       const clsObserver = new PerformanceObserver((list) => {
         let clsValue = 0;
         const entries = list.getEntries();
-        entries.forEach((entry: any) => {
+        entries?.forEach((entry: any) => {
           if (!entry.hadRecentInput) {
             clsValue += entry.value;
           }
@@ -147,7 +149,7 @@ export const usePerformance = (options: UsePerformanceOptions = {}) => {
 
     // Reduce image quality
     const images = document.querySelectorAll('img');
-    images.forEach(img => {
+    images?.forEach(img => {
       if (!img.hasAttribute('data-optimized')) {
         img.setAttribute('data-optimized', 'true');
         img.loading = 'lazy';
@@ -157,7 +159,7 @@ export const usePerformance = (options: UsePerformanceOptions = {}) => {
 
     // Defer non-critical scripts
     const scripts = document.querySelectorAll('script[data-defer]');
-    scripts.forEach(script => {
+    scripts?.forEach(script => {
       if (!script.hasAttribute('data-loaded')) {
         script.setAttribute('data-loaded', 'true');
         // Defer script loading logic here
@@ -174,7 +176,7 @@ export const usePerformance = (options: UsePerformanceOptions = {}) => {
     
     // Disable complex effects
     const elements = document.querySelectorAll('[data-reduce-motion]');
-    elements.forEach(el => {
+    elements?.forEach(el => {
       (el as HTMLElement).style.animation = 'none';
       (el as HTMLElement).style.transition = 'none';
     });
@@ -233,7 +235,7 @@ export const usePerformance = (options: UsePerformanceOptions = {}) => {
 
   const optimizeImages = useCallback(() => {
     const images = document.querySelectorAll('img:not([data-optimized])');
-    images.forEach(img => {
+    images?.forEach(img => {
       img.setAttribute('data-optimized', 'true');
       img.loading = 'lazy';
       img.decoding = 'async';
@@ -242,7 +244,7 @@ export const usePerformance = (options: UsePerformanceOptions = {}) => {
       if (!img.srcset && !img.sizes) {
         const src = img.src;
         if (src) {
-          img.srcset = `${src} 1x, ${src.replace(/\.(jpg|jpeg|png|webp)/, '@2x.$1')} 2x`;
+          img.srcset = `${src} 1x, ${src?.replace(/\.(jpg|jpeg|png|webp)/, '@2x.$1')} 2x`;
           img.sizes = '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw';
         }
       }

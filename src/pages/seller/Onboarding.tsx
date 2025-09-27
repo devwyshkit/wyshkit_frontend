@@ -7,6 +7,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   BusinessActionBar,
   BusinessSectionHeader,
@@ -130,7 +132,7 @@ const SellerOnboarding = () => {
   };
 
   const getProgress = () => {
-    return (completedSteps.length / 6) * 100;
+    return (completedSteps?.length / 6) * 100;
   };
 
   const renderStep1 = () => (
@@ -159,7 +161,7 @@ const SellerOnboarding = () => {
             onChange={(e) => handleInputChange('businessType', e.target.value)}
           >
             <option value="">Select business type</option>
-            {businessTypes.map(type => (
+            {businessTypes?.map(type => (
               <option key={type} value={type}>{type}</option>
             ))}
           </select>
@@ -172,7 +174,7 @@ const SellerOnboarding = () => {
             onChange={(e) => handleInputChange('category', e.target.value)}
           >
             <option value="">Select category</option>
-            {categories.map(category => (
+            {categories?.map(category => (
               <option key={category} value={category}>{category}</option>
             ))}
           </select>
@@ -438,7 +440,7 @@ const SellerOnboarding = () => {
       <div className="space-y-4">
         <h3 className="text-lg font-semibold">Product Categories</h3>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-          {categories.map(category => (
+          {categories?.map(category => (
             <label key={category} className="flex items-center space-x-2">
               <input
                 type="checkbox"
@@ -452,7 +454,7 @@ const SellerOnboarding = () => {
                   } else {
                     setFormData(prev => ({
                       ...prev,
-                      productCategories: prev.productCategories.filter(c => c !== category)
+                      productCategories: prev.productCategories?.filter(c => c !== category)
                     }));
                   }
                 }}
@@ -539,7 +541,7 @@ const SellerOnboarding = () => {
                 <CardTitle>Onboarding Steps</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                {steps.map((step) => (
+                {steps?.map((step) => (
                   <div
                     key={step.id}
                     className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors ${

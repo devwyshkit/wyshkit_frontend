@@ -23,6 +23,8 @@ import { PreviewUploader } from "@/components/seller/PreviewUploader";
 import { Search, Filter, Upload, CheckCircle, Package, Camera, FileText, User, Eye, MoreHorizontal } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { ColumnDef } from "@tanstack/react-table";
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -101,11 +103,11 @@ const Orders = () => {
   ];
 
   const statusCounts = {
-    all: orders.length,
-    new: orders.filter(o => o.status === "new").length,
-    "preview-needed": orders.filter(o => o.status === "preview-needed").length,
-    "in-progress": orders.filter(o => o.status === "in-progress").length,
-    completed: orders.filter(o => o.status === "completed").length
+    all: orders?.length,
+    new: orders?.filter(o => o.status === "new").length,
+    "preview-needed": orders?.filter(o => o.status === "preview-needed").length,
+    "in-progress": orders?.filter(o => o.status === "in-progress").length,
+    completed: orders?.filter(o => o.status === "completed").length
   };
 
   const getStatusBadge = (status: string) => {
@@ -236,7 +238,7 @@ const Orders = () => {
     async () => {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 100));
-      return orders.filter(order => {
+      return orders?.filter(order => {
     const matchesFilter = selectedFilter === "all" || order.status === selectedFilter;
         return matchesFilter;
       });
@@ -248,22 +250,22 @@ const Orders = () => {
   const { query: debouncedQuery, setQuery: setDebouncedQuery } = useDebouncedSearch(
     async (searchQuery: string) => {
       if (!cachedOrders) return [];
-      return cachedOrders.filter(order => 
-        order.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        order.product.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        order.customer.toLowerCase().includes(searchQuery.toLowerCase())
+      return cachedOrders?.filter(order => 
+        order.id?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
+        order.product?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
+        order.customer?.toLowerCase().includes(searchQuery?.toLowerCase())
       );
     }
   );
 
   const filteredOrders = useMemo(() => {
     if (!cachedOrders) return [];
-    if (!searchQuery.trim()) return cachedOrders;
+    if (!searchQuery?.trim()) return cachedOrders;
     
-    return cachedOrders.filter(order => 
-      order.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      order.product.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      order.customer.toLowerCase().includes(searchQuery.toLowerCase())
+    return cachedOrders?.filter(order => 
+      order.id?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
+      order.product?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
+      order.customer?.toLowerCase().includes(searchQuery?.toLowerCase())
     );
   }, [cachedOrders, searchQuery]);
 
@@ -325,7 +327,7 @@ const Orders = () => {
             size="sm"
           >
             <span className="text-lg font-semibold">{count}</span>
-            <span className="text-xs capitalize">{status.replace("-", " ")}</span>
+            <span className="text-xs capitalize">{status?.replace("-", " ")}</span>
           </Button>
         ))}
       </div>
@@ -386,17 +388,17 @@ const Orders = () => {
       )}
 
       {/* Bulk Operations */}
-      {selectedOrders.length > 0 && (
+      {selectedOrders?.length > 0 && (
         <BulkOperations
           selectedItems={selectedOrders}
-          totalItems={filteredOrders.length}
+          totalItems={filteredOrders?.length}
           onSelectAll={() => setSelectedOrders(filteredOrders)}
           onClearSelection={() => setSelectedOrders([])}
           onBulkAction={(action, items) => {
             console.log(`Bulk action: ${action}`, items);
             toast({
               title: "Bulk Action Completed",
-              description: `${action} performed on ${items.length} orders`,
+              description: `${action} performed on ${items?.length} orders`,
             });
           }}
           operations={getSellerBulkOperations()}
@@ -412,7 +414,7 @@ const Orders = () => {
           console.log(`Exporting ${format}`, options);
           toast({
             title: "Export Started",
-            description: `Exporting ${filteredOrders.length} orders as ${format.toUpperCase()}`,
+            description: `Exporting ${filteredOrders?.length} orders as ${format?.toUpperCase()}`,
           });
         }}
       />
@@ -437,7 +439,7 @@ const Orders = () => {
         ) : (
           <LazyIntersection>
             <BusinessGrid columns={{ mobile: 1, tablet: 2, desktop: 3 }} gap="md">
-              {filteredOrders.map((order) => (
+              {filteredOrders?.map((order) => (
                 <BusinessOrderCard
                   key={order.id}
                   id={order.id}

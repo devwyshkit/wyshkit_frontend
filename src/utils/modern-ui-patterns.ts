@@ -303,7 +303,7 @@ export function validateModernUIPattern(pattern: string): {
     /will-change-transform/, // Performance optimization
   ];
   
-  const hasModernPatterns = modernPatterns.some(p => p.test(pattern));
+  const hasModernPatterns = modernPatterns?.some(p => p.test(pattern));
   
   if (!hasModernPatterns) {
     violations.push('Missing modern UI patterns');
@@ -311,7 +311,7 @@ export function validateModernUIPattern(pattern: string): {
   }
   
   return {
-    isValid: violations.length === 0,
+    isValid: violations?.length === 0,
     violations,
     suggestions
   };

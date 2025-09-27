@@ -11,6 +11,8 @@ import { Separator } from "@/components/ui/separator";
 import { AlertCircle, CheckCircle, Upload, Camera, FileText, MapPin, User, Building, CreditCard, Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface DocumentData {
   gst?: {
     number: string;
@@ -149,7 +151,7 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
     onClose();
   };
 
-  const getStepProgress = () => (currentStep / steps.length) * 100;
+  const getStepProgress = () => (currentStep / steps?.length) * 100;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -162,7 +164,7 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
           <div className="space-y-2">
             <Progress value={getStepProgress()} className="w-full" />
             <p className="text-sm text-muted-foreground">
-              Step {currentStep} of {steps.length}: {steps[currentStep - 1]?.title}
+              Step {currentStep} of {steps?.length}: {steps[currentStep - 1]?.title}
             </p>
           </div>
         </DialogHeader>
@@ -170,7 +172,7 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
         <div className="space-y-6">
           {/* Step Indicator */}
           <div className="flex justify-between items-center">
-            {steps.map((step) => {
+            {steps?.map((step) => {
               const StepIcon = step.icon;
               const isActive = currentStep === step.id;
               const isCompleted = currentStep > step.id;

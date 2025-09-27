@@ -23,6 +23,8 @@ import {
 import { cn } from '@/lib/utils';
 import { useUnifiedCart } from '@/hooks/use-unified-cart';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Unified Checkout Flow Component - WYSHKIT Customer UI
 // Consolidates all checkout functionality into a single, powerful component
 // Replaces: CheckoutFlow and related checkout components
@@ -139,7 +141,7 @@ export const UnifiedCheckoutFlow = ({
   // Render step indicator
   const renderStepIndicator = () => (
     <div className="flex items-center justify-between mb-8">
-      {steps.map((step, index) => {
+      {steps?.map((step, index) => {
         const StepIcon = step.icon;
         const isActive = index === currentStepIndex;
         const isCompleted = index < currentStepIndex;
@@ -168,7 +170,7 @@ export const UnifiedCheckoutFlow = ({
                 {step.title}
               </p>
             </div>
-            {index < steps.length - 1 && (
+            {index < steps?.length - 1 && (
               <div className="flex-1 h-px bg-border mx-4" />
             )}
           </div>
@@ -375,7 +377,7 @@ export const UnifiedCheckoutFlow = ({
           <CardTitle className="text-lg">Order Summary</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          {items.map((item) => (
+          {items?.map((item) => (
             <div key={item.cartId} className="flex items-center gap-3">
               <div className="w-12 h-12 bg-muted rounded-lg overflow-hidden">
                 <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
@@ -451,7 +453,7 @@ export const UnifiedCheckoutFlow = ({
           <div className="text-sm">
             <p className="font-medium capitalize">{formData.payment.method}</p>
             {formData.payment.method === 'card' && (
-              <p>**** **** **** {formData.payment.cardNumber.slice(-4)}</p>
+              <p>**** **** **** {formData.payment.cardNumber?.slice(-4)}</p>
             )}
             {formData.payment.method === 'upi' && (
               <p>{formData.payment.upiId}</p>

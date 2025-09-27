@@ -1,5 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Mobile Touch Gestures Hook - Enhanced mobile interactions
 // Provides swipe, pinch, and other touch gesture support
 
@@ -76,7 +78,7 @@ export const useMobileGestures = (options: TouchGestureOptions = {}) => {
     }
 
     // Handle pinch start
-    if (e.touches.length === 2 && onPinch) {
+    if (e.touches?.length === 2 && onPinch) {
       initialDistanceRef.current = getDistance(e.touches[0], e.touches[1]);
     }
   }, [onLongPress, onPinch, longPressDelay]);
@@ -90,7 +92,7 @@ export const useMobileGestures = (options: TouchGestureOptions = {}) => {
     }
 
     // Handle pinch
-    if (e.touches.length === 2 && onPinch && initialDistanceRef.current > 0) {
+    if (e.touches?.length === 2 && onPinch && initialDistanceRef.current > 0) {
       const currentDistance = getDistance(e.touches[0], e.touches[1]);
       const scale = currentDistance / initialDistanceRef.current;
       

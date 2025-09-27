@@ -2,6 +2,8 @@ import { cn } from "@/lib/utils";
 import { UnifiedProductCard } from "./unified-product-card";
 import { Product, ProductGridProps, ProductCardVariant } from "@/types/product";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Unified Product Grid - WYSHKIT Customer UI
 // Single component handling all product grid layouts and variants
 // Replaces: ModernProductGrid and related grid components
@@ -64,7 +66,7 @@ export const UnifiedProductGrid = ({
           <div className="flex items-center gap-4">
             {showFilters && (
               <div className="text-sm text-muted-foreground">
-                {products.length} products found
+                {products?.length} products found
               </div>
             )}
           </div>
@@ -78,7 +80,7 @@ export const UnifiedProductGrid = ({
 
       {/* Product Grid */}
       <div className={cn(getGridClasses(), className)}>
-        {products.map((product) => (
+        {products?.map((product) => (
           <UnifiedProductCard
             key={product.id}
             product={product}
@@ -91,7 +93,7 @@ export const UnifiedProductGrid = ({
       </div>
 
       {/* Empty State */}
-      {products.length === 0 && !loading && (
+      {products?.length === 0 && !loading && (
         <div className="text-center py-12">
           <div className="text-muted-foreground">
             <div className="text-lg font-medium mb-2">No products found</div>

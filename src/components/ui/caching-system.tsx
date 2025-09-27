@@ -5,6 +5,8 @@ import { Badge } from "./badge";
 import { RefreshCw, Database, Trash2, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Cache interface
 interface CacheItem<T> {
   data: T;
@@ -268,7 +270,7 @@ export function useDebouncedSearch<T>(
 
   const debouncedSearch = useCallback(
     debounce(async (searchQuery: string) => {
-      if (!searchQuery.trim()) {
+      if (!searchQuery?.trim()) {
         setResults([]);
         return;
       }

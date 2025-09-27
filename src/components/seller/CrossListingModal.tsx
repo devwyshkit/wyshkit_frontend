@@ -9,6 +9,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Search, Upload, CheckCircle, AlertTriangle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface CrossListingModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -53,14 +55,14 @@ export const CrossListingModal: React.FC<CrossListingModalProps> = ({ isOpen, on
   const [authDocuments, setAuthDocuments] = useState<File[]>([]);
   const { toast } = useToast();
 
-  const filteredBrands = mockBrands.filter(brand => 
-    brand.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    brand.category.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredBrands = mockBrands?.filter(brand => 
+    brand.name?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
+    brand.category?.toLowerCase().includes(searchQuery?.toLowerCase())
   );
 
-  const filteredProducts = mockProducts.filter(product =>
-    product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    product.brand.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredProducts = mockProducts?.filter(product =>
+    product.name?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
+    product.brand?.toLowerCase().includes(searchQuery?.toLowerCase())
   );
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -69,7 +71,7 @@ export const CrossListingModal: React.FC<CrossListingModalProps> = ({ isOpen, on
   };
 
   const handleBrandAuthorization = () => {
-    if (!selectedBrand || !authDocuments.length) {
+    if (!selectedBrand || !authDocuments?.length) {
       toast({
         title: "Missing Information",
         description: "Please select a brand and upload authorization documents",
@@ -133,7 +135,7 @@ export const CrossListingModal: React.FC<CrossListingModalProps> = ({ isOpen, on
             </div>
 
             <div className="grid gap-4 max-h-96 overflow-y-auto">
-              {filteredProducts.map(product => (
+              {filteredProducts?.map(product => (
                 <Card key={product.id} className={`cursor-pointer transition-colors ${
                   selectedProduct?.id === product.id ? 'ring-2 ring-primary' : ''
                 }`} onClick={() => setSelectedProduct(product)}>
@@ -148,7 +150,7 @@ export const CrossListingModal: React.FC<CrossListingModalProps> = ({ isOpen, on
                       <div className="space-y-2">
                         <Badge variant="outline">{product.category}</Badge>
                         <div className="flex flex-wrap gap-1">
-                          {product.compliance.map(cert => (
+                          {product.compliance?.map(cert => (
                             <Badge key={cert} variant="secondary" className="text-xs">
                               {cert}
                             </Badge>
@@ -185,7 +187,7 @@ export const CrossListingModal: React.FC<CrossListingModalProps> = ({ isOpen, on
             </div>
 
             <div className="grid gap-4 max-h-96 overflow-y-auto">
-              {filteredBrands.map(brand => (
+              {filteredBrands?.map(brand => (
                 <Card key={brand.id} className={`cursor-pointer transition-colors ${
                   selectedBrand?.id === brand.id ? 'ring-2 ring-primary' : ''
                 }`} onClick={() => setSelectedBrand(brand)}>
@@ -247,11 +249,11 @@ export const CrossListingModal: React.FC<CrossListingModalProps> = ({ isOpen, on
                     </div>
                   </div>
 
-                  {authDocuments.length > 0 && (
+                  {authDocuments?.length > 0 && (
                     <div>
                       <Label>Uploaded Documents</Label>
                       <div className="mt-2 space-y-1">
-                        {authDocuments.map((file, index) => (
+                        {authDocuments?.map((file, index) => (
                           <div key={index} className="flex items-center gap-2 text-sm">
                             <CheckCircle className="h-4 w-4 text-success" />
                             {file.name}

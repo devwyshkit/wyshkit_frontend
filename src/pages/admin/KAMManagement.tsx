@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 const AdminKAMManagement = () => {
   const [selectedKAM, setSelectedKAM] = useState<string | null>(null);
 
@@ -178,7 +180,7 @@ const AdminKAMManagement = () => {
                   <Users className="h-5 w-5 text-primary" />
                   <span className="text-sm font-medium">Total KAMs</span>
                 </div>
-                <div className="text-2xl font-bold">{kamTeam.length}</div>
+                <div className="text-2xl font-bold">{kamTeam?.length}</div>
                 <p className="text-xs text-muted-foreground">Active team members</p>
               </CardContent>
             </Card>
@@ -190,7 +192,7 @@ const AdminKAMManagement = () => {
                   <span className="text-sm font-medium">Avg Efficiency</span>
                 </div>
                 <div className="text-2xl font-bold">
-                  {Math.round(kamTeam.reduce((acc, kam) => acc + kam.efficiency, 0) / kamTeam.length)}%
+                  {Math.round(kamTeam?.reduce((acc, kam) => acc + kam.efficiency, 0) / kamTeam?.length)}%
                 </div>
                 <p className="text-xs text-muted-foreground">Team average</p>
               </CardContent>
@@ -203,7 +205,7 @@ const AdminKAMManagement = () => {
                   <span className="text-sm font-medium">Avg Approval Time</span>
                 </div>
                 <div className="text-2xl font-bold">
-                  {(kamTeam.reduce((acc, kam) => acc + kam.avgApprovalTime, 0) / kamTeam.length).toFixed(1)}hrs
+                  {(kamTeam?.reduce((acc, kam) => acc + kam.avgApprovalTime, 0) / kamTeam?.length).toFixed(1)}hrs
                 </div>
                 <p className="text-xs text-muted-foreground">Average processing</p>
               </CardContent>
@@ -216,7 +218,7 @@ const AdminKAMManagement = () => {
                   <span className="text-sm font-medium">Active Disputes</span>
                 </div>
                 <div className="text-2xl font-bold">
-                  {kamTeam.reduce((acc, kam) => acc + kam.activeDisputes, 0)}
+                  {kamTeam?.reduce((acc, kam) => acc + kam.activeDisputes, 0)}
                 </div>
                 <p className="text-xs text-muted-foreground">Across all KAMs</p>
               </CardContent>
@@ -225,13 +227,13 @@ const AdminKAMManagement = () => {
 
           {/* Individual KAM Performance */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {kamTeam.map((kam) => (
+            {kamTeam?.map((kam) => (
               <Card key={kam.id} className="hover:shadow-md transition-shadow">
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
                       <Avatar className="h-12 w-12">
-                        <AvatarFallback>{kam.name.slice(0, 2)}</AvatarFallback>
+                        <AvatarFallback>{kam.name?.slice(0, 2)}</AvatarFallback>
                       </Avatar>
                       <div>
                         <h3 className="font-semibold text-foreground">{kam.name}</h3>
@@ -242,7 +244,7 @@ const AdminKAMManagement = () => {
                     <div className="flex items-center gap-2">
                       <Badge className={getPerformanceColor(kam.performance)}>
                         {getPerformanceIcon(kam.performance)}
-                        <span className="ml-1">{kam.performance.replace('_', ' ')}</span>
+                        <span className="ml-1">{kam.performance?.replace('_', ' ')}</span>
                       </Badge>
                     </div>
                   </div>
@@ -328,7 +330,7 @@ const AdminKAMManagement = () => {
                           <div>
                             <h4 className="font-medium mb-2">Recent Activity</h4>
                             <div className="space-y-2">
-                              {kam.recentActivity.map((activity, index) => (
+                              {kam.recentActivity?.map((activity, index) => (
                                 <div key={index} className="flex items-start gap-3 p-2 bg-muted/30 rounded">
                                   <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0" />
                                   <div className="flex-1">
@@ -363,11 +365,11 @@ const AdminKAMManagement = () => {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {kamTeam.map((kam) => (
+                {kamTeam?.map((kam) => (
                   <div key={kam.id} className="flex items-center justify-between p-3 border rounded-lg">
                     <div className="flex items-center gap-3">
                       <Avatar className="h-8 w-8">
-                        <AvatarFallback className="text-xs">{kam.name.slice(0, 2)}</AvatarFallback>
+                        <AvatarFallback className="text-xs">{kam.name?.slice(0, 2)}</AvatarFallback>
                       </Avatar>
                       <div>
                         <h4 className="font-medium">{kam.name}</h4>
@@ -424,7 +426,7 @@ const AdminKAMManagement = () => {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {escalatedCases.map((case_) => (
+                {escalatedCases?.map((case_) => (
                   <div key={case_.id} className="flex items-start justify-between p-4 border rounded-lg">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
@@ -463,7 +465,7 @@ const AdminKAMManagement = () => {
             <Card>
               <CardContent className="p-4">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-accent">{escalatedCases.length}</div>
+                  <div className="text-2xl font-bold text-accent">{escalatedCases?.length}</div>
                   <p className="text-sm text-muted-foreground">Pending Review</p>
                 </div>
               </CardContent>

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useCallback, useState } from 'react';
 import { useToast } from './use-toast';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Real-time Updates Hook - WebSocket integration for live data
 // Following modern e-commerce patterns for order tracking and notifications
 
@@ -143,7 +145,7 @@ export const useRealtimeUpdates = (options: UseRealtimeUpdatesOptions = {}) => {
         reconnectAttemptsRef.current = 0;
 
         // Send initial subscription
-        if (userId || orderIds.length > 0) {
+        if (userId || orderIds?.length > 0) {
           ws.send(JSON.stringify({
             type: 'subscribe',
             userId,

@@ -35,13 +35,13 @@ export interface CartSummary {
 
 export const useCartWorkflow = () => {
   const calculateCartSummary = (items: CartItem[]): CartSummary => {
-    const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const subtotal = items?.reduce((sum, item) => sum + (item.price * item.quantity), 0);
     const taxes = Math.round(subtotal * 0.18);
     const delivery = subtotal > 1000 ? 0 : 50;
     const total = subtotal + taxes + delivery;
 
     // Group by vendor
-    const vendorGroups = items.reduce((groups, item) => {
+    const vendorGroups = items?.reduce((groups, item) => {
       if (!groups[item.vendorId]) {
         groups[item.vendorId] = {
           id: item.vendorId,

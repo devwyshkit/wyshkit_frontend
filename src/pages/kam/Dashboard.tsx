@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   BusinessStatsCard, 
   BusinessOrderCard, 
@@ -177,7 +179,7 @@ const Dashboard = () => {
           subtitle="Key metrics for vendor management"
         />
         <BusinessGrid columns={{ mobile: 2, tablet: 2, desktop: 4 }} gap="md">
-          {kamStats.map((stat, index) => (
+          {kamStats?.map((stat, index) => (
             <BusinessStatsCard
               key={index}
               title={stat.title}
@@ -213,7 +215,7 @@ const Dashboard = () => {
           }
         />
         <BusinessGrid columns={{ mobile: 1, tablet: 1, desktop: 1 }} gap="md">
-          {pendingTasks.map((task) => (
+          {pendingTasks?.map((task) => (
             <BusinessOrderCard
               key={task.id}
               id={task.id}
@@ -247,7 +249,7 @@ const Dashboard = () => {
           }
         />
         <BusinessGrid columns={{ mobile: 1, tablet: 2, desktop: 3 }} gap="md">
-          {topVendors.map((vendor) => (
+          {topVendors?.map((vendor) => (
             <BusinessVendorCard
               key={vendor.id}
               id={vendor.id}

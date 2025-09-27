@@ -10,6 +10,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Upload, Download, Edit, Package, DollarSign } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface Product {
   id: string;
   name: string;
@@ -45,7 +47,7 @@ const BulkEditModal = ({ isOpen, onClose, products, onBulkUpdate }: BulkEditModa
 
   const handleSelectAll = (checked: boolean) => {
     if (checked) {
-      setSelectedProducts(new Set(products.map(p => p.id)));
+      setSelectedProducts(new Set(products?.map(p => p.id)));
     } else {
       setSelectedProducts(new Set());
     }
@@ -89,7 +91,7 @@ const BulkEditModal = ({ isOpen, onClose, products, onBulkUpdate }: BulkEditModa
   };
 
   const selectedCount = selectedProducts.size;
-  const totalCount = products.length;
+  const totalCount = products?.length;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -261,7 +263,7 @@ const BulkEditModal = ({ isOpen, onClose, products, onBulkUpdate }: BulkEditModa
           <div className="space-y-3">
             <h4 className="font-medium">Select Products</h4>
             <div className="space-y-2 max-h-80 overflow-y-auto">
-              {products.map((product) => (
+              {products?.map((product) => (
                 <Card key={product.id} className="border">
                   <CardContent className="p-3">
                     <div className="flex items-center justify-between">

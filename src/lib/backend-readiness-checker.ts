@@ -26,20 +26,20 @@ export class BackendReadinessChecker {
     await this.checkPerformance();
     await this.checkSecurity();
 
-    const failedChecks = this.checks.filter(c => c.status === 'fail');
-    const warningChecks = this.checks.filter(c => c.status === 'warning');
+    const failedChecks = this.checks?.filter(c => c.status === 'fail');
+    const warningChecks = this.checks?.filter(c => c.status === 'warning');
 
     let overall: 'ready' | 'needs_fixes' | 'critical_issues';
     let summary: string;
 
-    if (failedChecks.length === 0) {
-      overall = warningChecks.length === 0 ? 'ready' : 'needs_fixes';
-      summary = warningChecks.length === 0 
+    if (failedChecks?.length === 0) {
+      overall = warningChecks?.length === 0 ? 'ready' : 'needs_fixes';
+      summary = warningChecks?.length === 0 
         ? 'All checks passed. Ready for backend integration!'
-        : `${warningChecks.length} warnings found. Consider fixing before backend integration.`;
+        : `${warningChecks?.length} warnings found. Consider fixing before backend integration.`;
     } else {
       overall = 'critical_issues';
-      summary = `${failedChecks.length} critical issues found. Must fix before backend integration.`;
+      summary = `${failedChecks?.length} critical issues found. Must fix before backend integration.`;
     }
 
     return { overall, checks: this.checks, summary };
@@ -48,11 +48,11 @@ export class BackendReadinessChecker {
   private async checkRouting() {
     // Check for dead links
     const deadLinks = this.findDeadLinks();
-    if (deadLinks.length > 0) {
+    if (deadLinks?.length > 0) {
       this.checks.push({
         name: 'Dead Links Check',
         status: 'fail',
-        message: `Found ${deadLinks.length} dead links: ${deadLinks.join(', ')}`,
+        message: `Found ${deadLinks?.length} dead links: ${deadLinks.join(', ')}`,
         category: 'routing'
       });
     } else {
@@ -66,7 +66,7 @@ export class BackendReadinessChecker {
 
     // Check route coverage
     const missingRoutes = this.findMissingRoutes();
-    if (missingRoutes.length > 0) {
+    if (missingRoutes?.length > 0) {
       this.checks.push({
         name: 'Route Coverage',
         status: 'warning',
@@ -86,7 +86,7 @@ export class BackendReadinessChecker {
   private async checkComponents() {
     // Check for naming convention violations
     const namingViolations = this.findNamingViolations();
-    if (namingViolations.length > 0) {
+    if (namingViolations?.length > 0) {
       this.checks.push({
         name: 'Component Naming',
         status: 'fail',
@@ -104,7 +104,7 @@ export class BackendReadinessChecker {
 
     // Check for console.log usage
     const consoleUsage = this.findConsoleUsage();
-    if (consoleUsage.length > 0) {
+    if (consoleUsage?.length > 0) {
       this.checks.push({
         name: 'Debug Statements',
         status: 'fail',
@@ -190,7 +190,7 @@ export class BackendReadinessChecker {
   private findMissingRoutes(): string[] {
     const requiredRoutes = ['/vendors', '/products/trending', '/partnerships', '/api'];
     const implementedRoutes = ['/vendors', '/products/trending']; // From our implementation
-    return requiredRoutes.filter(route => !implementedRoutes.includes(route));
+    return requiredRoutes?.filter(route => !implementedRoutes.includes(route));
   }
 
   private findNamingViolations(): string[] {

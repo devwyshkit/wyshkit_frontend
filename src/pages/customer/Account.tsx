@@ -5,6 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   ArrowLeft, 
   User, 
@@ -96,7 +98,7 @@ export default function Account() {
 
         {/* Quick Actions */}
         <div className="grid grid-cols-2 gap-3">
-          {quickActions.map((action) => (
+          {quickActions?.map((action) => (
             <Card 
               key={action.href}
               className="cursor-pointer hover:shadow-md transition-shadow"
@@ -126,7 +128,7 @@ export default function Account() {
             <CardTitle className="text-base">Recent Orders</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            {recentOrders.map((order) => (
+            {recentOrders?.map((order) => (
               <div 
                 key={order.id}
                 className="flex items-center justify-between p-3 border border-border/50 rounded-lg cursor-pointer hover:bg-muted/50"

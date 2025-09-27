@@ -9,6 +9,8 @@ import { Stepper } from "@/components/ui/stepper";
 import { Timeline } from "@/components/ui/timeline";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   BusinessStatsCard, 
   BusinessOrderCard, 
@@ -246,7 +248,7 @@ const DashboardEnhanced = () => {
             subtitle="Your business metrics at a glance"
           />
           <BusinessGrid columns={{ mobile: 1, tablet: 2, desktop: 4 }} gap="md">
-            {metrics.map((metric, index) => (
+            {metrics?.map((metric, index) => (
               <BusinessStatsCard
                 key={index}
                 title={metric.title}
@@ -282,7 +284,7 @@ const DashboardEnhanced = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  {quickActions.map((action, index) => (
+                  {quickActions?.map((action, index) => (
                     <Button
                       key={index}
                       variant={action.variant}
@@ -310,7 +312,7 @@ const DashboardEnhanced = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  {urgentOrders.map((order) => (
+                  {urgentOrders?.map((order) => (
                     <div key={order.id} className="flex items-center justify-between p-3 border rounded-lg">
                       <div className="space-y-1">
                         <p className="font-medium">{order.title}</p>
@@ -352,7 +354,7 @@ const DashboardEnhanced = () => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {urgentOrders.map((order) => (
+                  {urgentOrders?.map((order) => (
                     <BusinessOrderCard
                       key={order.id}
                       id={order.id}
@@ -383,7 +385,7 @@ const DashboardEnhanced = () => {
               </CardHeader>
               <CardContent>
                 <Timeline
-                  items={recentActivity.map(activity => ({
+                  items={recentActivity?.map(activity => ({
                     id: activity.id,
                     title: activity.title,
                     description: activity.description,

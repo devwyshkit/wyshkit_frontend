@@ -20,6 +20,8 @@ import {
 import { ExportReportModal } from '@/components/seller/ExportReportModal';
 import { toast } from '@/hooks/use-toast';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 const KAMAnalytics = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('30d');
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
@@ -102,7 +104,7 @@ const KAMAnalytics = () => {
 
       {/* KAM Performance Overview */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {performanceMetrics.map((metric, index) => (
+        {performanceMetrics?.map((metric, index) => (
           <Card key={index}>
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-2">
@@ -221,7 +223,7 @@ const KAMAnalytics = () => {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {vendorPerformance.map((vendor, index) => (
+                {vendorPerformance?.map((vendor, index) => (
                   <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">

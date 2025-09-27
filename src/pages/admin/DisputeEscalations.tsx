@@ -7,6 +7,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   AlertTriangle, 
   Clock, 
@@ -219,7 +221,7 @@ const DisputeEscalations = () => {
           <CardTitle>Escalated Cases Requiring Review</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          {escalatedDisputes.map((dispute) => (
+          {escalatedDisputes?.map((dispute) => (
             <div key={dispute.id} className="border rounded-lg p-4 space-y-3">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
@@ -317,7 +319,7 @@ const DisputeEscalations = () => {
                           <CardContent>
                             <div className="flex items-start gap-3">
                               <Avatar className="h-8 w-8">
-                                <AvatarFallback>{dispute.kamName.slice(0, 2)}</AvatarFallback>
+                                <AvatarFallback>{dispute.kamName?.slice(0, 2)}</AvatarFallback>
                               </Avatar>
                               <div className="flex-1">
                                 <p className="font-medium text-sm">{dispute.kamName}</p>
@@ -335,7 +337,7 @@ const DisputeEscalations = () => {
                           </CardHeader>
                           <CardContent>
                             <div className="space-y-4">
-                              {dispute.timeline.map((event, index) => {
+                              {dispute.timeline?.map((event, index) => {
                                 const IconComponent = getTimelineIcon(event.type);
                                 return (
                                   <div key={index} className="flex items-start gap-3">
@@ -361,7 +363,7 @@ const DisputeEscalations = () => {
                           </CardHeader>
                           <CardContent>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                              {dispute.evidence.map((item, index) => (
+                              {dispute.evidence?.map((item, index) => (
                                 <div key={index} className="flex items-center gap-2 p-2 border rounded">
                                   <FileText className="h-4 w-4 text-muted-foreground" />
                                   <span className="text-sm">{item}</span>

@@ -204,7 +204,7 @@ export function replaceHardcodedColors(text: string): string {
   let result = text;
   Object.entries(DLS_COLOR_MAP).forEach(([hardcoded, dlsToken]) => {
     const regex = new RegExp(`\\b${hardcoded}\\b`, 'g');
-    result = result.replace(regex, dlsToken);
+    result = result?.replace(regex, dlsToken);
   });
   return result;
 }

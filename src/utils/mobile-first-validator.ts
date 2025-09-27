@@ -85,7 +85,7 @@ export function validateMobileFirst(className: string): {
     /gap-\d+(?!\s+md:|lg:|xl:)/, // large gap without responsive prefixes
   ];
   
-  desktopFirstPatterns.forEach(pattern => {
+  desktopFirstPatterns?.forEach(pattern => {
     if (pattern.test(className)) {
       violations.push(`Desktop-first pattern found: ${pattern.source}`);
       suggestions.push('Use mobile-first responsive prefixes (md:, lg:, xl:)');
@@ -102,10 +102,10 @@ export function validateMobileFirst(className: string): {
     /gap-\d+\s+md:gap-\d+/, // proper mobile-first gap
   ];
   
-  const hasMobileFirstPatterns = mobileFirstPatterns.some(pattern => pattern.test(className));
+  const hasMobileFirstPatterns = mobileFirstPatterns?.some(pattern => pattern.test(className));
   
   return {
-    isValid: violations.length === 0,
+    isValid: violations?.length === 0,
     violations,
     suggestions: hasMobileFirstPatterns ? suggestions : [...suggestions, 'Consider using mobile-first responsive patterns']
   };
@@ -196,7 +196,7 @@ export const MOBILE_LAYOUT = {
 // Validation report generator
 export function generateMobileFirstReport(components: string[]): string {
   const report = {
-    totalComponents: components.length,
+    totalComponents: components?.length,
     violations: 0,
     suggestions: [] as string[],
     patterns: {
@@ -207,7 +207,7 @@ export function generateMobileFirstReport(components: string[]): string {
     }
   };
   
-  components.forEach(component => {
+  components?.forEach(component => {
     const validation = validateMobileFirst(component);
     if (!validation.isValid) {
       report.violations++;
@@ -236,7 +236,7 @@ export function generateMobileFirstReport(components: string[]): string {
 - Spacing Patterns: ${report.patterns.spacing}
 
 ## Recommendations
-${report.suggestions.map(suggestion => `- ${suggestion}`).join('\n')}
+${report.suggestions?.map(suggestion => `- ${suggestion}`).join('\n')}
 
 ## Best Practices
 1. Always start with mobile-first classes

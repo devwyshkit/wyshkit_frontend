@@ -8,6 +8,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 export const MultiVendorCart = () => {
   const { updateQuantity, removeFromCart, calculateCartSummary, isLoading } = useCartWorkflow();
   const [activeVendor, setActiveVendor] = useState<string>('');
@@ -62,7 +64,7 @@ export const MultiVendorCart = () => {
     await removeFromCart(itemId);
   };
 
-  if (cart.length === 0) {
+  if (cart?.length === 0) {
     return (
       <Card>
         <CardContent className="flex flex-col items-center justify-center py-12">
@@ -80,20 +82,20 @@ export const MultiVendorCart = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold">Your Cart ({cart.length} items)</h2>
-        <Badge variant="outline">{cartSummary.vendors.length} vendors</Badge>
+        <h2 className="text-2xl font-bold">Your Cart ({cart?.length} items)</h2>
+        <Badge variant="outline">{cartSummary.vendors?.length} vendors</Badge>
       </div>
 
       <Tabs value={activeVendor || cartSummary.vendors[0]?.id} onValueChange={setActiveVendor}>
         <TabsList className="grid w-full grid-cols-2">
-          {cartSummary.vendors.map((vendor) => (
+          {cartSummary.vendors?.map((vendor) => (
             <TabsTrigger key={vendor.id} value={vendor.id}>
-              {vendor.name} ({vendor.items.length})
+              {vendor.name} ({vendor.items?.length})
             </TabsTrigger>
           ))}
         </TabsList>
 
-        {cartSummary.vendors.map((vendor) => (
+        {cartSummary.vendors?.map((vendor) => (
           <TabsContent key={vendor.id} value={vendor.id} className="space-y-4">
             <Card>
               <CardHeader>
@@ -103,7 +105,7 @@ export const MultiVendorCart = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                {vendor.items.map((item) => (
+                {vendor.items?.map((item) => (
                   <div key={item.id} className="flex items-center gap-4 p-4 border border-hsl(var(--outline-variant)) rounded-lg">
                     <div className="h-16 w-16 bg-hsl(var(--surface-variant)) rounded-lg flex items-center justify-center">
                       <ShoppingBag className="h-8 w-8 text-hsl(var(--on-surface-variant))" />

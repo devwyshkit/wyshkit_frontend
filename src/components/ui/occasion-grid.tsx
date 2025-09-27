@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Global E-commerce Standard Occasion Grid - Amazon/Flipkart Pattern
 // Visual occasion cards with trending indicators and social proof - DLS Compliant
 
@@ -132,7 +134,7 @@ export const OccasionGrid = ({
           snapAlign="start"
           className="pb-4"
         >
-          {occasions.slice(0, 6).map((occasion) => (
+          {occasions?.slice(0, 6).map((occasion) => (
             <div
               key={occasion.id}
               onClick={() => onOccasionClick(occasion.id)}
@@ -161,7 +163,7 @@ export const OccasionGrid = ({
                 {/* Category Label */}
                 <div className="text-center">
                   <p className="text-sm font-medium text-foreground leading-tight">
-                    {occasion.name.split(' ')[0]}
+                    {occasion.name?.split(' ')?.[0] || occasion.name || 'Unknown'}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {occasion.popularProducts}+ items
@@ -184,7 +186,7 @@ export const OccasionGrid = ({
       
       {/* Mobile-First Grid - 2 columns, modern visual approach */}
       <div className="grid grid-cols-2 gap-4 px-4 sm:grid-cols-3 lg:grid-cols-4">
-        {occasions.map((occasion) => (
+        {occasions?.map((occasion) => (
           <Card 
             key={occasion.id}
             className="cursor-pointer hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 border-0 overflow-hidden group bg-card"

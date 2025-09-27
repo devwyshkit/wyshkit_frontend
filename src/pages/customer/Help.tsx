@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   ArrowLeft, 
   Search, 
@@ -64,7 +66,7 @@ export default function Help() {
       <div className="p-4 space-y-6">
         {/* Quick Help */}
         <div className="grid grid-cols-2 gap-3">
-          {quickHelp.map((item) => (
+          {quickHelp?.map((item) => (
             <Card 
               key={item.label}
               className="cursor-pointer hover:shadow-md transition-shadow"
@@ -84,7 +86,7 @@ export default function Help() {
             <CardTitle className="text-base">Common Topics</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
-            {commonTopics.map((topic) => (
+            {commonTopics?.map((topic) => (
               <div 
                 key={topic}
                 className="flex items-center justify-between p-3 border border-border/50 rounded-lg cursor-pointer hover:bg-muted/50"

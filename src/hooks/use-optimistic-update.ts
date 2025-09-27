@@ -1,5 +1,7 @@
 import { useState, useCallback, useRef } from 'react';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface OptimisticUpdate<T> {
   data: T;
   isOptimistic: boolean;
@@ -106,12 +108,12 @@ export function useOptimisticList<T extends { id: string | number }>(
       const result = await create(newItem);
       
       // Replace optimistic item with server response
-      setItems(prev => prev.map(item => 
+      setItems(prev => prev?.map(item => 
         item.id === newItem.id ? result : item
       ));
     } catch (error) {
       // Remove on error
-      setItems(prev => prev.filter(item => item.id !== newItem.id));
+      setItems(prev => prev?.filter(item => item.id !== newItem.id));
       throw error;
     } finally {
       setOptimisticOperations(prev => {
@@ -125,11 +127,11 @@ export function useOptimisticList<T extends { id: string | number }>(
   const updateOptimistic = useCallback(async (updatedItem: T) => {
     if (!update) throw new Error('Update function not provided');
 
-    const previousItem = items.find(item => item.id === updatedItem.id);
+    const previousItem = items?.find(item => item.id === updatedItem.id);
     if (!previousItem) return;
 
     // Update optimistically
-    setItems(prev => prev.map(item => 
+    setItems(prev => prev?.map(item => 
       item.id === updatedItem.id ? updatedItem : item
     ));
     setOptimisticOperations(prev => new Set(prev).add(updatedItem.id));
@@ -138,12 +140,12 @@ export function useOptimisticList<T extends { id: string | number }>(
       const result = await update(updatedItem);
       
       // Replace with server response
-      setItems(prev => prev.map(item => 
+      setItems(prev => prev?.map(item => 
         item.id === updatedItem.id ? result : item
       ));
     } catch (error) {
       // Rollback on error
-      setItems(prev => prev.map(item => 
+      setItems(prev => prev?.map(item => 
         item.id === updatedItem.id ? previousItem : item
       ));
       throw error;
@@ -159,11 +161,11 @@ export function useOptimisticList<T extends { id: string | number }>(
   const removeOptimistic = useCallback(async (id: string | number) => {
     if (!remove) throw new Error('Remove function not provided');
 
-    const itemToRemove = items.find(item => item.id === id);
+    const itemToRemove = items?.find(item => item.id === id);
     if (!itemToRemove) return;
 
     // Remove optimistically
-    setItems(prev => prev.filter(item => item.id !== id));
+    setItems(prev => prev?.filter(item => item.id !== id));
     setOptimisticOperations(prev => new Set(prev).add(id));
 
     try {

@@ -7,6 +7,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   Store, 
   CheckCircle, 
@@ -203,7 +205,7 @@ const BecomeVendor = () => {
             onChange={(e) => handleInputChange('businessType', e.target.value)}
           >
             <option value="">Select business type</option>
-            {businessTypes.map(type => (
+            {businessTypes?.map(type => (
               <option key={type} value={type}>{type}</option>
             ))}
           </select>
@@ -216,7 +218,7 @@ const BecomeVendor = () => {
             onChange={(e) => handleInputChange('category', e.target.value)}
           >
             <option value="">Select category</option>
-            {categories.map(category => (
+            {categories?.map(category => (
               <option key={category} value={category}>{category}</option>
             ))}
           </select>
@@ -451,7 +453,7 @@ const BecomeVendor = () => {
 
         {/* Benefits */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {benefits.map((benefit, index) => (
+          {benefits?.map((benefit, index) => (
             <Card key={index} className="text-center">
               <CardContent className="pt-6">
                 <benefit.icon className="h-12 w-12 mx-auto mb-4 text-primary" />

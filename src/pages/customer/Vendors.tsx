@@ -13,6 +13,8 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Filter, Search, MapPin, Star, Clock } from "lucide-react";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Vendors Listing Page - Missing page implementation
 export default function Vendors() {
   const navigate = useNavigate();
@@ -134,7 +136,7 @@ export default function Vendors() {
 
       <Tabs value={selectedCategory} onValueChange={setSelectedCategory}>
         <TabsList className="grid grid-cols-2 md:grid-cols-5 w-full">
-          {categories.map((category) => (
+          {categories?.map((category) => (
             <TabsTrigger key={category.id} value={category.id} className="text-xs">
               {category.label}
             </TabsTrigger>
@@ -143,7 +145,7 @@ export default function Vendors() {
 
         <TabsContent value={selectedCategory} className="space-y-4">
           <BusinessGrid columns={{ mobile: 1, tablet: 2, desktop: 3 }} gap="md">
-            {mockVendors.map((vendor) => (
+            {mockVendors?.map((vendor) => (
               <BusinessVendorCard
                 key={vendor.id}
                 id={vendor.id}

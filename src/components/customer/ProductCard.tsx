@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Heart, ShoppingCart, Star, Eye } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { getInitials, safeString } from '@/utils/safe-operations';
 
 interface ProductCardProps {
   id: string;
@@ -128,10 +129,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <Avatar className="h-6 w-6">
               <AvatarImage src={vendor.avatar} alt={vendor.name} />
               <AvatarFallback className="text-xs">
-                {vendor.name.charAt(0).toUpperCase()}
+                {getInitials(vendor?.name)}
               </AvatarFallback>
             </Avatar>
-            <span className="text-sm text-muted-foreground">{vendor.name}</span>
+            <span className="text-sm text-muted-foreground">{safeString(vendor?.name, 'Unknown Vendor')}</span>
           </div>
 
           {/* Rating */}

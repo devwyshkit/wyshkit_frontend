@@ -79,11 +79,11 @@ export const mockVendors: VendorData[] = [
 ];
 
 export const getVendorById = (id: string): VendorData | undefined => {
-  return mockVendors.find(vendor => vendor.id === id);
+  return mockVendors?.find(vendor => vendor.id === id);
 };
 
 export const getVendorsByStatus = (status: VendorData['status']): VendorData[] => {
-  return mockVendors.filter(vendor => vendor.status === status);
+  return mockVendors?.filter(vendor => vendor.status === status);
 };
 
 export const getTopVendors = (limit: number = 5): VendorData[] => {

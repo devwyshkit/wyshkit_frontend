@@ -1,5 +1,7 @@
 import { UserRole } from '@/utils/roleUtils';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 /**
  * Unified Notification Service - Single source of truth for all notifications
  * Replaces multiple notification contexts and systems
@@ -42,7 +44,7 @@ class UnifiedNotificationService {
     // TODO: Replace with Supabase query with RLS
     // SELECT * FROM notifications WHERE user_role = $1 AND (user_id = $2 OR user_id IS NULL)
     
-    let filtered = this.notifications.filter(notification => {
+    let filtered = this.notifications?.filter(notification => {
       // Role-based filtering (server-side in Supabase)
       if (notification.targetRole !== filter.role && notification.targetRole !== 'customer') {
         return false;
@@ -73,7 +75,7 @@ class UnifiedNotificationService {
 
     // Apply limit
     if (filter.limit) {
-      filtered = filtered.slice(0, filter.limit);
+      filtered = filtered?.slice(0, filter.limit);
     }
 
     return filtered;
@@ -106,7 +108,7 @@ class UnifiedNotificationService {
     // TODO: Replace with Supabase UPDATE with user validation
     // UPDATE notifications SET read = true WHERE id = $1 AND user_id = $2
     
-    const notification = this.notifications.find(n => n.id === notificationId);
+    const notification = this.notifications?.find(n => n.id === notificationId);
     if (notification) {
       notification.read = true;
       this.notifyListeners();
@@ -120,7 +122,7 @@ class UnifiedNotificationService {
     // TODO: Replace with Supabase batch UPDATE
     // UPDATE notifications SET read = true WHERE user_id = $1 AND user_role = $2
     
-    this.notifications.forEach(notification => {
+    this.notifications?.forEach(notification => {
       if (notification.targetRole === role) {
         notification.read = true;
       }
@@ -159,7 +161,7 @@ class UnifiedNotificationService {
    */
   async getUnreadCount(role: UserRole, userId?: string): Promise<number> {
     const notifications = await this.getNotifications({ role, userId, unreadOnly: true });
-    return notifications.length;
+    return notifications?.length;
   }
 
   /**
@@ -171,7 +173,7 @@ class UnifiedNotificationService {
   }
 
   private notifyListeners(): void {
-    this.listeners.forEach(callback => callback([...this.notifications]));
+    this.listeners?.forEach(callback => callback([...this.notifications]));
   }
 
   private getRoleSeedData(role: UserRole): UnifiedNotification[] {

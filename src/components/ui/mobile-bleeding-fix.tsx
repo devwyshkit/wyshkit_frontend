@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Mobile Bleeding Prevention Component - Phase 15 Implementation
 // Addresses product card bleeding, text overflow, and container constraints
 
@@ -220,7 +222,7 @@ export const fixElementBleeding = (element: HTMLElement) => {
   
   // Text truncation fixes
   const textElements = element.querySelectorAll('.truncate');
-  textElements.forEach(el => {
+  textElements?.forEach(el => {
     const textEl = el as HTMLElement;
     textEl.style.overflow = 'hidden';
     textEl.style.textOverflow = 'ellipsis';
@@ -230,7 +232,7 @@ export const fixElementBleeding = (element: HTMLElement) => {
   
   // Image container fixes
   const images = element.querySelectorAll('img');
-  images.forEach(img => {
+  images?.forEach(img => {
     img.style.maxWidth = '100%';
     img.style.height = 'auto';
     img.style.objectFit = 'cover';

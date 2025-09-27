@@ -8,6 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { FilterChip, InputChip } from "@/components/ui/chip";
 import { AdvancedFilters, createProductFilters } from "@/components/ui/advanced-filters";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   ArrowLeft, 
   Search as SearchIcon, 
@@ -104,7 +106,7 @@ export default function Search() {
   }, [searchParams]);
 
   const handleSearch = () => {
-    if (searchQuery.trim()) {
+    if (searchQuery?.trim()) {
       setSearchParams({ q: searchQuery });
     }
   };
@@ -112,13 +114,13 @@ export default function Search() {
   const handleFilterToggle = (filter: string) => {
     setActiveFilters(prev => 
       prev.includes(filter) 
-        ? prev.filter(f => f !== filter)
+        ? prev?.filter(f => f !== filter)
         : [...prev, filter]
     );
   };
 
   const handleRemoveFilter = (filter: string) => {
-    setActiveFilters(prev => prev.filter(f => f !== filter));
+    setActiveFilters(prev => prev?.filter(f => f !== filter));
   };
 
   const handleProductClick = (productId: string) => {
@@ -141,7 +143,7 @@ export default function Search() {
     setShowAdvancedFilters(false);
   };
 
-  const resultCount = searchResults.length * 127; // Mock total count
+  const resultCount = searchResults?.length * 127; // Mock total count
 
   return (
     <div className="min-h-screen bg-background">
@@ -179,7 +181,7 @@ export default function Search() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {sortOptions.map((option) => (
+              {sortOptions?.map((option) => (
                 <SelectItem key={option.value} value={option.value} className="text-xs">
                   {option.label}
                 </SelectItem>
@@ -218,7 +220,7 @@ export default function Search() {
               />
             </DialogContent>
           </Dialog>
-          {filterOptions.map((filter) => (
+          {filterOptions?.map((filter) => (
             <FilterChip
               key={filter.value}
               selected={activeFilters.includes(filter.value)}
@@ -234,16 +236,16 @@ export default function Search() {
         </div>
 
         {/* Active Filters */}
-        {activeFilters.length > 0 && (
+        {activeFilters?.length > 0 && (
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs text-muted-foreground">Active:</span>
-            {activeFilters.map((filter) => (
+            {activeFilters?.map((filter) => (
               <InputChip
                 key={filter}
                 className="text-xs"
                 onDismiss={() => handleRemoveFilter(filter)}
               >
-                {filter.split('-')[1]} 
+                {filter?.split('-')?.[1] || filter} 
               </InputChip>
             ))}
             <Button 
@@ -260,7 +262,7 @@ export default function Search() {
 
       {/* Search Results */}
       <div className="p-4 space-y-4">
-        {searchResults.map((result) => (
+        {searchResults?.map((result) => (
           <Card 
             key={result.id}
             className={`cursor-pointer hover:shadow-md transition-shadow border-border/50 ${

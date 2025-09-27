@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { FilterChip } from "@/components/ui/chip";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   ArrowLeft, 
   Search, 
@@ -81,7 +83,7 @@ export default function VendorStore() {
   const handleFilterToggle = (filter: string) => {
     setActiveFilters(prev => 
       prev.includes(filter) 
-        ? prev.filter(f => f !== filter)
+        ? prev?.filter(f => f !== filter)
         : [...prev, filter]
     );
   };
@@ -167,7 +169,7 @@ export default function VendorStore() {
           </div>
 
           <div className="flex gap-2">
-            {vendor.badges.map((badge, index) => (
+            {vendor.badges?.map((badge, index) => (
               <Badge key={index} variant="secondary" className="text-xs">
                 {badge}
               </Badge>
@@ -190,7 +192,7 @@ export default function VendorStore() {
       <div className="sticky top-[120px] z-10 bg-background border-y border-border/50 p-4">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
-            {filterOptions.map((filter) => (
+            {filterOptions?.map((filter) => (
               <FilterChip
                 key={filter.value}
                 selected={activeFilters.includes(filter.value)}
@@ -219,7 +221,7 @@ export default function VendorStore() {
       {/* Products Grid */}
       <div className="p-4">
         <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {products.map((product) => (
+          {products?.map((product) => (
             <Card 
               key={product.id}
               className="cursor-pointer hover:shadow-md transition-shadow border-border/50"

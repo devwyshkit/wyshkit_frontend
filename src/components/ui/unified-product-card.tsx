@@ -6,6 +6,8 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/hooks/useCart";
 import { toast } from "@/hooks/use-toast";
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   Product, 
   ProductCardProps, 
@@ -170,7 +172,7 @@ export const UnifiedProductCard = ({
   };
 
   const handleImageHover = (index: number) => {
-    if (product.images && product.images.length > 1) {
+    if (product.images && product.images?.length > 1) {
       setImageIndex(index);
     }
   };
@@ -243,9 +245,9 @@ export const UnifiedProductCard = ({
           />
           
           {/* Image Navigation Dots */}
-          {mergedFeatures.showImageNavigation && product.images && product.images.length > 1 && variant !== "list" && (
+          {mergedFeatures.showImageNavigation && product.images && product.images?.length > 1 && variant !== "list" && (
             <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
-              {product.images.map((_, index) => (
+              {product.images?.map((_, index) => (
                 <button
                   key={index}
                   className={cn(
@@ -273,7 +275,7 @@ export const UnifiedProductCard = ({
             )}
             
             {/* Product Badges */}
-            {product.badges && product.badges.length > 0 && (
+            {product.badges && product.badges?.length > 0 && (
               <Badge 
                 variant="secondary" 
                 className="text-xs bg-black/70 text-white border-0 shadow-sm"
@@ -426,9 +428,9 @@ export const UnifiedProductCard = ({
           )}
 
           {/* Features */}
-          {mergedFeatures.showFeatures && product.features && product.features.length > 0 && (
+          {mergedFeatures.showFeatures && product.features && product.features?.length > 0 && (
             <div className="flex flex-wrap gap-1">
-              {product.features.slice(0, 2).map((feature, index) => (
+              {product.features?.slice(0, 2).map((feature, index) => (
                 <Badge 
                   key={index} 
                   variant="outline" 

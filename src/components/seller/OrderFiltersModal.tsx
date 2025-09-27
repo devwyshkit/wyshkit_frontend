@@ -13,6 +13,8 @@ import { CalendarIcon, Filter, X, Search, DollarSign, User, Package } from "luci
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface OrderFilters {
   dateRange: {
     from: Date | null;
@@ -63,7 +65,7 @@ const OrderFiltersModal = ({
   const handleStatusToggle = (statusId: string) => {
     const currentStatuses = localFilters.statuses;
     const newStatuses = currentStatuses.includes(statusId)
-      ? currentStatuses.filter(s => s !== statusId)
+      ? currentStatuses?.filter(s => s !== statusId)
       : [...currentStatuses, statusId];
     
     setLocalFilters(prev => ({
@@ -75,7 +77,7 @@ const OrderFiltersModal = ({
   const handleCategoryToggle = (category: string) => {
     const currentCategories = localFilters.productCategories;
     const newCategories = currentCategories.includes(category)
-      ? currentCategories.filter(c => c !== category)
+      ? currentCategories?.filter(c => c !== category)
       : [...currentCategories, category];
     
     setLocalFilters(prev => ({
@@ -128,10 +130,10 @@ const OrderFiltersModal = ({
   const getActiveFiltersCount = () => {
     let count = 0;
     if (localFilters.dateRange.from || localFilters.dateRange.to) count++;
-    if (localFilters.statuses.length > 0) count++;
+    if (localFilters.statuses?.length > 0) count++;
     if (localFilters.customerSearch) count++;
     if (localFilters.amountRange.min !== null || localFilters.amountRange.max !== null) count++;
-    if (localFilters.productCategories.length > 0) count++;
+    if (localFilters.productCategories?.length > 0) count++;
     if (localFilters.customizationRequired !== null) count++;
     return count;
   };
@@ -231,7 +233,7 @@ const OrderFiltersModal = ({
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
-                {orderStatuses.map(status => (
+                {orderStatuses?.map(status => (
                   <div key={status.id} className="flex items-center space-x-2">
                     <Checkbox
                       id={status.id}
@@ -310,7 +312,7 @@ const OrderFiltersModal = ({
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-2">
-                {productCategories.map(category => (
+                {productCategories?.map(category => (
                   <div key={category} className="flex items-center space-x-2">
                     <Checkbox
                       id={category}

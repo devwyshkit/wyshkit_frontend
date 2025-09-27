@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { getInitials, safeString } from '@/utils/safe-operations';
 import { 
   BusinessVendorCard, 
   BusinessSearch,
@@ -95,10 +96,10 @@ const KAMVendors = () => {
   };
 
   const statusCounts = {
-    all: vendors.length,
-    'high-performer': vendors.filter(v => v.rating >= 4.5).length,
-    'at-risk': vendors.filter(v => v.rating < 4.0).length,
-    'stable': vendors.filter(v => v.rating >= 4.0 && v.rating < 4.5).length,
+    all: vendors?.length,
+    'high-performer': vendors?.filter(v => v.rating >= 4.5).length,
+    'at-risk': vendors?.filter(v => v.rating < 4.0).length,
+    'stable': vendors?.filter(v => v.rating >= 4.0 && v.rating < 4.5).length,
     'new': 2
   };
 
@@ -110,7 +111,7 @@ const KAMVendors = () => {
         <div className="flex items-center gap-3">
           <Avatar className="h-8 w-8">
             <AvatarImage src={row.original.avatar} alt={row.original.name} />
-            <AvatarFallback>{row.original.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+            <AvatarFallback>{getInitials(row.original.name)}</AvatarFallback>
           </Avatar>
           <div>
             <div className="font-medium">{row.original.name}</div>
@@ -148,7 +149,7 @@ const KAMVendors = () => {
       header: 'Status',
       cell: ({ row }) => (
         <Badge className={getStatusColor(row.original.status)}>
-          {row.original.status.replace('-', ' ')}
+          {row.original.status?.replace('-', ' ')}
         </Badge>
       ),
     },
@@ -183,9 +184,9 @@ const KAMVendors = () => {
     },
   ];
 
-  const filteredVendors = vendors.filter(vendor => {
+  const filteredVendors = vendors?.filter(vendor => {
     if (selectedFilter !== 'all' && vendor.status !== selectedFilter) return false;
-    if (searchQuery && !vendor.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+    if (searchQuery && !vendor.title?.toLowerCase().includes(searchQuery?.toLowerCase())) return false;
     return true;
   });
 
@@ -277,10 +278,10 @@ const KAMVendors = () => {
       )}
 
       {/* Bulk Operations */}
-      {selectedVendors.length > 0 && (
+      {selectedVendors?.length > 0 && (
         <BulkOperations
           selectedItems={selectedVendors}
-          totalItems={filteredVendors.length}
+          totalItems={filteredVendors?.length}
           onSelectAll={() => setSelectedVendors(filteredVendors)}
           onClearSelection={() => setSelectedVendors([])}
           onBulkAction={(action, items) => {
@@ -302,7 +303,7 @@ const KAMVendors = () => {
 
       {/* Vendor Grid */}
       <BusinessGrid columns={{ mobile: 1, tablet: 2, desktop: 2 }} gap="md">
-        {filteredVendors.map((vendor) => (
+        {filteredVendors?.map((vendor) => (
           <BusinessVendorCard
             key={vendor.id}
             id={vendor.id}

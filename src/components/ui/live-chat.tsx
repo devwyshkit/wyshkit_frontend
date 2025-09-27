@@ -5,6 +5,8 @@ import { MessageCircle, X, Send, Minimize2 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Global E-commerce Live Chat - Modern Customer Service Standard
 // Persistent chat widget with support agent integration
 
@@ -36,7 +38,7 @@ export const LiveChat = ({ className }: LiveChatProps) => {
   const [isTyping, setIsTyping] = useState(false);
 
   const handleSendMessage = () => {
-    if (!inputMessage.trim()) return;
+    if (!inputMessage?.trim()) return;
 
     const userMessage: ChatMessage = {
       id: Date.now().toString(),
@@ -121,7 +123,7 @@ export const LiveChat = ({ className }: LiveChatProps) => {
           <CardContent className="p-0">
             {/* Messages Container */}
             <div className="h-64 overflow-y-auto p-4 space-y-3 bg-muted/30">
-              {messages.map((message) => (
+              {messages?.map((message) => (
                 <div
                   key={message.id}
                   className={cn(
@@ -184,7 +186,7 @@ export const LiveChat = ({ className }: LiveChatProps) => {
                 <Button
                   size="icon"
                   onClick={handleSendMessage}
-                  disabled={!inputMessage.trim()}
+                  disabled={!inputMessage?.trim()}
                   className="h-10 w-10"
                 >
                   <Send className="h-4 w-4" />

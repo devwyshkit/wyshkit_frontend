@@ -1,5 +1,7 @@
 import { UserRole } from '@/utils/roleUtils';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 export interface DashboardStats {
   id: string;
   title: string;
@@ -38,7 +40,7 @@ class RoleBasedDataService {
     switch (role) {
       case 'seller': return baseProducts;
       case 'admin': case 'kam': return baseProducts;
-      case 'customer': default: return baseProducts.filter(p => p.status === 'active' && p.stock > 0);
+      case 'customer': default: return baseProducts?.filter(p => p.status === 'active' && p.stock > 0);
     }
   }
 
@@ -48,7 +50,7 @@ class RoleBasedDataService {
     ];
     switch (role) {
       case 'admin': return baseVendors;
-      default: return baseVendors.filter(v => v.status === 'approved');
+      default: return baseVendors?.filter(v => v.status === 'approved');
     }
   }
 
@@ -170,7 +172,7 @@ class RoleBasedDataService {
       }
     ];
 
-    return allStats.filter(stat => stat.role.includes(userRole));
+    return allStats?.filter(stat => stat.role.includes(userRole));
   }
 
   // Activity feed filtered by role
@@ -264,7 +266,7 @@ class RoleBasedDataService {
       }
     ];
 
-    return allActivities.filter(activity => activity.role.includes(userRole));
+    return allActivities?.filter(activity => activity.role.includes(userRole));
   }
 
   // Alerts filtered by role
@@ -326,7 +328,7 @@ class RoleBasedDataService {
       }
     ];
 
-    return allAlerts.filter(alert => alert.role.includes(userRole));
+    return allAlerts?.filter(alert => alert.role.includes(userRole));
   }
 
   // Role-specific quick actions

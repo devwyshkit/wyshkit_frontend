@@ -14,6 +14,8 @@ import { CheckCircle, AlertTriangle, Upload, Calendar as CalendarIcon, FileText,
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface ComplianceModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -103,8 +105,8 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({ isOpen, onClos
   };
 
   const calculateComplianceScore = () => {
-    const totalCerts = mockCertificates.length;
-    const validCerts = mockCertificates.filter(cert => cert.status === 'valid').length;
+    const totalCerts = mockCertificates?.length;
+    const validCerts = mockCertificates?.filter(cert => cert.status === 'valid').length;
     return Math.round((validCerts / totalCerts) * 100);
   };
 
@@ -179,7 +181,7 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({ isOpen, onClos
                     <div>
                       <p className="text-sm font-medium">Valid Certificates</p>
                       <p className="text-2xl font-bold">
-                        {mockCertificates.filter(cert => cert.status === 'valid').length}
+                        {mockCertificates?.filter(cert => cert.status === 'valid').length}
                       </p>
                     </div>
                   </div>
@@ -193,7 +195,7 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({ isOpen, onClos
                     <div>
                       <p className="text-sm font-medium">Expiring Soon</p>
                       <p className="text-2xl font-bold">
-                        {mockCertificates.filter(cert => cert.status === 'expiring').length}
+                        {mockCertificates?.filter(cert => cert.status === 'expiring').length}
                       </p>
                     </div>
                   </div>
@@ -207,7 +209,7 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({ isOpen, onClos
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {mockCertificates.map(cert => (
+                  {mockCertificates?.map(cert => (
                     <div key={cert.id} className="flex items-center justify-between p-4 border rounded-lg">
                       <div className="flex items-center gap-3">
                         {getStatusIcon(cert.status)}
@@ -240,7 +242,7 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({ isOpen, onClos
 
           <TabsContent value="certificates" className="space-y-4">
             <div className="grid gap-4">
-              {mockCertificates.map(cert => (
+              {mockCertificates?.map(cert => (
                 <Card key={cert.id}>
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start mb-4">
@@ -280,7 +282,7 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({ isOpen, onClos
                     <div className="mb-4">
                       <p className="text-sm font-medium mb-2">Applicable Categories</p>
                       <div className="flex flex-wrap gap-2">
-                        {cert.categories.map(category => (
+                        {cert.categories?.map(category => (
                           <Badge key={category} variant="secondary">{category}</Badge>
                         ))}
                       </div>
@@ -419,11 +421,11 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({ isOpen, onClos
                   </div>
                 </div>
 
-                {uploadedFiles.length > 0 && (
+                {uploadedFiles?.length > 0 && (
                   <div>
                     <Label>Uploaded Files</Label>
                     <div className="mt-2 space-y-1">
-                      {uploadedFiles.map((file, index) => (
+                      {uploadedFiles?.map((file, index) => (
                         <div key={index} className="flex items-center gap-2 text-sm">
                           <CheckCircle className="h-4 w-4 text-success" />
                           {file.name}

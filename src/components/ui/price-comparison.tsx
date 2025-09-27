@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { TrendingDown, TrendingUp, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Global E-commerce Standard Price Comparison - Amazon/Flipkart Pattern
 // Market price comparison with competitive indicators
 
@@ -35,8 +37,8 @@ export const PriceComparison = ({
   const savings = originalPrice ? originalPrice - currentPrice : 0;
   
   // Calculate price advantage
-  const marketAverage = marketPrices.length > 0 
-    ? marketPrices.reduce((sum, p) => sum + p.price, 0) / marketPrices.length 
+  const marketAverage = marketPrices?.length > 0 
+    ? marketPrices?.reduce((sum, p) => sum + p.price, 0) / marketPrices?.length 
     : currentPrice;
   
   const priceAdvantage = marketAverage > currentPrice 
@@ -105,18 +107,18 @@ export const PriceComparison = ({
       )}
 
       {/* Quick Market Comparison */}
-      {!showFullComparison && marketPrices.length > 0 && (
+      {!showFullComparison && marketPrices?.length > 0 && (
         <Button variant="ghost" size="sm" className="h-6 text-xs p-0 text-primary">
-          Compare prices across {marketPrices.length} vendors →
+          Compare prices across {marketPrices?.length} vendors →
         </Button>
       )}
 
       {/* Full Market Comparison */}
-      {showFullComparison && marketPrices.length > 0 && (
+      {showFullComparison && marketPrices?.length > 0 && (
         <div className="border rounded-lg p-3 space-y-2 bg-muted/20">
           <h4 className="text-sm font-medium">Price Comparison</h4>
           <div className="space-y-1">
-            {marketPrices.slice(0, 3).map((vendor, index) => (
+            {marketPrices?.slice(0, 3).map((vendor, index) => (
               <div key={index} className="flex items-center justify-between text-sm">
                 <div className="flex items-center gap-2">
                   <span className="text-muted-foreground">{vendor.vendor}</span>

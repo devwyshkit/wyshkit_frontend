@@ -3,6 +3,8 @@
 
 import React, { useCallback, useMemo, useRef, useEffect, useState } from 'react';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Debounce utility for performance optimization
 export const debounce = <T extends (...args: any[]) => any>(
   func: T,
@@ -65,20 +67,20 @@ export const useVirtualScrolling = (
     const start = Math.floor(scrollTop / itemHeight);
     const end = Math.min(
       start + Math.ceil(containerHeight / itemHeight) + overscan,
-      items.length
+      items?.length
     );
     
     return { start: Math.max(0, start - overscan), end };
-  }, [scrollTop, itemHeight, containerHeight, items.length, overscan]);
+  }, [scrollTop, itemHeight, containerHeight, items?.length, overscan]);
   
   const visibleItems = useMemo(() => {
-    return items.slice(visibleRange.start, visibleRange.end).map((item, index) => ({
+    return items?.slice(visibleRange.start, visibleRange.end).map((item, index) => ({
       ...item,
       index: visibleRange.start + index
     }));
   }, [items, visibleRange]);
   
-  const totalHeight = items.length * itemHeight;
+  const totalHeight = items?.length * itemHeight;
   const offsetY = visibleRange.start * itemHeight;
   
   return {
@@ -280,19 +282,19 @@ export const networkOptimization = {
     let timeout: NodeJS.Timeout | null = null;
     
     const processBatch = async () => {
-      if (queue.length === 0) return;
+      if (queue?.length === 0) return;
       
       const batch = queue.splice(0, batchSize);
-      const promises = batch.map(({ requestFn }) => requestFn());
+      const promises = batch?.map(({ requestFn }) => requestFn());
       
       try {
         const results = await Promise.all(promises);
-        batch.forEach(({ resolve }, index) => resolve(results[index]));
+        batch?.forEach(({ resolve }, index) => resolve(results[index]));
       } catch (error) {
-        batch.forEach(({ reject }) => reject(error));
+        batch?.forEach(({ reject }) => reject(error));
       }
       
-      if (queue.length > 0) {
+      if (queue?.length > 0) {
         timeout = setTimeout(processBatch, delay);
       }
     };
@@ -336,8 +338,8 @@ export const performanceMonitoring = {
     return {
       loadTime: navigation.loadEventEnd - navigation.loadEventStart,
       domContentLoaded: navigation.domContentLoadedEventEnd - navigation.domContentLoadedEventStart,
-      firstPaint: paint.find(entry => entry.name === 'first-paint')?.startTime || 0,
-      firstContentfulPaint: paint.find(entry => entry.name === 'first-contentful-paint')?.startTime || 0,
+      firstPaint: paint?.find(entry => entry.name === 'first-paint')?.startTime || 0,
+      firstContentfulPaint: paint?.find(entry => entry.name === 'first-contentful-paint')?.startTime || 0,
       memory: (performance as any).memory ? {
         used: (performance as any).memory.usedJSHeapSize,
         total: (performance as any).memory.totalJSHeapSize,

@@ -6,6 +6,8 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 import { 
   BusinessActionBar,
   BusinessSectionHeader,
@@ -221,7 +223,7 @@ const KAMTargets = () => {
           {/* Active Targets Tab */}
           <TabsContent value="targets" className="space-y-6">
             <BusinessGrid columns={{ mobile: 1, tablet: 1, desktop: 2 }} gap="md">
-              {targets.map((target) => {
+              {targets?.map((target) => {
                 const StatusIcon = getStatusIcon(target.status);
                 return (
                   <Card key={target.id} className="relative">
@@ -233,7 +235,7 @@ const KAMTargets = () => {
                         </div>
                         <div className="flex items-center gap-2">
                           <Badge className={getStatusColor(target.status)}>
-                            {target.status.replace('-', ' ')}
+                            {target.status?.replace('-', ' ')}
                           </Badge>
                           <Button size="icon" variant="ghost" className="h-8 w-8">
                             <Edit className="h-4 w-4" />

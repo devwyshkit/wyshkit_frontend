@@ -6,6 +6,8 @@ import { MapPin, Clock, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface LocationInfo {
   city: string;
   deliveryTime: string;
@@ -36,8 +38,8 @@ export const LocationSelector: React.FC<LocationSelectorProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
 
-  const filteredCities = popularCities.filter(city =>
-    city.city.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredCities = popularCities?.filter(city =>
+    city.city?.toLowerCase().includes(searchQuery?.toLowerCase())
   );
 
   const handleLocationSelect = (city: string, deliveryTime: string) => {
@@ -117,7 +119,7 @@ export const LocationSelector: React.FC<LocationSelectorProps> = ({
           <div className="space-y-2">
             <h4 className="text-sm font-medium text-foreground/80">Popular Cities</h4>
             <div className="space-y-2 max-h-60 overflow-y-auto">
-              {filteredCities.map((location) => (
+              {filteredCities?.map((location) => (
                 <button
                   key={location.city}
                   onClick={() => handleLocationSelect(location.city, location.deliveryTime)}

@@ -18,6 +18,8 @@ import { VendorRewardsModal } from '@/components/seller/VendorRewardsModal';
 import { ComplianceModal } from '@/components/seller/ComplianceModal';
 import { EditProductModal } from "@/components/seller/EditProductModal";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Mobile-First Product Management for B2C Gifting Marketplace
 // Knowledge Base: Add new product, Product grid/list, Bulk actions, Inventory tracking, Custom services setup
 const Products = () => {
@@ -131,9 +133,9 @@ const Products = () => {
     setActiveModal(null);
   };
 
-  const filteredProducts = products.filter(product =>
-    product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    product.category.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredProducts = products?.filter(product =>
+    product.name?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
+    product.category?.toLowerCase().includes(searchQuery?.toLowerCase())
   );
 
   return (
@@ -167,25 +169,25 @@ const Products = () => {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <Card className="border">
           <CardContent className="p-4 text-center">
-            <p className="text-2xl font-semibold">{products.length}</p>
+            <p className="text-2xl font-semibold">{products?.length}</p>
             <p className="text-sm text-muted-foreground">Total Products</p>
           </CardContent>
         </Card>
         <Card className="border">
           <CardContent className="p-4 text-center">
-            <p className="text-2xl font-semibold">{products.filter(p => p.status === "active").length}</p>
+            <p className="text-2xl font-semibold">{products?.filter(p => p.status === "active").length}</p>
             <p className="text-sm text-muted-foreground">Active</p>
           </CardContent>
         </Card>
         <Card className="border">
           <CardContent className="p-4 text-center">
-            <p className="text-2xl font-semibold">{products.filter(p => p.stock < 10).length}</p>
+            <p className="text-2xl font-semibold">{products?.filter(p => p.stock < 10).length}</p>
             <p className="text-sm text-muted-foreground">Low Stock</p>
           </CardContent>
         </Card>
         <Card className="border">
           <CardContent className="p-4 text-center">
-            <p className="text-2xl font-semibold">{products.reduce((sum, p) => sum + p.sold, 0)}</p>
+            <p className="text-2xl font-semibold">{products?.reduce((sum, p) => sum + p.sold, 0)}</p>
             <p className="text-sm text-muted-foreground">Total Sold</p>
           </CardContent>
         </Card>
@@ -258,7 +260,7 @@ const Products = () => {
 
       {/* Products Grid - Knowledge Base: Product grid/list with inventory tracking */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {filteredProducts.map((product) => (
+        {filteredProducts?.map((product) => (
           <Card key={product.id} className="border">
             <CardContent className="p-4">
               <div className="flex items-start justify-between mb-3">
@@ -337,7 +339,7 @@ const Products = () => {
               <div className="space-y-2">
                 <Label htmlFor="category">Category *</Label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {categories.map((category) => (
+                  {categories?.map((category) => (
                     <Button key={category} variant="outline" size="sm" className="justify-start text-xs">
                       {category}
                     </Button>
@@ -441,7 +443,7 @@ const Products = () => {
 
                   <div className="space-y-2">
                     <Label>Personalization Types</Label>
-                    {customizationTypes.map((type) => (
+                    {customizationTypes?.map((type) => (
                       <div key={type.id} className="flex items-center justify-between p-3 border rounded-lg">
                         <div className="flex items-center gap-3">
                           <input type="checkbox" className="rounded" />
@@ -479,7 +481,7 @@ const Products = () => {
       <StockManagementModal 
         isOpen={activeModal === 'stock-management'}
         onClose={() => setActiveModal(null)}
-        lowStockItems={products.filter(p => p.stock < 10).map(p => ({
+        lowStockItems={products?.filter(p => p.stock < 10).map(p => ({
           id: p.id,
           name: p.name,
           category: p.category,

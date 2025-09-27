@@ -12,7 +12,7 @@ export function safeSplit(str: string | undefined | null, separator: string = ' 
   if (!str || typeof str !== 'string') {
     return [];
   }
-  return str.split(separator);
+  return str?.split(separator);
 }
 
 /**
@@ -24,7 +24,7 @@ export function getInitials(name: string | undefined | null): string {
   }
   
   const words = safeSplit(name);
-  return words.map(word => word.charAt(0)).join('').toUpperCase();
+  return words?.map(word => word?.charAt(0)).join('').toUpperCase();
 }
 
 /**

@@ -33,7 +33,7 @@ export class MobilePerformanceOptimizer {
   private optimizeImages() {
     const images = document.querySelectorAll('img[data-optimize]');
     
-    images.forEach((img) => {
+    images?.forEach((img) => {
       const htmlImg = img as HTMLImageElement;
       
       // Add intersection observer for lazy loading
@@ -59,7 +59,7 @@ export class MobilePerformanceOptimizer {
     // Add passive event listeners for better scroll performance
     const scrollContainers = document.querySelectorAll('[data-horizontal-scroll]');
     
-    scrollContainers.forEach((container) => {
+    scrollContainers?.forEach((container) => {
       container.addEventListener('touchstart', this.handleTouchStart.bind(this), { passive: true });
       container.addEventListener('touchmove', this.handleTouchMove.bind(this), { passive: true });
       
@@ -84,7 +84,7 @@ export class MobilePerformanceOptimizer {
 
     // Preload hero images
     const heroImages = ['/wyshkit-customer-logo.png'];
-    heroImages.forEach((src) => {
+    heroImages?.forEach((src) => {
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'image';
@@ -100,7 +100,7 @@ export class MobilePerformanceOptimizer {
     // Monitor Largest Contentful Paint (LCP)
     new PerformanceObserver((entryList) => {
       const entries = entryList.getEntries();
-      entries.forEach((entry) => {
+      entries?.forEach((entry) => {
         if (entry.entryType === 'largest-contentful-paint') {
           const lcp = entry.startTime;
           if (lcp > 1200) {
@@ -130,7 +130,7 @@ export class MobilePerformanceOptimizer {
   private enableLazyLoading() {
     this.observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
+        entries?.forEach((entry) => {
           if (entry.isIntersecting) {
             const img = entry.target as HTMLImageElement;
             

@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { X, Upload, File, Image, FileText, Download } from "lucide-react"
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 export interface FileUploadFile {
   id: string
   file: File
@@ -53,7 +55,7 @@ export function FileUpload({
         return
       }
 
-      if (files.length + newFiles.length >= maxFiles) {
+      if (files?.length + newFiles?.length >= maxFiles) {
         // Handle too many files error
         return
       }
@@ -73,7 +75,7 @@ export function FileUpload({
         const reader = new FileReader()
         reader.onload = (e) => {
           fileItem.preview = e.target?.result as string
-          setFiles(prev => prev.map(f => f.id === fileItem.id ? fileItem : f))
+          setFiles(prev => prev?.map(f => f.id === fileItem.id ? fileItem : f))
         }
         reader.readAsDataURL(file)
       }
@@ -87,7 +89,7 @@ export function FileUpload({
   }
 
   const handleRemoveFile = (fileId: string) => {
-    const updatedFiles = files.filter(f => f.id !== fileId)
+    const updatedFiles = files?.filter(f => f.id !== fileId)
     setFiles(updatedFiles)
     onFilesChange?.(updatedFiles)
   }
@@ -173,11 +175,11 @@ export function FileUpload({
       </div>
 
       {/* File List */}
-      {files.length > 0 && (
+      {files?.length > 0 && (
         <div className="space-y-2">
           <h4 className="text-sm font-medium">Uploaded Files</h4>
           <div className="space-y-2">
-            {files.map((file) => (
+            {files?.map((file) => (
               <div
                 key={file.id}
                 className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg"
@@ -221,10 +223,10 @@ export function FileUpload({
             <Button
               onClick={() => onUpload(files)}
               className="w-full"
-              disabled={files.length === 0 || disabled}
+              disabled={files?.length === 0 || disabled}
             >
               <Upload className="h-4 w-4 mr-2" />
-              Upload {files.length} file{files.length !== 1 ? 's' : ''}
+              Upload {files?.length} file{files?.length !== 1 ? 's' : ''}
             </Button>
           )}
         </div>

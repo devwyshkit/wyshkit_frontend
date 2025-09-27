@@ -6,6 +6,8 @@
 
 import { ReactNode, ComponentType } from 'react';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 export interface ComponentMetadata {
   name: string;
   description: string;
@@ -124,7 +126,7 @@ export class ComponentValidator {
     const issues: string[] = [];
 
     // Check banned patterns
-    BANNED_PATTERNS.forEach(pattern => {
+    BANNED_PATTERNS?.forEach(pattern => {
       if (pattern.test(name)) {
         issues.push(`Name contains banned pattern: ${pattern.source}`);
       }
@@ -141,7 +143,7 @@ export class ComponentValidator {
     }
 
     return {
-      valid: issues.length === 0,
+      valid: issues?.length === 0,
       issues
     };
   }
@@ -171,17 +173,17 @@ export class ComponentValidator {
     }
 
     return {
-      valid: issues.length === 0,
+      valid: issues?.length === 0,
       issues
     };
   }
 
   static suggestAlternative(name: string): string | null {
     // Suggest registered alternatives for banned patterns
-    if (/smart/i.test(name) && name.toLowerCase().includes('search')) {
+    if (/smart/i.test(name) && name?.toLowerCase().includes('search')) {
       return 'GlobalSearch';
     }
-    if (/enhanced|advanced/i.test(name) && name.toLowerCase().includes('product')) {
+    if (/enhanced|advanced/i.test(name) && name?.toLowerCase().includes('product')) {
       return 'ProductGrid';
     }
     if (/hero|carousel/i.test(name)) {
@@ -226,17 +228,17 @@ export function getRegistryStats() {
   const components = Object.values(COMPONENT_REGISTRY);
   
   return {
-    totalComponents: components.length,
-    byCategory: components.reduce((acc, comp) => {
+    totalComponents: components?.length,
+    byCategory: components?.reduce((acc, comp) => {
       acc[comp.category] = (acc[comp.category] || 0) + 1;
       return acc;
     }, {} as Record<string, number>),
-    byStatus: components.reduce((acc, comp) => {
+    byStatus: components?.reduce((acc, comp) => {
       acc[comp.status] = (acc[comp.status] || 0) + 1;
       return acc;
     }, {} as Record<string, number>),
-    mobileOptimized: components.filter(c => c.mobileOptimized).length,
-    dlsCompliant: components.filter(c => c.dlsCompliant).length,
+    mobileOptimized: components?.filter(c => c.mobileOptimized).length,
+    dlsCompliant: components?.filter(c => c.dlsCompliant).length,
     deprecated: Object.keys(DEPRECATED_COMPONENTS).length
   };
 }

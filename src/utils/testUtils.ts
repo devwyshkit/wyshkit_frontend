@@ -3,6 +3,8 @@ import { ReactElement } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { AppProvider } from '@/context/AppContext';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Custom render function with providers
 export const renderWithProviders = (
   ui: ReactElement,
@@ -128,7 +130,7 @@ export const accessibilityTestUtils = {
     const elements = container.querySelectorAll('[role]');
     const issues: string[] = [];
     
-    elements.forEach(element => {
+    elements?.forEach(element => {
       if (!element.getAttribute('aria-label') && !element.getAttribute('aria-labelledby')) {
         issues.push(`Element with role="${element.getAttribute('role')}" missing aria-label`);
       }

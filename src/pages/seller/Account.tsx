@@ -13,6 +13,8 @@ import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 // Mobile-First Account Management for B2C Gifting Marketplace
 // Knowledge Base: Business profile, Bank details, Document uploads, Notification preferences, Help & support, Logout functionality
 const Account = () => {
@@ -158,7 +160,7 @@ const Account = () => {
               onChange={(e) => setStoreDescription(e.target.value)}
               rows={3}
             />
-            <p className="text-xs text-muted-foreground">{storeDescription.length}/300 characters</p>
+            <p className="text-xs text-muted-foreground">{storeDescription?.length}/300 characters</p>
           </div>
 
           <div className="space-y-2">

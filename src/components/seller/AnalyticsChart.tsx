@@ -33,6 +33,8 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+import { getInitials, safeString, safeNumber, safeSplit, safeFilterText } from '@/utils/safe-operations';
+import { safeUserDisplay, safeVendorDisplay, safeProductDisplay, safeRatingDisplay } from '@/utils/runtime-safety';
 interface ChartData {
   name: string;
   value: number;
@@ -172,8 +174,8 @@ export const AnalyticsChart: React.FC<AnalyticsChartProps> = ({
               fill="#8884d8"
               dataKey={dataKey}
             >
-              {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+              {data?.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS?.length]} />
               ))}
             </Pie>
             <Tooltip />
@@ -221,9 +223,9 @@ export const AnalyticsChart: React.FC<AnalyticsChartProps> = ({
       
       <CardContent>
         {/* Metrics Cards */}
-        {metrics.length > 0 && (
+        {metrics?.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            {metrics.map((metric, index) => (
+            {metrics?.map((metric, index) => (
               <Card key={index} className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
