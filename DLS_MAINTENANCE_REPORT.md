@@ -1,0 +1,289 @@
+# DLS Maintenance Report
+
+Generated on: 2025-09-27T03:47:01.185Z
+
+## Summary
+- **Total Files**: 207
+- **Processed Files**: 207
+- **Color Replacements**: 70
+- **Component Replacements**: 7
+- **Mobile-First Fixes**: 180
+
+## Replacements Made
+
+### Color Replacements
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/admin/VendorComplianceTracker.tsx**: `text-orange-500` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/dev/SecurityAuditSummary.tsx**: `bg-blue-50` → `bg-info-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/kam/VendorPerformanceAnalytics.tsx**: `bg-orange-50` → `bg-warning-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/kam/VendorPerformanceAnalytics.tsx**: `text-orange-600` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/kam/VendorPerformanceAnalytics.tsx**: `border-orange-200` → `border-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/ComplianceModal.tsx**: `text-orange-500` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/ExportReportModal.tsx**: `border-gray-300` → `border-outline`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/ExportReportModal.tsx**: `text-orange-600` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/StatsCard.tsx**: `text-gray-300` → `text-on-surface-variant`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/StockManagementModal.tsx**: `text-orange-600` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/StockManagementModal.tsx**: `border-orange-200` → `border-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/VendorOnboardingModal.tsx**: `bg-blue-50` → `bg-info-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/VendorOnboardingModal.tsx**: `text-blue-700` → `text-info`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/VendorOnboardingModal.tsx**: `text-yellow-700` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/VendorOnboardingModal.tsx**: `border-gray-300` → `border-outline`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/delivery-estimate.tsx**: `bg-blue-50` → `bg-info-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/global-search.tsx**: `text-orange-600` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/global-search.tsx**: `border-orange-200` → `border-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/live-chat.tsx**: `bg-green-500` → `bg-success`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/toast.tsx**: `text-red-50` → `text-error-foreground`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/toast.tsx**: `text-red-300` → `text-error-foreground`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/wishlist-button.tsx**: `bg-red-50` → `bg-error-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/layouts/UnifiedBusinessLayout.tsx**: `bg-red-500` → `bg-error`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/layouts/UnifiedBusinessLayout.tsx**: `bg-red-600` → `bg-error`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/layouts/UnifiedBusinessLayout.tsx**: `bg-blue-600` → `bg-info`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/Analytics.tsx**: `bg-orange-100` → `bg-warning-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/Analytics.tsx**: `text-orange-500` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/Analytics.tsx**: `text-orange-600` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/Analytics.tsx**: `text-orange-800` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/DisputeEscalations.tsx**: `bg-orange-100` → `bg-warning-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/DisputeEscalations.tsx**: `text-orange-500` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/DisputeEscalations.tsx**: `text-orange-800` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/KAMManagement.tsx**: `bg-red-500` → `bg-error`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/KAMManagement.tsx**: `bg-green-500` → `bg-success`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/KAMManagement.tsx**: `bg-yellow-500` → `bg-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/KAMManagement.tsx**: `bg-orange-100` → `bg-warning-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/KAMManagement.tsx**: `text-orange-600` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/KAMManagement.tsx**: `text-orange-800` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/PlatformConfig.tsx**: `bg-orange-100` → `bg-warning-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/PlatformConfig.tsx**: `text-orange-800` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/VendorManagement.tsx**: `bg-red-500` → `bg-error`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/VendorManagement.tsx**: `bg-green-500` → `bg-success`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/VendorManagement.tsx**: `bg-yellow-500` → `bg-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Home.tsx**: `text-orange-600` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/TrackOrder.tsx**: `bg-blue-50` → `bg-info-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Analytics.tsx**: `bg-green-500` → `bg-success`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Analytics.tsx**: `bg-blue-500` → `bg-info`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Analytics.tsx**: `bg-orange-100` → `bg-warning-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Analytics.tsx**: `text-orange-600` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Analytics.tsx**: `text-orange-800` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Disputes.tsx**: `bg-blue-50` → `bg-info-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Disputes.tsx**: `bg-orange-100` → `bg-warning-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Disputes.tsx**: `text-orange-500` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Disputes.tsx**: `text-orange-600` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Disputes.tsx**: `text-orange-800` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Onboarding.tsx**: `bg-red-50` → `bg-error-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Onboarding.tsx**: `bg-orange-100` → `bg-warning-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Onboarding.tsx**: `text-orange-800` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Account.tsx**: `bg-red-50` → `bg-error-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Account.tsx**: `bg-red-600` → `bg-error`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Account.tsx**: `bg-red-700` → `bg-error`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Account.tsx**: `text-red-700` → `text-error`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Account.tsx**: `bg-blue-50` → `bg-info-container`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Account.tsx**: `border-gray-300` → `border-outline`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Analytics.tsx**: `bg-green-500` → `bg-success`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Analytics.tsx**: `bg-blue-500` → `bg-info`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Analytics.tsx**: `bg-gray-200` → `bg-surface-variant`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Analytics.tsx**: `bg-orange-500` → `bg-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Analytics.tsx**: `text-orange-600` → `text-warning`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/services/roleBasedDataService.ts**: `text-orange-600` → `text-warning`
+
+### Component Replacements
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/component-registry.tsx**: `StatusBadge` → `StatusIndicator`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/component-registry.tsx**: `StatusChip` → `StatusIndicator`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/recently-viewed.tsx**: `ProductCard` → `UnifiedProductCard`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/status-indicator.tsx**: `StatusBadge` → `StatusIndicator`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/status-indicator.tsx**: `StatusChip` → `StatusIndicator`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/unified-product-card.tsx**: `ProductCard` → `UnifiedProductCard`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Wishlist.tsx**: `ProductCard` → `UnifiedProductCard`
+
+## Mobile-First Violations Fixed
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/RoleSwitcher.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/RoleSwitcher.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/RoleSwitcher.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/admin/VendorComplianceTracker.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/admin/VendorComplianceTracker.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/admin/VendorComplianceTracker.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/business/CheckoutFlow.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/business/CheckoutFlow.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/business/MultiVendorCart.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/business/MultiVendorCart.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/business/ProductCustomization.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/business/ProductCustomization.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/dev/SecurityAuditSummary.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/dev/SecurityAuditSummary.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/kam/VendorPerformanceAnalytics.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/kam/VendorPerformanceAnalytics.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/kam/VendorPerformanceAnalytics.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/BulkEditModal.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/ComplianceModal.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/ComplianceModal.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/ComplianceModal.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/CrossListingModal.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/CrossListingModal.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/EditProductModal.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/ExportReportModal.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/OrderFiltersModal.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/PreviewUploader.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/StatsCard.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/StockManagementModal.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/VendorOnboardingModal.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/VendorOnboardingModal.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/VendorRewardsModal.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/VendorRewardsModal.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/seller/VendorRewardsModal.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/shared/UnifiedDashboard.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/shared/UnifiedDashboard.tsx**: Fixed `flex-row(?!\s+md:|lg:|xl:)` → `flex-col md:flex-row`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/shared/UnifiedDashboard.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/shared/UnifiedDashboard.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/advanced-filters.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/alert-dialog.tsx**: Fixed `flex-row(?!\s+md:|lg:|xl:)` → `flex-col md:flex-row`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/alert-dialog.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/analytics-integration.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/analytics-integration.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/caching-system.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/caching-system.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/calendar.tsx**: Fixed `flex-row(?!\s+md:|lg:|xl:)` → `flex-col md:flex-row`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/card.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/card.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/carousel.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/carousel.tsx**: Fixed `m-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `m-4 md:m-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/cart-indicator.tsx**: Fixed `m-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `m-4 md:m-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/dialog.tsx**: Fixed `flex-row(?!\s+md:|lg:|xl:)` → `flex-col md:flex-row`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/dialog.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/export-system.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/fab.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/fab.tsx**: Fixed `m-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `m-4 md:m-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/file-upload.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/floating-cart.tsx**: Fixed `m-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `m-4 md:m-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/footer.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/footer.tsx**: Fixed `flex-row(?!\s+md:|lg:|xl:)` → `flex-col md:flex-row`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/footer.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/global-search.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/horizontal-scroll.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/lazy-loading.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/live-chat.tsx**: Fixed `m-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `m-4 md:m-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/mobile-bleeding-fix.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/modern-cart.tsx**: Fixed `m-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `m-4 md:m-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/navigation-rail.tsx**: Fixed `flex-row(?!\s+md:|lg:|xl:)` → `flex-col md:flex-row`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/occasion-grid.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/pagination.tsx**: Fixed `flex-row(?!\s+md:|lg:|xl:)` → `flex-col md:flex-row`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/price-comparison.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/sheet.tsx**: Fixed `flex-row(?!\s+md:|lg:|xl:)` → `flex-col md:flex-row`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/sheet.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/stepper.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/timeline.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/toast.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/unified-business-system.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/unified-business-system.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/unified-business-system.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/unified-cart.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/unified-checkout-flow.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/unified-checkout-flow.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/unified-checkout-flow.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/unified-product-card.tsx**: Fixed `flex-row(?!\s+md:|lg:|xl:)` → `flex-col md:flex-row`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/components/ui/unified-product-grid.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/layouts/CustomerLayout.tsx**: Fixed `m-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `m-4 md:m-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/layouts/UnifiedBusinessLayout.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/lib/error-boundary.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/lib/error-boundary.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/NotFound.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/Unauthorized.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/Analytics.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/Analytics.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/Analytics.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/DisputeEscalations.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/DisputeEscalations.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/KAMManagement.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/KAMManagement.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/KAMManagement.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/PlatformConfig.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/PlatformConfig.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/PlatformConfig.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/VendorManagement.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/VendorManagement.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/admin/VendorManagement.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Account.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Account.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Account.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/BecomeVendor.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/BecomeVendor.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/BecomeVendor.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/BulkOrders.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/BulkOrders.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/BulkOrders.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Cart.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/DeveloperAPI.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/DeveloperAPI.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/DeveloperAPI.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Help.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Partnerships.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Partnerships.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Partnerships.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Press.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Press.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Press.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Product.tsx**: Fixed `flex-row(?!\s+md:|lg:|xl:)` → `flex-col md:flex-row`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Product.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Product.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Products.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Products.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/TrackOrder.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/TrackOrder.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/TrackOrder.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/VendorStore.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/VendorStore.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Vendors.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Vendors.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Wishlist.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/customer/Wishlist.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Analytics.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Analytics.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Analytics.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/DashboardEnhanced.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/DashboardEnhanced.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Disputes.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Disputes.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Disputes.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Onboarding.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Onboarding.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Settings.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Targets.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Targets.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Vendors.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/kam/Vendors.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Account.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Account.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Analytics.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Analytics.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/DashboardEnhanced.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/DashboardEnhanced.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Onboarding.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Onboarding.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Onboarding.tsx**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Orders.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Orders.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Products.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Products.tsx**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/pages/seller/Settings.tsx**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/scripts/dls-maintenance.ts**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/scripts/dls-maintenance.ts**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/scripts/dls-maintenance.ts**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/utils/mobile-first-validator.ts**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/utils/mobile-first-validator.ts**: Fixed `flex-row(?!\s+md:|lg:|xl:)` → `flex-col md:flex-row`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/utils/mobile-first-validator.ts**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/utils/mobile-first-validator.ts**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/utils/mobile-first-validator.ts**: Fixed `m-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `m-4 md:m-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/utils/modern-ui-patterns.ts**: Fixed `grid-cols-(2|3|4|5|6)(?!\s+md:|lg:|xl:)` → `grid-cols-1 md:grid-cols-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/utils/modern-ui-patterns.ts**: Fixed `flex-row(?!\s+md:|lg:|xl:)` → `flex-col md:flex-row`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/utils/modern-ui-patterns.ts**: Fixed `text-(xl|2xl|3xl|4xl|5xl|6xl)(?!\s+md:|lg:|xl:)` → `text-base md:text-$1`
+- **/Users/prateek/Downloads/wyshkit-finale-75-main/src/utils/modern-ui-patterns.ts**: Fixed `p-(6|8|10|12|16|20|24)(?!\s+md:|lg:|xl:)` → `p-4 md:p-$1`
+
+## Recommendations
+
+1. **Regular Maintenance**: Run this script monthly to catch new hardcoded colors
+2. **Component Documentation**: Update component documentation when making changes
+3. **Testing**: Test all components after maintenance to ensure functionality
+4. **Code Reviews**: Include DLS compliance in code review checklist
+
+## Next Steps
+
+1. Review all changes in version control
+2. Test preview functionality
+3. Update component documentation
+4. Train team on DLS best practices

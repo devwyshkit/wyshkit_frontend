@@ -1,0 +1,704 @@
+# Mobile-First Validation Report
+
+Generated on: 2025-09-27T03:49:47.903Z
+
+## Summary
+- **Total Files**: 207
+- **Validated Files**: 207
+- **High Severity Issues**: 74
+- **Medium Severity Issues**: 124
+- **Low Severity Issues**: 101
+- **Info Issues**: 7
+
+## Pattern Usage
+- **Grid Patterns**: 69
+- **Flex Patterns**: 30
+- **Typography Patterns**: 123
+- **Spacing Patterns**: 58
+- **Touch Patterns**: 0
+- **Performance Patterns**: 26
+
+## Modern UI Compliance
+- **Focus Patterns**: 37 files
+- **Transition Patterns**: 62 files
+- **Accessibility Patterns**: 10 files
+
+## Violations by Category
+
+
+### GRID
+- **RoleSwitcher.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2
+- **VendorComplianceTracker.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-4, grid-cols-2
+- **CheckoutFlow.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3, grid-cols-2
+- **MultiVendorCart.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2
+- **ProductCustomization.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-2, grid-cols-4
+- **SecurityAuditSummary.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-3
+- **VendorPerformanceAnalytics.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-4, grid-cols-4, grid-cols-2
+- **BulkEditModal.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3, grid-cols-2, grid-cols-2
+- **ComplianceModal.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-4, grid-cols-3, grid-cols-4
+- **CrossListingModal.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3
+- **EditProductModal.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-4, grid-cols-2, grid-cols-3
+- **EditProductModal.tsx** (info): Single column grid could be optimized
+  - Examples: grid-cols-1 , grid-cols-1 
+- **ExportReportModal.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-3
+- **OrderFiltersModal.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-2, grid-cols-2
+- **PreviewUploader.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2
+- **StockManagementModal.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3, grid-cols-2, grid-cols-4
+- **StockManagementModal.tsx** (info): Single column grid could be optimized
+  - Examples: grid-cols-1 , grid-cols-1 
+- **VendorOnboardingModal.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-2, grid-cols-2
+- **VendorRewardsModal.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3, grid-cols-4, grid-cols-2
+- **UnifiedDashboard.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-4, grid-cols-3
+- **advanced-filters.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2
+- **analytics-integration.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-4, grid-cols-2
+- **caching-system.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3
+- **export-system.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-2
+- **footer.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-4
+- **mobile-bleeding-fix.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2
+- **occasion-grid.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-3, grid-cols-4
+- **unified-business-system.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-3, grid-cols-2
+- **unified-checkout-flow.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-3, grid-cols-2
+- **unified-product-grid.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-4, grid-cols-5
+- **unified-product-grid.tsx** (info): Single column grid could be optimized
+  - Examples: grid-cols-1 
+- **Analytics.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-4, grid-cols-5
+- **DisputeEscalations.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-4, grid-cols-4
+- **KAMManagement.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3, grid-cols-2, grid-cols-4
+- **PlatformConfig.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2
+- **VendorManagement.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3, grid-cols-2
+- **Account.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2
+- **BecomeVendor.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-2, grid-cols-3
+- **BulkOrders.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3, grid-cols-2, grid-cols-3
+- **DeveloperAPI.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3, grid-cols-3
+- **Help.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2
+- **Partnerships.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3
+- **Press.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-4, grid-cols-2
+- **Products.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3
+- **TrackOrder.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-2, grid-cols-2
+- **VendorStore.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-3, grid-cols-4
+- **Vendors.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-5
+- **Wishlist.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3, grid-cols-4, grid-cols-3
+- **Analytics.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-4, grid-cols-4
+- **DashboardEnhanced.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-4, grid-cols-2
+- **Disputes.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-2, grid-cols-3
+- **Onboarding.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-2, grid-cols-4
+- **Settings.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-4, grid-cols-2, grid-cols-2
+- **Targets.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3, grid-cols-2, grid-cols-2
+- **Vendors.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-4
+- **Account.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-2, grid-cols-3
+- **Account.tsx** (info): Single column grid could be optimized
+  - Examples: grid-cols-1 , grid-cols-1 , grid-cols-1 
+- **Analytics.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-4, grid-cols-3
+- **Analytics.tsx** (info): Single column grid could be optimized
+  - Examples: grid-cols-1 , grid-cols-1 
+- **DashboardEnhanced.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-4, grid-cols-2
+- **Onboarding.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-3, grid-cols-2
+- **Orders.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-3, grid-cols-5, grid-cols-2
+- **Orders.tsx** (info): Single column grid could be optimized
+  - Examples: grid-cols-1 
+- **Products.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-4, grid-cols-2
+- **Products.tsx** (info): Single column grid could be optimized
+  - Examples: grid-cols-1 , grid-cols-1 
+- **Settings.tsx** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-4, grid-cols-2, grid-cols-2
+- **dls-maintenance.ts** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-3, grid-cols-4
+- **mobile-first-validator.ts** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-2, grid-cols-3
+- **modern-ui-patterns.ts** (high): Desktop-first grid without mobile fallback
+  - Examples: grid-cols-2, grid-cols-3, grid-cols-4
+
+
+### TYPOGRAPHY
+- **RoleSwitcher.tsx** (medium): Large text without responsive scaling
+  - Examples: text-3xl
+- **VendorComplianceTracker.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **MultiVendorCart.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl
+- **ProductCustomization.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **QuickCommerceMarketing.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **SecurityAuditSummary.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **VendorPerformanceAnalytics.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **VendorPerformanceAnalytics.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **BulkEditModal.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **ComplianceModal.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **ComplianceModal.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **CrossListingModal.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **EditProductModal.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **ExportReportModal.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **OrderCard.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **PreviewUploader.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **StatsCard.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl
+- **StatsCard.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **StockManagementModal.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **VendorOnboardingModal.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **VendorRewardsModal.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **VendorRewardsModal.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **UnifiedDashboard.tsx** (medium): Large text without responsive scaling
+  - Examples: text-3xl, text-xl
+- **UnifiedDashboard.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **advanced-filters.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **analytics-integration.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl
+- **analytics-integration.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **badge.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **bottom-app-bar.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **caching-system.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **caching-system.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **card.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl
+- **cart-indicator.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **chart.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **chip.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **command.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **context-menu.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **delivery-estimate.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **dropdown-menu.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **error-boundary.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **export-system.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **file-upload.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **floating-cart.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **global-search.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **live-chat.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **menubar.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **modern-cart.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **navigation-indicator.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **occasion-grid.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **price-comparison.tsx** (medium): Large text without responsive scaling
+  - Examples: text-xl
+- **price-comparison.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **sidebar.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **status-indicator.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **stepper.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **timeline.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **unified-business-system.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl
+- **unified-business-system.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **unified-cart.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **unified-checkout-flow.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl
+- **unified-checkout-flow.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **unified-product-card.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **vendor-carousel.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **UnifiedBusinessLayout.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **error-boundary.tsx** (medium): Large text without responsive scaling
+  - Examples: text-xl
+- **error-boundary.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **NotFound.tsx** (medium): Large text without responsive scaling
+  - Examples: text-4xl
+- **Unauthorized.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl
+- **Analytics.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **Analytics.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **DisputeEscalations.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **DisputeEscalations.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **KAMManagement.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **KAMManagement.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **PlatformConfig.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl
+- **PlatformConfig.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **VendorManagement.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl
+- **Account.tsx** (medium): Large text without responsive scaling
+  - Examples: text-xl
+- **Account.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **BecomeVendor.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **BecomeVendor.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **BulkOrders.tsx** (medium): Large text without responsive scaling
+  - Examples: text-3xl, text-xl
+- **Cart.tsx** (medium): Large text without responsive scaling
+  - Examples: text-xl
+- **Cart.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **Checkout.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **DeveloperAPI.tsx** (medium): Large text without responsive scaling
+  - Examples: text-3xl
+- **Home.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **Orders.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **Partnerships.tsx** (medium): Large text without responsive scaling
+  - Examples: text-3xl, text-2xl
+- **Press.tsx** (medium): Large text without responsive scaling
+  - Examples: text-3xl, text-2xl, text-2xl
+- **Product.tsx** (medium): Large text without responsive scaling
+  - Examples: text-xl, text-xl, text-2xl
+- **Product.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **Products.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl
+- **Search.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **TrackOrder.tsx** (medium): Large text without responsive scaling
+  - Examples: text-3xl, text-2xl
+- **VendorStore.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-xl
+- **VendorStore.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **Vendors.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl
+- **Wishlist.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl
+- **Wishlist.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **Analytics.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **Analytics.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **DashboardEnhanced.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **Disputes.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **Disputes.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **Onboarding.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl
+- **Onboarding.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **Vendors.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **Account.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl
+- **Account.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **Analytics.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **Analytics.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **DashboardEnhanced.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **Onboarding.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **Onboarding.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **Orders.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl
+- **Orders.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs 
+- **Products.tsx** (medium): Large text without responsive scaling
+  - Examples: text-2xl, text-2xl, text-2xl
+- **Products.tsx** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs , text-xs 
+- **dls-maintenance.ts** (medium): Large text without responsive scaling
+  - Examples: text-4xl, text-3xl, text-2xl
+- **dls-maintenance.ts** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+- **mobile-first-validator.ts** (medium): Large text without responsive scaling
+  - Examples: text-3xl, text-4xl, text-2xl
+- **modern-ui-patterns.ts** (medium): Large text without responsive scaling
+  - Examples: text-6xl, text-5xl, text-6xl
+- **modern-ui-patterns.ts** (low): Very small text may be hard to read on mobile
+  - Examples: text-xs , text-xs 
+
+
+### SPACING
+- **RoleSwitcher.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **VendorComplianceTracker.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **CheckoutFlow.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **ProductCustomization.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **VendorPerformanceAnalytics.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **ComplianceModal.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **CrossListingModal.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **VendorOnboardingModal.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **VendorRewardsModal.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **UnifiedDashboard.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **alert-dialog.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **card.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **carousel.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-12
+- **carousel.tsx** (medium): Large margin without responsive scaling
+  - Examples: m-12
+- **cart-indicator.tsx** (medium): Large margin without responsive scaling
+  - Examples: m-20
+- **dialog.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **fab.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6
+- **fab.tsx** (medium): Large margin without responsive scaling
+  - Examples: m-6, m-6, m-6
+- **file-upload.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-8
+- **floating-cart.tsx** (medium): Large margin without responsive scaling
+  - Examples: m-20
+- **footer.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-8
+- **global-search.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **horizontal-scroll.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **lazy-loading.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-8
+- **live-chat.tsx** (medium): Large margin without responsive scaling
+  - Examples: m-20, m-20
+- **modern-cart.tsx** (medium): Large margin without responsive scaling
+  - Examples: m-20
+- **sheet.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **stepper.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-8
+- **timeline.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-8
+- **toast.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **unified-business-system.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **unified-cart.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **unified-checkout-flow.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6
+- **CustomerLayout.tsx** (medium): Large margin without responsive scaling
+  - Examples: m-24
+- **UnifiedBusinessLayout.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **error-boundary.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **Analytics.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **KAMManagement.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **PlatformConfig.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **VendorManagement.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **Account.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **BecomeVendor.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **BulkOrders.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **DeveloperAPI.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **Partnerships.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6
+- **Press.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6
+- **Product.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-16, p-20, p-6
+- **TrackOrder.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6
+- **Analytics.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **DashboardEnhanced.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **Disputes.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **Targets.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **DashboardEnhanced.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6
+- **Onboarding.tsx** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **dls-maintenance.ts** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-8, p-12
+- **mobile-first-validator.ts** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-6, p-6
+- **mobile-first-validator.ts** (medium): Large margin without responsive scaling
+  - Examples: m-6, m-6
+- **modern-ui-patterns.ts** (medium): Large padding without responsive scaling
+  - Examples: p-6, p-8, p-12
+
+
+### FLEX
+- **VendorComplianceTracker.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **MultiVendorCart.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **ProductCustomization.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap, flex-wrap
+- **VendorPerformanceAnalytics.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **ComplianceModal.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **CrossListingModal.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **UnifiedDashboard.tsx** (high): Desktop-first flex-row without mobile fallback
+  - Examples: flex-row
+- **alert-dialog.tsx** (high): Desktop-first flex-row without mobile fallback
+  - Examples: flex-row
+- **breadcrumb.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap, flex-wrap
+- **bulk-operations.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **calendar.tsx** (high): Desktop-first flex-row without mobile fallback
+  - Examples: flex-row
+- **chart.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **delivery-estimate.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **dialog.tsx** (high): Desktop-first flex-row without mobile fallback
+  - Examples: flex-row
+- **footer.tsx** (high): Desktop-first flex-row without mobile fallback
+  - Examples: flex-row
+- **footer.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap, flex-wrap
+- **navigation-rail.tsx** (high): Desktop-first flex-row without mobile fallback
+  - Examples: flex-row
+- **pagination.tsx** (high): Desktop-first flex-row without mobile fallback
+  - Examples: flex-row
+- **price-comparison.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **sheet.tsx** (high): Desktop-first flex-row without mobile fallback
+  - Examples: flex-row
+- **unified-product-card.tsx** (high): Desktop-first flex-row without mobile fallback
+  - Examples: flex-row
+- **unified-product-card.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **vendor-carousel.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **Product.tsx** (high): Desktop-first flex-row without mobile fallback
+  - Examples: flex-row, flex-row, flex-row
+- **Search.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **Products.tsx** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **mobile-first-validator.ts** (high): Desktop-first flex-row without mobile fallback
+  - Examples: flex-row, flex-row, flex-row
+- **mobile-first-validator.ts** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+- **modern-ui-patterns.ts** (high): Desktop-first flex-row without mobile fallback
+  - Examples: flex-row
+- **modern-ui-patterns.ts** (medium): Flex wrap should be responsive
+  - Examples: flex-wrap
+
+
+### PERFORMANCE
+- **BulkEditModal.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **OrderFiltersModal.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **accordion.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **button.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **global-search.tsx** (low): Transform without responsive consideration
+  - Examples: transform, transform
+- **linear-progress.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **modern-cart.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **progress.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **pull-to-refresh.tsx** (low): Transform without responsive consideration
+  - Examples: transform, transform, transform
+- **sidebar.tsx** (low): Transform without responsive consideration
+  - Examples: transform, transform
+- **switch.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **unified-product-card.tsx** (low): Transform without responsive consideration
+  - Examples: transform, transform
+- **mobile-performance-optimizer.ts** (low): Transform without responsive consideration
+  - Examples: transform
+- **Cart.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **Help.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **Product.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **Search.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **VendorStore.tsx** (low): Transform without responsive consideration
+  - Examples: transform
+- **Account.tsx** (low): Transform without responsive consideration
+  - Examples: transform, transform
+- **Products.tsx** (low): Transform without responsive consideration
+  - Examples: transform, transform
+- **dls-maintenance.ts** (low): Transform without responsive consideration
+  - Examples: transform, transform, transform
+- **dls-maintenance.ts** (low): Will-change without responsive consideration
+  - Examples: will-change
+- **mobile-first-validator.ts** (low): Transform without responsive consideration
+  - Examples: transform, transform, transform
+- **mobile-first-validator.ts** (low): Will-change without responsive consideration
+  - Examples: will-change
+- **modern-ui-patterns.ts** (low): Transform without responsive consideration
+  - Examples: transform, transform, transform
+- **modern-ui-patterns.ts** (low): Will-change without responsive consideration
+  - Examples: will-change, will-change
+
+
+## Recommendations
+
+### Grid Patterns
+- Use responsive grid classes: `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- Start with single column for mobile, scale up for larger screens
+- Consider auto-fit for dynamic layouts: `grid-cols-[repeat(auto-fit,minmax(250px,1fr))]`
+
+### Flex Patterns
+- Use responsive flex direction: `flex-col md:flex-row`
+- Start with column layout for mobile, row for larger screens
+- Use flex-wrap appropriately: `flex-wrap md:flex-nowrap`
+
+### Typography Patterns
+- Use responsive text sizes: `text-sm md:text-base lg:text-lg`
+- Ensure text is readable on mobile (minimum 14px)
+- Use appropriate line heights: `leading-relaxed`
+
+### Spacing Patterns
+- Use responsive spacing: `p-4 md:p-6 lg:p-8`
+- Ensure touch targets are at least 40px
+- Use consistent spacing scale
+
+### Touch-Friendly Patterns
+- Minimum touch target: 40px (`min-h-10 min-w-10`)
+- Recommended touch target: 48px (`h-12 w-12`)
+- Add hover states for desktop: `hover:bg-muted`
+
+### Performance Patterns
+- Use GPU acceleration: `transform-gpu`
+- Optimize for mobile: `will-change-transform`
+- Use efficient animations: `transition-all duration-200`
+
+## Next Steps
+
+1. **High Priority**: Fix all high severity violations
+2. **Medium Priority**: Address medium severity issues
+3. **Low Priority**: Consider low severity improvements
+4. **Testing**: Test on actual mobile devices
+5. **Performance**: Monitor performance metrics
+6. **Accessibility**: Test with screen readers
+
+## Best Practices
+
+1. **Mobile-First**: Always start with mobile design
+2. **Progressive Enhancement**: Add features for larger screens
+3. **Touch-Friendly**: Ensure all interactive elements are touch-friendly
+4. **Performance**: Optimize for mobile performance
+5. **Accessibility**: Follow WCAG guidelines
+6. **Testing**: Test on real devices and screen readers

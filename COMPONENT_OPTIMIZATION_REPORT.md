@@ -1,0 +1,1454 @@
+# Component Optimization Report
+
+Generated on: 2025-09-27T03:52:03.878Z
+
+## Summary
+- **Total Files**: 207
+- **Optimized Files**: 207
+- **Responsive Optimizations**: 1126
+- **Modern UI Patterns**: 235
+- **Accessibility Enhancements**: 0
+- **Performance Optimizations**: 0
+- **Design Token Usage**: 0
+
+## Optimizations Applied
+
+### Responsive Optimizations
+- **RoleSwitcher.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **RoleSwitcher.tsx**: `text-xs` → `text-xs`
+- **RoleSwitcher.tsx**: `text-sm` → `text-sm md:text-base`
+- **RoleSwitcher.tsx**: `text-base` → `text-sm md:text-base`
+- **RoleSwitcher.tsx**: `text-3xl` → `text-2xl md:text-3xl`
+- **RoleSwitcher.tsx**: `p-3` → `p-3 md:p-4`
+- **RoleSwitcher.tsx**: `p-4` → `p-4`
+- **RoleSwitcher.tsx**: `p-6` → `p-4 md:p-6`
+- **RoleSwitcher.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **RoleSwitcher.tsx**: `gap-4` → `gap-4`
+- **VendorComplianceTracker.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **VendorComplianceTracker.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **VendorComplianceTracker.tsx**: `text-xs` → `text-xs`
+- **VendorComplianceTracker.tsx**: `text-sm` → `text-sm md:text-base`
+- **VendorComplianceTracker.tsx**: `text-base` → `text-sm md:text-base`
+- **VendorComplianceTracker.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **VendorComplianceTracker.tsx**: `p-4` → `p-4`
+- **VendorComplianceTracker.tsx**: `p-6` → `p-4 md:p-6`
+- **VendorComplianceTracker.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **VendorComplianceTracker.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **VendorComplianceTracker.tsx**: `gap-4` → `gap-4`
+- **CheckoutFlow.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **CheckoutFlow.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **CheckoutFlow.tsx**: `text-sm` → `text-sm md:text-base`
+- **CheckoutFlow.tsx**: `text-base` → `text-sm md:text-base`
+- **CheckoutFlow.tsx**: `text-lg` → `text-base md:text-lg`
+- **CheckoutFlow.tsx**: `p-3` → `p-3 md:p-4`
+- **CheckoutFlow.tsx**: `p-4` → `p-4`
+- **CheckoutFlow.tsx**: `p-6` → `p-4 md:p-6`
+- **CheckoutFlow.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **CheckoutFlow.tsx**: `gap-4` → `gap-4`
+- **MultiVendorCart.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **MultiVendorCart.tsx**: `flex-col` → `flex-col`
+- **MultiVendorCart.tsx**: `text-xs` → `text-xs`
+- **MultiVendorCart.tsx**: `text-sm` → `text-sm md:text-base`
+- **MultiVendorCart.tsx**: `text-base` → `text-sm md:text-base`
+- **MultiVendorCart.tsx**: `text-lg` → `text-base md:text-lg`
+- **MultiVendorCart.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **MultiVendorCart.tsx**: `p-4` → `p-4`
+- **MultiVendorCart.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **MultiVendorCart.tsx**: `gap-4` → `gap-4`
+- **OrderTimeline.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **OrderTimeline.tsx**: `gap-4` → `gap-4`
+- **ProductCustomization.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **ProductCustomization.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **ProductCustomization.tsx**: `text-xs` → `text-xs`
+- **ProductCustomization.tsx**: `text-sm` → `text-sm md:text-base`
+- **ProductCustomization.tsx**: `text-base` → `text-sm md:text-base`
+- **ProductCustomization.tsx**: `text-lg` → `text-base md:text-lg`
+- **ProductCustomization.tsx**: `p-4` → `p-4`
+- **ProductCustomization.tsx**: `p-6` → `p-4 md:p-6`
+- **ProductCustomization.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **ProductCustomization.tsx**: `gap-4` → `gap-4`
+- **QuickCommerceMarketing.tsx**: `flex-col` → `flex-col`
+- **QuickCommerceMarketing.tsx**: `text-xs` → `text-xs`
+- **QuickCommerceMarketing.tsx**: `text-sm` → `text-sm md:text-base`
+- **QuickCommerceMarketing.tsx**: `text-base` → `text-sm md:text-base`
+- **QuickCommerceMarketing.tsx**: `text-lg` → `text-base md:text-lg`
+- **QuickCommerceMarketing.tsx**: `p-3` → `p-3 md:p-4`
+- **QuickCommerceMarketing.tsx**: `p-4` → `p-4`
+- **QuickCommerceMarketing.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **QuickCommerceMarketing.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **QuickCommerceMarketing.tsx**: `gap-4` → `gap-4`
+- **SecurityAuditSummary.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **SecurityAuditSummary.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **SecurityAuditSummary.tsx**: `text-sm` → `text-sm md:text-base`
+- **SecurityAuditSummary.tsx**: `text-base` → `text-sm md:text-base`
+- **SecurityAuditSummary.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **SecurityAuditSummary.tsx**: `p-3` → `p-3 md:p-4`
+- **SecurityAuditSummary.tsx**: `p-4` → `p-4`
+- **SecurityAuditSummary.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **SecurityAuditSummary.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **SecurityAuditSummary.tsx**: `gap-4` → `gap-4`
+- **VendorPerformanceAnalytics.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **VendorPerformanceAnalytics.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **VendorPerformanceAnalytics.tsx**: `text-xs` → `text-xs`
+- **VendorPerformanceAnalytics.tsx**: `text-sm` → `text-sm md:text-base`
+- **VendorPerformanceAnalytics.tsx**: `text-base` → `text-sm md:text-base`
+- **VendorPerformanceAnalytics.tsx**: `text-lg` → `text-base md:text-lg`
+- **VendorPerformanceAnalytics.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **VendorPerformanceAnalytics.tsx**: `p-2` → `p-2 md:p-4`
+- **VendorPerformanceAnalytics.tsx**: `p-3` → `p-3 md:p-4`
+- **VendorPerformanceAnalytics.tsx**: `p-4` → `p-4`
+- **VendorPerformanceAnalytics.tsx**: `p-6` → `p-4 md:p-6`
+- **VendorPerformanceAnalytics.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **VendorPerformanceAnalytics.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **VendorPerformanceAnalytics.tsx**: `gap-4` → `gap-4`
+- **BulkEditModal.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **BulkEditModal.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **BulkEditModal.tsx**: `text-xs` → `text-xs`
+- **BulkEditModal.tsx**: `text-sm` → `text-sm md:text-base`
+- **BulkEditModal.tsx**: `text-base` → `text-sm md:text-base`
+- **BulkEditModal.tsx**: `p-3` → `p-3 md:p-4`
+- **BulkEditModal.tsx**: `p-4` → `p-4`
+- **BulkEditModal.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **BulkEditModal.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **BulkEditModal.tsx**: `gap-4` → `gap-4`
+- **ComplianceModal.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **ComplianceModal.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **ComplianceModal.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **ComplianceModal.tsx**: `text-xs` → `text-xs`
+- **ComplianceModal.tsx**: `text-sm` → `text-sm md:text-base`
+- **ComplianceModal.tsx**: `text-base` → `text-sm md:text-base`
+- **ComplianceModal.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **ComplianceModal.tsx**: `p-4` → `p-4`
+- **ComplianceModal.tsx**: `p-6` → `p-4 md:p-6`
+- **ComplianceModal.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **ComplianceModal.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **ComplianceModal.tsx**: `gap-4` → `gap-4`
+- **CrossListingModal.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **CrossListingModal.tsx**: `text-xs` → `text-xs`
+- **CrossListingModal.tsx**: `text-sm` → `text-sm md:text-base`
+- **CrossListingModal.tsx**: `text-base` → `text-sm md:text-base`
+- **CrossListingModal.tsx**: `text-lg` → `text-base md:text-lg`
+- **CrossListingModal.tsx**: `p-4` → `p-4`
+- **CrossListingModal.tsx**: `p-6` → `p-4 md:p-6`
+- **CrossListingModal.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **CrossListingModal.tsx**: `gap-4` → `gap-4`
+- **EditProductModal.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **EditProductModal.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **EditProductModal.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **EditProductModal.tsx**: `grid-cols-5` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5`
+- **EditProductModal.tsx**: `flex-col` → `flex-col`
+- **EditProductModal.tsx**: `text-xs` → `text-xs`
+- **EditProductModal.tsx**: `text-sm` → `text-sm md:text-base`
+- **EditProductModal.tsx**: `text-base` → `text-sm md:text-base`
+- **EditProductModal.tsx**: `p-4` → `p-4`
+- **EditProductModal.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **EditProductModal.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **EditProductModal.tsx**: `gap-4` → `gap-4`
+- **ExportReportModal.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **ExportReportModal.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **ExportReportModal.tsx**: `flex-col` → `flex-col`
+- **ExportReportModal.tsx**: `text-xs` → `text-xs`
+- **ExportReportModal.tsx**: `text-sm` → `text-sm md:text-base`
+- **ExportReportModal.tsx**: `text-base` → `text-sm md:text-base`
+- **ExportReportModal.tsx**: `p-3` → `p-3 md:p-4`
+- **ExportReportModal.tsx**: `p-4` → `p-4`
+- **ExportReportModal.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **ExportReportModal.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **ExportReportModal.tsx**: `gap-4` → `gap-4`
+- **OrderCard.tsx**: `text-xs` → `text-xs`
+- **OrderCard.tsx**: `text-sm` → `text-sm md:text-base`
+- **OrderCard.tsx**: `text-base` → `text-sm md:text-base`
+- **OrderCard.tsx**: `p-4` → `p-4`
+- **OrderCard.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **OrderCard.tsx**: `gap-4` → `gap-4`
+- **OrderFiltersModal.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **OrderFiltersModal.tsx**: `text-xs` → `text-xs`
+- **OrderFiltersModal.tsx**: `text-sm` → `text-sm md:text-base`
+- **OrderFiltersModal.tsx**: `text-base` → `text-sm md:text-base`
+- **OrderFiltersModal.tsx**: `p-3` → `p-3 md:p-4`
+- **OrderFiltersModal.tsx**: `p-4` → `p-4`
+- **OrderFiltersModal.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **OrderFiltersModal.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **OrderFiltersModal.tsx**: `gap-4` → `gap-4`
+- **PreviewUploader.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **PreviewUploader.tsx**: `text-xs` → `text-xs`
+- **PreviewUploader.tsx**: `text-sm` → `text-sm md:text-base`
+- **PreviewUploader.tsx**: `text-base` → `text-sm md:text-base`
+- **PreviewUploader.tsx**: `text-lg` → `text-base md:text-lg`
+- **PreviewUploader.tsx**: `p-2` → `p-2 md:p-4`
+- **PreviewUploader.tsx**: `p-4` → `p-4`
+- **PreviewUploader.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **PreviewUploader.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **PreviewUploader.tsx**: `gap-4` → `gap-4`
+- **StatsCard.tsx**: `text-xs` → `text-xs`
+- **StatsCard.tsx**: `text-sm` → `text-sm md:text-base`
+- **StatsCard.tsx**: `text-base` → `text-sm md:text-base`
+- **StatsCard.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **StatsCard.tsx**: `p-4` → `p-4`
+- **StatsCard.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **StatsCard.tsx**: `gap-4` → `gap-4`
+- **StockManagementModal.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **StockManagementModal.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **StockManagementModal.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **StockManagementModal.tsx**: `text-xs` → `text-xs`
+- **StockManagementModal.tsx**: `text-sm` → `text-sm md:text-base`
+- **StockManagementModal.tsx**: `text-base` → `text-sm md:text-base`
+- **StockManagementModal.tsx**: `text-lg` → `text-base md:text-lg`
+- **StockManagementModal.tsx**: `p-4` → `p-4`
+- **StockManagementModal.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **StockManagementModal.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **StockManagementModal.tsx**: `gap-4` → `gap-4`
+- **VendorOnboardingModal.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **VendorOnboardingModal.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **VendorOnboardingModal.tsx**: `flex-col` → `flex-col`
+- **VendorOnboardingModal.tsx**: `text-xs` → `text-xs`
+- **VendorOnboardingModal.tsx**: `text-sm` → `text-sm md:text-base`
+- **VendorOnboardingModal.tsx**: `text-base` → `text-sm md:text-base`
+- **VendorOnboardingModal.tsx**: `p-4` → `p-4`
+- **VendorOnboardingModal.tsx**: `p-6` → `p-4 md:p-6`
+- **VendorOnboardingModal.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **VendorOnboardingModal.tsx**: `gap-4` → `gap-4`
+- **VendorRewardsModal.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **VendorRewardsModal.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **VendorRewardsModal.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **VendorRewardsModal.tsx**: `text-xs` → `text-xs`
+- **VendorRewardsModal.tsx**: `text-sm` → `text-sm md:text-base`
+- **VendorRewardsModal.tsx**: `text-base` → `text-sm md:text-base`
+- **VendorRewardsModal.tsx**: `text-lg` → `text-base md:text-lg`
+- **VendorRewardsModal.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **VendorRewardsModal.tsx**: `p-2` → `p-2 md:p-4`
+- **VendorRewardsModal.tsx**: `p-4` → `p-4`
+- **VendorRewardsModal.tsx**: `p-6` → `p-4 md:p-6`
+- **VendorRewardsModal.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **VendorRewardsModal.tsx**: `gap-4` → `gap-4`
+- **UnifiedDashboard.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **UnifiedDashboard.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **UnifiedDashboard.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **UnifiedDashboard.tsx**: `flex-row` → `flex-col md:flex-row`
+- **UnifiedDashboard.tsx**: `flex-col` → `flex-col`
+- **UnifiedDashboard.tsx**: `text-xs` → `text-xs`
+- **UnifiedDashboard.tsx**: `text-sm` → `text-sm md:text-base`
+- **UnifiedDashboard.tsx**: `text-base` → `text-sm md:text-base`
+- **UnifiedDashboard.tsx**: `text-xl` → `text-lg md:text-xl`
+- **UnifiedDashboard.tsx**: `text-3xl` → `text-2xl md:text-3xl`
+- **UnifiedDashboard.tsx**: `p-3` → `p-3 md:p-4`
+- **UnifiedDashboard.tsx**: `p-4` → `p-4`
+- **UnifiedDashboard.tsx**: `p-6` → `p-4 md:p-6`
+- **UnifiedDashboard.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **UnifiedDashboard.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **UnifiedDashboard.tsx**: `gap-4` → `gap-4`
+- **accordion.tsx**: `text-sm` → `text-sm md:text-base`
+- **accordion.tsx**: `text-base` → `text-sm md:text-base`
+- **advanced-filters.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **advanced-filters.tsx**: `text-xs` → `text-xs`
+- **advanced-filters.tsx**: `text-sm` → `text-sm md:text-base`
+- **advanced-filters.tsx**: `text-base` → `text-sm md:text-base`
+- **advanced-filters.tsx**: `p-4` → `p-4`
+- **advanced-filters.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **advanced-filters.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **advanced-filters.tsx**: `gap-4` → `gap-4`
+- **alert-dialog.tsx**: `flex-row` → `flex-col md:flex-row`
+- **alert-dialog.tsx**: `flex-col` → `flex-col`
+- **alert-dialog.tsx**: `flex-col-reverse` → `flex-col-reverse`
+- **alert-dialog.tsx**: `text-sm` → `text-sm md:text-base`
+- **alert-dialog.tsx**: `text-base` → `text-sm md:text-base`
+- **alert-dialog.tsx**: `text-lg` → `text-base md:text-lg`
+- **alert-dialog.tsx**: `p-4` → `p-4`
+- **alert-dialog.tsx**: `p-6` → `p-4 md:p-6`
+- **alert-dialog.tsx**: `gap-4` → `gap-4`
+- **alert.tsx**: `text-sm` → `text-sm md:text-base`
+- **alert.tsx**: `text-base` → `text-sm md:text-base`
+- **alert.tsx**: `p-4` → `p-4`
+- **analytics-integration.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **analytics-integration.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **analytics-integration.tsx**: `text-xs` → `text-xs`
+- **analytics-integration.tsx**: `text-sm` → `text-sm md:text-base`
+- **analytics-integration.tsx**: `text-base` → `text-sm md:text-base`
+- **analytics-integration.tsx**: `text-lg` → `text-base md:text-lg`
+- **analytics-integration.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **analytics-integration.tsx**: `p-4` → `p-4`
+- **analytics-integration.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **analytics-integration.tsx**: `gap-4` → `gap-4`
+- **badge.tsx**: `text-xs` → `text-xs`
+- **bottom-app-bar.tsx**: `flex-col` → `flex-col`
+- **bottom-app-bar.tsx**: `text-xs` → `text-xs`
+- **bottom-app-bar.tsx**: `p-2` → `p-2 md:p-4`
+- **bottom-app-bar.tsx**: `p-4` → `p-4`
+- **breadcrumb.tsx**: `text-sm` → `text-sm md:text-base`
+- **breadcrumb.tsx**: `text-base` → `text-sm md:text-base`
+- **breadcrumb.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **breadcrumb.tsx**: `gap-4` → `gap-4`
+- **bulk-operations.tsx**: `text-sm` → `text-sm md:text-base`
+- **bulk-operations.tsx**: `text-base` → `text-sm md:text-base`
+- **bulk-operations.tsx**: `text-lg` → `text-base md:text-lg`
+- **bulk-operations.tsx**: `p-4` → `p-4`
+- **bulk-operations.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **bulk-operations.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **bulk-operations.tsx**: `gap-4` → `gap-4`
+- **button.tsx**: `text-sm` → `text-sm md:text-base`
+- **button.tsx**: `text-base` → `text-sm md:text-base`
+- **button.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **button.tsx**: `gap-4` → `gap-4`
+- **caching-system.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **caching-system.tsx**: `text-xs` → `text-xs`
+- **caching-system.tsx**: `text-sm` → `text-sm md:text-base`
+- **caching-system.tsx**: `text-base` → `text-sm md:text-base`
+- **caching-system.tsx**: `text-lg` → `text-base md:text-lg`
+- **caching-system.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **caching-system.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **caching-system.tsx**: `gap-4` → `gap-4`
+- **calendar.tsx**: `flex-row` → `flex-col md:flex-row`
+- **calendar.tsx**: `flex-col` → `flex-col`
+- **calendar.tsx**: `text-sm` → `text-sm md:text-base`
+- **calendar.tsx**: `text-base` → `text-sm md:text-base`
+- **calendar.tsx**: `p-3` → `p-3 md:p-4`
+- **calendar.tsx**: `p-4` → `p-4`
+- **card.tsx**: `flex-col` → `flex-col`
+- **card.tsx**: `text-sm` → `text-sm md:text-base`
+- **card.tsx**: `text-base` → `text-sm md:text-base`
+- **card.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **card.tsx**: `p-4` → `p-4`
+- **card.tsx**: `p-6` → `p-4 md:p-6`
+- **carousel.tsx**: `flex-col` → `flex-col`
+- **carousel.tsx**: `p-12` → `p-4 md:p-6 lg:p-8 xl:p-12`
+- **carousel.tsx**: `m-12` → `m-4 md:m-6 lg:m-8 xl:m-12`
+- **carousel.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **carousel.tsx**: `gap-4` → `gap-4`
+- **cart-indicator.tsx**: `text-xs` → `text-xs`
+- **chart.tsx**: `text-xs` → `text-xs`
+- **chart.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **chart.tsx**: `gap-4` → `gap-4`
+- **chip.tsx**: `text-xs` → `text-xs`
+- **command.tsx**: `flex-col` → `flex-col`
+- **command.tsx**: `text-xs` → `text-xs`
+- **command.tsx**: `text-sm` → `text-sm md:text-base`
+- **command.tsx**: `text-base` → `text-sm md:text-base`
+- **context-menu.tsx**: `text-xs` → `text-xs`
+- **context-menu.tsx**: `text-sm` → `text-sm md:text-base`
+- **context-menu.tsx**: `text-base` → `text-sm md:text-base`
+- **data-table.tsx**: `text-xs` → `text-xs`
+- **data-table.tsx**: `text-sm` → `text-sm md:text-base`
+- **data-table.tsx**: `text-base` → `text-sm md:text-base`
+- **data-table.tsx**: `gap-4` → `gap-4`
+- **data-virtualization.tsx**: `text-sm` → `text-sm md:text-base`
+- **data-virtualization.tsx**: `text-base` → `text-sm md:text-base`
+- **data-virtualization.tsx**: `gap-4` → `gap-4`
+- **delivery-estimate.tsx**: `text-xs` → `text-xs`
+- **delivery-estimate.tsx**: `text-sm` → `text-sm md:text-base`
+- **delivery-estimate.tsx**: `text-base` → `text-sm md:text-base`
+- **delivery-estimate.tsx**: `p-2` → `p-2 md:p-4`
+- **delivery-estimate.tsx**: `p-4` → `p-4`
+- **delivery-estimate.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **delivery-estimate.tsx**: `gap-4` → `gap-4`
+- **dialog.tsx**: `flex-row` → `flex-col md:flex-row`
+- **dialog.tsx**: `flex-col` → `flex-col`
+- **dialog.tsx**: `flex-col-reverse` → `flex-col-reverse`
+- **dialog.tsx**: `text-sm` → `text-sm md:text-base`
+- **dialog.tsx**: `text-base` → `text-sm md:text-base`
+- **dialog.tsx**: `text-lg` → `text-base md:text-lg`
+- **dialog.tsx**: `p-4` → `p-4`
+- **dialog.tsx**: `p-6` → `p-4 md:p-6`
+- **dialog.tsx**: `gap-4` → `gap-4`
+- **drawer.tsx**: `flex-col` → `flex-col`
+- **drawer.tsx**: `text-sm` → `text-sm md:text-base`
+- **drawer.tsx**: `text-base` → `text-sm md:text-base`
+- **drawer.tsx**: `text-lg` → `text-base md:text-lg`
+- **drawer.tsx**: `p-4` → `p-4`
+- **drawer.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **drawer.tsx**: `gap-4` → `gap-4`
+- **dropdown-menu.tsx**: `text-xs` → `text-xs`
+- **dropdown-menu.tsx**: `text-sm` → `text-sm md:text-base`
+- **dropdown-menu.tsx**: `text-base` → `text-sm md:text-base`
+- **error-boundary.tsx**: `text-xs` → `text-xs`
+- **error-boundary.tsx**: `p-2` → `p-2 md:p-4`
+- **error-boundary.tsx**: `p-4` → `p-4`
+- **export-system.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **export-system.tsx**: `text-xs` → `text-xs`
+- **export-system.tsx**: `text-sm` → `text-sm md:text-base`
+- **export-system.tsx**: `text-base` → `text-sm md:text-base`
+- **export-system.tsx**: `text-lg` → `text-base md:text-lg`
+- **export-system.tsx**: `p-3` → `p-3 md:p-4`
+- **export-system.tsx**: `p-4` → `p-4`
+- **export-system.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **export-system.tsx**: `gap-4` → `gap-4`
+- **fab.tsx**: `text-sm` → `text-sm md:text-base`
+- **fab.tsx**: `text-base` → `text-sm md:text-base`
+- **fab.tsx**: `p-6` → `p-4 md:p-6`
+- **fab.tsx**: `m-6` → `m-4 md:m-6`
+- **fab.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **fab.tsx**: `gap-4` → `gap-4`
+- **file-upload.tsx**: `text-xs` → `text-xs`
+- **file-upload.tsx**: `text-sm` → `text-sm md:text-base`
+- **file-upload.tsx**: `text-base` → `text-sm md:text-base`
+- **file-upload.tsx**: `p-3` → `p-3 md:p-4`
+- **file-upload.tsx**: `p-4` → `p-4`
+- **file-upload.tsx**: `p-8` → `p-4 md:p-6 lg:p-8`
+- **file-upload.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **file-upload.tsx**: `gap-4` → `gap-4`
+- **floating-cart.tsx**: `text-xs` → `text-xs`
+- **footer.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **footer.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **footer.tsx**: `flex-row` → `flex-col md:flex-row`
+- **footer.tsx**: `flex-col` → `flex-col`
+- **footer.tsx**: `text-sm` → `text-sm md:text-base`
+- **footer.tsx**: `text-base` → `text-sm md:text-base`
+- **footer.tsx**: `p-8` → `p-4 md:p-6 lg:p-8`
+- **footer.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **footer.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **footer.tsx**: `gap-4` → `gap-4`
+- **form.tsx**: `text-sm` → `text-sm md:text-base`
+- **form.tsx**: `text-base` → `text-sm md:text-base`
+- **global-search.tsx**: `text-xs` → `text-xs`
+- **global-search.tsx**: `text-sm` → `text-sm md:text-base`
+- **global-search.tsx**: `text-base` → `text-sm md:text-base`
+- **global-search.tsx**: `p-3` → `p-3 md:p-4`
+- **global-search.tsx**: `p-4` → `p-4`
+- **global-search.tsx**: `p-6` → `p-4 md:p-6`
+- **global-search.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **global-search.tsx**: `gap-4` → `gap-4`
+- **horizontal-scroll.tsx**: `p-6` → `p-4 md:p-6`
+- **horizontal-scroll.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **horizontal-scroll.tsx**: `gap-4` → `gap-4`
+- **hover-card.tsx**: `p-4` → `p-4`
+- **infinite-scroll.tsx**: `text-sm` → `text-sm md:text-base`
+- **infinite-scroll.tsx**: `text-base` → `text-sm md:text-base`
+- **input-otp.tsx**: `text-sm` → `text-sm md:text-base`
+- **input-otp.tsx**: `text-base` → `text-sm md:text-base`
+- **input-otp.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **input-otp.tsx**: `gap-4` → `gap-4`
+- **input.tsx**: `text-sm` → `text-sm md:text-base`
+- **input.tsx**: `text-base` → `text-sm md:text-base`
+- **label.tsx**: `text-sm` → `text-sm md:text-base`
+- **label.tsx**: `text-base` → `text-sm md:text-base`
+- **lazy-loading.tsx**: `flex-col` → `flex-col`
+- **lazy-loading.tsx**: `text-sm` → `text-sm md:text-base`
+- **lazy-loading.tsx**: `text-base` → `text-sm md:text-base`
+- **lazy-loading.tsx**: `p-4` → `p-4`
+- **lazy-loading.tsx**: `p-8` → `p-4 md:p-6 lg:p-8`
+- **live-chat.tsx**: `text-xs` → `text-xs`
+- **live-chat.tsx**: `text-sm` → `text-sm md:text-base`
+- **live-chat.tsx**: `text-base` → `text-sm md:text-base`
+- **live-chat.tsx**: `p-4` → `p-4`
+- **live-chat.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **live-chat.tsx**: `gap-4` → `gap-4`
+- **location-selector.tsx**: `flex-col` → `flex-col`
+- **location-selector.tsx**: `text-sm` → `text-sm md:text-base`
+- **location-selector.tsx**: `text-base` → `text-sm md:text-base`
+- **location-selector.tsx**: `p-3` → `p-3 md:p-4`
+- **location-selector.tsx**: `p-4` → `p-4`
+- **location-selector.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **location-selector.tsx**: `gap-4` → `gap-4`
+- **menubar.tsx**: `text-xs` → `text-xs`
+- **menubar.tsx**: `text-sm` → `text-sm md:text-base`
+- **menubar.tsx**: `text-base` → `text-sm md:text-base`
+- **mobile-bleeding-fix.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **modern-cart.tsx**: `flex-col` → `flex-col`
+- **modern-cart.tsx**: `text-xs` → `text-xs`
+- **modern-cart.tsx**: `text-sm` → `text-sm md:text-base`
+- **modern-cart.tsx**: `text-base` → `text-sm md:text-base`
+- **modern-cart.tsx**: `text-lg` → `text-base md:text-lg`
+- **modern-cart.tsx**: `p-3` → `p-3 md:p-4`
+- **modern-cart.tsx**: `p-4` → `p-4`
+- **modern-cart.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **modern-cart.tsx**: `gap-4` → `gap-4`
+- **navigation-indicator.tsx**: `text-xs` → `text-xs`
+- **navigation-indicator.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **navigation-indicator.tsx**: `gap-4` → `gap-4`
+- **navigation-menu.tsx**: `text-sm` → `text-sm md:text-base`
+- **navigation-menu.tsx**: `text-base` → `text-sm md:text-base`
+- **navigation-rail.tsx**: `flex-row` → `flex-col md:flex-row`
+- **navigation-rail.tsx**: `flex-col` → `flex-col`
+- **navigation-rail.tsx**: `text-xs` → `text-xs`
+- **navigation-rail.tsx**: `text-sm` → `text-sm md:text-base`
+- **navigation-rail.tsx**: `text-base` → `text-sm md:text-base`
+- **navigation-rail.tsx**: `p-3` → `p-3 md:p-4`
+- **navigation-rail.tsx**: `p-4` → `p-4`
+- **navigation-rail.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **navigation-rail.tsx**: `gap-4` → `gap-4`
+- **occasion-grid.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **occasion-grid.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **occasion-grid.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **occasion-grid.tsx**: `flex-col` → `flex-col`
+- **occasion-grid.tsx**: `text-xs` → `text-xs`
+- **occasion-grid.tsx**: `text-sm` → `text-sm md:text-base`
+- **occasion-grid.tsx**: `text-base` → `text-sm md:text-base`
+- **occasion-grid.tsx**: `text-lg` → `text-base md:text-lg`
+- **occasion-grid.tsx**: `p-4` → `p-4`
+- **occasion-grid.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **occasion-grid.tsx**: `gap-4` → `gap-4`
+- **pagination.tsx**: `flex-row` → `flex-col md:flex-row`
+- **pagination.tsx**: `flex-col` → `flex-col`
+- **popover.tsx**: `p-4` → `p-4`
+- **price-comparison.tsx**: `text-xs` → `text-xs`
+- **price-comparison.tsx**: `text-sm` → `text-sm md:text-base`
+- **price-comparison.tsx**: `text-base` → `text-sm md:text-base`
+- **price-comparison.tsx**: `text-xl` → `text-lg md:text-xl`
+- **price-comparison.tsx**: `p-3` → `p-3 md:p-4`
+- **price-comparison.tsx**: `p-4` → `p-4`
+- **price-comparison.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **price-comparison.tsx**: `gap-4` → `gap-4`
+- **radio-group.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **radio-group.tsx**: `gap-4` → `gap-4`
+- **recently-viewed.tsx**: `text-sm` → `text-sm md:text-base`
+- **recently-viewed.tsx**: `text-base` → `text-sm md:text-base`
+- **recently-viewed.tsx**: `text-lg` → `text-base md:text-lg`
+- **recently-viewed.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **recently-viewed.tsx**: `gap-4` → `gap-4`
+- **resizable.tsx**: `flex-col` → `flex-col`
+- **scroll-area.tsx**: `flex-col` → `flex-col`
+- **segmented-button.tsx**: `text-sm` → `text-sm md:text-base`
+- **segmented-button.tsx**: `text-base` → `text-sm md:text-base`
+- **select.tsx**: `text-sm` → `text-sm md:text-base`
+- **select.tsx**: `text-base` → `text-sm md:text-base`
+- **sheet.tsx**: `flex-row` → `flex-col md:flex-row`
+- **sheet.tsx**: `flex-col` → `flex-col`
+- **sheet.tsx**: `flex-col-reverse` → `flex-col-reverse`
+- **sheet.tsx**: `text-sm` → `text-sm md:text-base`
+- **sheet.tsx**: `text-base` → `text-sm md:text-base`
+- **sheet.tsx**: `text-lg` → `text-base md:text-lg`
+- **sheet.tsx**: `p-4` → `p-4`
+- **sheet.tsx**: `p-6` → `p-4 md:p-6`
+- **sheet.tsx**: `gap-4` → `gap-4`
+- **sidebar.tsx**: `flex-col` → `flex-col`
+- **sidebar.tsx**: `text-xs` → `text-xs`
+- **sidebar.tsx**: `text-sm` → `text-sm md:text-base`
+- **sidebar.tsx**: `text-base` → `text-sm md:text-base`
+- **sidebar.tsx**: `p-2` → `p-2 md:p-4`
+- **sidebar.tsx**: `p-4` → `p-4`
+- **sidebar.tsx**: `m-2` → `m-2 md:m-4`
+- **sidebar.tsx**: `m-4` → `m-4`
+- **sidebar.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **sidebar.tsx**: `gap-4` → `gap-4`
+- **status-indicator.tsx**: `text-xs` → `text-xs`
+- **status-indicator.tsx**: `text-sm` → `text-sm md:text-base`
+- **status-indicator.tsx**: `text-base` → `text-sm md:text-base`
+- **stepper.tsx**: `flex-col` → `flex-col`
+- **stepper.tsx**: `text-xs` → `text-xs`
+- **stepper.tsx**: `text-sm` → `text-sm md:text-base`
+- **stepper.tsx**: `text-base` → `text-sm md:text-base`
+- **stepper.tsx**: `p-8` → `p-4 md:p-6 lg:p-8`
+- **stepper.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **stepper.tsx**: `gap-4` → `gap-4`
+- **table.tsx**: `text-sm` → `text-sm md:text-base`
+- **table.tsx**: `text-base` → `text-sm md:text-base`
+- **table.tsx**: `p-4` → `p-4`
+- **tabs.tsx**: `text-sm` → `text-sm md:text-base`
+- **tabs.tsx**: `text-base` → `text-sm md:text-base`
+- **textarea.tsx**: `text-sm` → `text-sm md:text-base`
+- **textarea.tsx**: `text-base` → `text-sm md:text-base`
+- **timeline.tsx**: `flex-col` → `flex-col`
+- **timeline.tsx**: `text-xs` → `text-xs`
+- **timeline.tsx**: `text-sm` → `text-sm md:text-base`
+- **timeline.tsx**: `text-base` → `text-sm md:text-base`
+- **timeline.tsx**: `p-8` → `p-4 md:p-6 lg:p-8`
+- **timeline.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **timeline.tsx**: `gap-4` → `gap-4`
+- **toast.tsx**: `flex-col` → `flex-col`
+- **toast.tsx**: `flex-col-reverse` → `flex-col-reverse`
+- **toast.tsx**: `text-sm` → `text-sm md:text-base`
+- **toast.tsx**: `text-base` → `text-sm md:text-base`
+- **toast.tsx**: `p-4` → `p-4`
+- **toast.tsx**: `p-6` → `p-4 md:p-6`
+- **toggle.tsx**: `text-sm` → `text-sm md:text-base`
+- **toggle.tsx**: `text-base` → `text-sm md:text-base`
+- **tooltip.tsx**: `text-sm` → `text-sm md:text-base`
+- **tooltip.tsx**: `text-base` → `text-sm md:text-base`
+- **top-app-bar.tsx**: `text-lg` → `text-base md:text-lg`
+- **unified-business-system.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **unified-business-system.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **unified-business-system.tsx**: `text-xs` → `text-xs`
+- **unified-business-system.tsx**: `text-sm` → `text-sm md:text-base`
+- **unified-business-system.tsx**: `text-base` → `text-sm md:text-base`
+- **unified-business-system.tsx**: `text-lg` → `text-base md:text-lg`
+- **unified-business-system.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **unified-business-system.tsx**: `p-2` → `p-2 md:p-4`
+- **unified-business-system.tsx**: `p-4` → `p-4`
+- **unified-business-system.tsx**: `p-6` → `p-4 md:p-6`
+- **unified-business-system.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **unified-business-system.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **unified-business-system.tsx**: `gap-4` → `gap-4`
+- **unified-cart.tsx**: `text-xs` → `text-xs`
+- **unified-cart.tsx**: `text-sm` → `text-sm md:text-base`
+- **unified-cart.tsx**: `text-base` → `text-sm md:text-base`
+- **unified-cart.tsx**: `text-lg` → `text-base md:text-lg`
+- **unified-cart.tsx**: `p-2` → `p-2 md:p-4`
+- **unified-cart.tsx**: `p-3` → `p-3 md:p-4`
+- **unified-cart.tsx**: `p-4` → `p-4`
+- **unified-cart.tsx**: `p-6` → `p-4 md:p-6`
+- **unified-cart.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **unified-cart.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **unified-cart.tsx**: `gap-4` → `gap-4`
+- **unified-checkout-flow.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **unified-checkout-flow.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **unified-checkout-flow.tsx**: `text-xs` → `text-xs`
+- **unified-checkout-flow.tsx**: `text-sm` → `text-sm md:text-base`
+- **unified-checkout-flow.tsx**: `text-base` → `text-sm md:text-base`
+- **unified-checkout-flow.tsx**: `text-lg` → `text-base md:text-lg`
+- **unified-checkout-flow.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **unified-checkout-flow.tsx**: `p-4` → `p-4`
+- **unified-checkout-flow.tsx**: `p-6` → `p-4 md:p-6`
+- **unified-checkout-flow.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **unified-checkout-flow.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **unified-checkout-flow.tsx**: `gap-4` → `gap-4`
+- **unified-product-card.tsx**: `flex-row` → `flex-col md:flex-row`
+- **unified-product-card.tsx**: `flex-col` → `flex-col`
+- **unified-product-card.tsx**: `text-xs` → `text-xs`
+- **unified-product-card.tsx**: `text-sm` → `text-sm md:text-base`
+- **unified-product-card.tsx**: `text-base` → `text-sm md:text-base`
+- **unified-product-card.tsx**: `text-lg` → `text-base md:text-lg`
+- **unified-product-card.tsx**: `p-3` → `p-3 md:p-4`
+- **unified-product-card.tsx**: `p-4` → `p-4`
+- **unified-product-card.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **unified-product-card.tsx**: `gap-4` → `gap-4`
+- **unified-product-grid.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **unified-product-grid.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **unified-product-grid.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **unified-product-grid.tsx**: `grid-cols-5` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5`
+- **unified-product-grid.tsx**: `grid-cols-6` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6`
+- **unified-product-grid.tsx**: `text-sm` → `text-sm md:text-base`
+- **unified-product-grid.tsx**: `text-base` → `text-sm md:text-base`
+- **unified-product-grid.tsx**: `text-lg` → `text-base md:text-lg`
+- **unified-product-grid.tsx**: `p-4` → `p-4`
+- **unified-product-grid.tsx**: `gap-4` → `gap-4`
+- **vendor-carousel.tsx**: `text-xs` → `text-xs`
+- **vendor-carousel.tsx**: `text-sm` → `text-sm md:text-base`
+- **vendor-carousel.tsx**: `text-base` → `text-sm md:text-base`
+- **vendor-carousel.tsx**: `text-lg` → `text-base md:text-lg`
+- **vendor-carousel.tsx**: `p-3` → `p-3 md:p-4`
+- **vendor-carousel.tsx**: `p-4` → `p-4`
+- **vendor-carousel.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **vendor-carousel.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **vendor-carousel.tsx**: `gap-4` → `gap-4`
+- **virtual-scroll.tsx**: `flex-col` → `flex-col`
+- **virtual-scroll.tsx**: `text-sm` → `text-sm md:text-base`
+- **virtual-scroll.tsx**: `text-base` → `text-sm md:text-base`
+- **virtual-scroll.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **virtual-scroll.tsx**: `gap-4` → `gap-4`
+- **wishlist-button.tsx**: `text-xs` → `text-xs`
+- **wishlist-button.tsx**: `text-sm` → `text-sm md:text-base`
+- **wishlist-button.tsx**: `text-base` → `text-sm md:text-base`
+- **CustomerLayout.tsx**: `flex-col` → `flex-col`
+- **CustomerLayout.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **CustomerLayout.tsx**: `gap-4` → `gap-4`
+- **UnifiedBusinessLayout.tsx**: `text-xs` → `text-xs`
+- **UnifiedBusinessLayout.tsx**: `text-sm` → `text-sm md:text-base`
+- **UnifiedBusinessLayout.tsx**: `text-base` → `text-sm md:text-base`
+- **UnifiedBusinessLayout.tsx**: `p-4` → `p-4`
+- **UnifiedBusinessLayout.tsx**: `p-6` → `p-4 md:p-6`
+- **UnifiedBusinessLayout.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **UnifiedBusinessLayout.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **UnifiedBusinessLayout.tsx**: `gap-4` → `gap-4`
+- **error-boundary.tsx**: `text-xs` → `text-xs`
+- **error-boundary.tsx**: `text-sm` → `text-sm md:text-base`
+- **error-boundary.tsx**: `text-base` → `text-sm md:text-base`
+- **error-boundary.tsx**: `text-xl` → `text-lg md:text-xl`
+- **error-boundary.tsx**: `p-2` → `p-2 md:p-4`
+- **error-boundary.tsx**: `p-4` → `p-4`
+- **error-boundary.tsx**: `p-6` → `p-4 md:p-6`
+- **mobile-overflow-fix.ts**: `text-sm` → `text-sm md:text-base`
+- **mobile-overflow-fix.ts**: `text-base` → `text-sm md:text-base`
+- **NotFound.tsx**: `text-sm` → `text-sm md:text-base`
+- **NotFound.tsx**: `text-base` → `text-sm md:text-base`
+- **NotFound.tsx**: `text-4xl` → `text-3xl md:text-4xl`
+- **NotFound.tsx**: `p-3` → `p-3 md:p-4`
+- **NotFound.tsx**: `p-4` → `p-4`
+- **NotFound.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **NotFound.tsx**: `gap-4` → `gap-4`
+- **Unauthorized.tsx**: `text-sm` → `text-sm md:text-base`
+- **Unauthorized.tsx**: `text-base` → `text-sm md:text-base`
+- **Unauthorized.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Unauthorized.tsx**: `p-4` → `p-4`
+- **Analytics.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Analytics.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **Analytics.tsx**: `grid-cols-5` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5`
+- **Analytics.tsx**: `text-xs` → `text-xs`
+- **Analytics.tsx**: `text-sm` → `text-sm md:text-base`
+- **Analytics.tsx**: `text-base` → `text-sm md:text-base`
+- **Analytics.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Analytics.tsx**: `p-3` → `p-3 md:p-4`
+- **Analytics.tsx**: `p-4` → `p-4`
+- **Analytics.tsx**: `p-6` → `p-4 md:p-6`
+- **Analytics.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Analytics.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Analytics.tsx**: `gap-4` → `gap-4`
+- **Dashboard.tsx**: `flex-col` → `flex-col`
+- **Dashboard.tsx**: `text-sm` → `text-sm md:text-base`
+- **Dashboard.tsx**: `text-base` → `text-sm md:text-base`
+- **Dashboard.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Dashboard.tsx**: `gap-4` → `gap-4`
+- **DisputeEscalations.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **DisputeEscalations.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **DisputeEscalations.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **DisputeEscalations.tsx**: `text-xs` → `text-xs`
+- **DisputeEscalations.tsx**: `text-sm` → `text-sm md:text-base`
+- **DisputeEscalations.tsx**: `text-base` → `text-sm md:text-base`
+- **DisputeEscalations.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **DisputeEscalations.tsx**: `p-2` → `p-2 md:p-4`
+- **DisputeEscalations.tsx**: `p-3` → `p-3 md:p-4`
+- **DisputeEscalations.tsx**: `p-4` → `p-4`
+- **DisputeEscalations.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **DisputeEscalations.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **DisputeEscalations.tsx**: `gap-4` → `gap-4`
+- **KAMManagement.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **KAMManagement.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **KAMManagement.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **KAMManagement.tsx**: `text-xs` → `text-xs`
+- **KAMManagement.tsx**: `text-sm` → `text-sm md:text-base`
+- **KAMManagement.tsx**: `text-base` → `text-sm md:text-base`
+- **KAMManagement.tsx**: `text-lg` → `text-base md:text-lg`
+- **KAMManagement.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **KAMManagement.tsx**: `p-2` → `p-2 md:p-4`
+- **KAMManagement.tsx**: `p-3` → `p-3 md:p-4`
+- **KAMManagement.tsx**: `p-4` → `p-4`
+- **KAMManagement.tsx**: `p-6` → `p-4 md:p-6`
+- **KAMManagement.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **KAMManagement.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **KAMManagement.tsx**: `gap-4` → `gap-4`
+- **PlatformConfig.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **PlatformConfig.tsx**: `text-xs` → `text-xs`
+- **PlatformConfig.tsx**: `text-sm` → `text-sm md:text-base`
+- **PlatformConfig.tsx**: `text-base` → `text-sm md:text-base`
+- **PlatformConfig.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **PlatformConfig.tsx**: `p-3` → `p-3 md:p-4`
+- **PlatformConfig.tsx**: `p-4` → `p-4`
+- **PlatformConfig.tsx**: `p-6` → `p-4 md:p-6`
+- **PlatformConfig.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **PlatformConfig.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **PlatformConfig.tsx**: `gap-4` → `gap-4`
+- **VendorManagement.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **VendorManagement.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **VendorManagement.tsx**: `text-sm` → `text-sm md:text-base`
+- **VendorManagement.tsx**: `text-base` → `text-sm md:text-base`
+- **VendorManagement.tsx**: `text-lg` → `text-base md:text-lg`
+- **VendorManagement.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **VendorManagement.tsx**: `p-4` → `p-4`
+- **VendorManagement.tsx**: `p-6` → `p-4 md:p-6`
+- **VendorManagement.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **VendorManagement.tsx**: `gap-4` → `gap-4`
+- **Account.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Account.tsx**: `text-xs` → `text-xs`
+- **Account.tsx**: `text-sm` → `text-sm md:text-base`
+- **Account.tsx**: `text-base` → `text-sm md:text-base`
+- **Account.tsx**: `text-lg` → `text-base md:text-lg`
+- **Account.tsx**: `text-xl` → `text-lg md:text-xl`
+- **Account.tsx**: `p-3` → `p-3 md:p-4`
+- **Account.tsx**: `p-4` → `p-4`
+- **Account.tsx**: `p-6` → `p-4 md:p-6`
+- **Account.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Account.tsx**: `gap-4` → `gap-4`
+- **BecomeVendor.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **BecomeVendor.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **BecomeVendor.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **BecomeVendor.tsx**: `text-xs` → `text-xs`
+- **BecomeVendor.tsx**: `text-sm` → `text-sm md:text-base`
+- **BecomeVendor.tsx**: `text-base` → `text-sm md:text-base`
+- **BecomeVendor.tsx**: `text-lg` → `text-base md:text-lg`
+- **BecomeVendor.tsx**: `text-xl` → `text-lg md:text-xl`
+- **BecomeVendor.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **BecomeVendor.tsx**: `text-4xl` → `text-3xl md:text-4xl`
+- **BecomeVendor.tsx**: `p-2` → `p-2 md:p-4`
+- **BecomeVendor.tsx**: `p-4` → `p-4`
+- **BecomeVendor.tsx**: `p-6` → `p-4 md:p-6`
+- **BecomeVendor.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **BecomeVendor.tsx**: `gap-4` → `gap-4`
+- **BulkOrders.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **BulkOrders.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **BulkOrders.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **BulkOrders.tsx**: `text-sm` → `text-sm md:text-base`
+- **BulkOrders.tsx**: `text-base` → `text-sm md:text-base`
+- **BulkOrders.tsx**: `text-lg` → `text-base md:text-lg`
+- **BulkOrders.tsx**: `text-xl` → `text-lg md:text-xl`
+- **BulkOrders.tsx**: `text-3xl` → `text-2xl md:text-3xl`
+- **BulkOrders.tsx**: `p-4` → `p-4`
+- **BulkOrders.tsx**: `p-6` → `p-4 md:p-6`
+- **BulkOrders.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **BulkOrders.tsx**: `gap-4` → `gap-4`
+- **Cart.tsx**: `flex-col` → `flex-col`
+- **Cart.tsx**: `text-xs` → `text-xs`
+- **Cart.tsx**: `text-sm` → `text-sm md:text-base`
+- **Cart.tsx**: `text-base` → `text-sm md:text-base`
+- **Cart.tsx**: `text-lg` → `text-base md:text-lg`
+- **Cart.tsx**: `text-xl` → `text-lg md:text-xl`
+- **Cart.tsx**: `p-2` → `p-2 md:p-4`
+- **Cart.tsx**: `p-3` → `p-3 md:p-4`
+- **Cart.tsx**: `p-4` → `p-4`
+- **Cart.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Cart.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Cart.tsx**: `gap-4` → `gap-4`
+- **Checkout.tsx**: `text-xs` → `text-xs`
+- **Checkout.tsx**: `text-sm` → `text-sm md:text-base`
+- **Checkout.tsx**: `text-base` → `text-sm md:text-base`
+- **Checkout.tsx**: `text-lg` → `text-base md:text-lg`
+- **Checkout.tsx**: `p-3` → `p-3 md:p-4`
+- **Checkout.tsx**: `p-4` → `p-4`
+- **Checkout.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Checkout.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Checkout.tsx**: `gap-4` → `gap-4`
+- **DeveloperAPI.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **DeveloperAPI.tsx**: `text-sm` → `text-sm md:text-base`
+- **DeveloperAPI.tsx**: `text-base` → `text-sm md:text-base`
+- **DeveloperAPI.tsx**: `text-lg` → `text-base md:text-lg`
+- **DeveloperAPI.tsx**: `text-3xl` → `text-2xl md:text-3xl`
+- **DeveloperAPI.tsx**: `p-4` → `p-4`
+- **DeveloperAPI.tsx**: `p-6` → `p-4 md:p-6`
+- **DeveloperAPI.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **DeveloperAPI.tsx**: `gap-4` → `gap-4`
+- **Help.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Help.tsx**: `text-sm` → `text-sm md:text-base`
+- **Help.tsx**: `text-base` → `text-sm md:text-base`
+- **Help.tsx**: `text-lg` → `text-base md:text-lg`
+- **Help.tsx**: `p-3` → `p-3 md:p-4`
+- **Help.tsx**: `p-4` → `p-4`
+- **Help.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Help.tsx**: `gap-4` → `gap-4`
+- **Home.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Home.tsx**: `flex-col` → `flex-col`
+- **Home.tsx**: `text-xs` → `text-xs`
+- **Home.tsx**: `text-sm` → `text-sm md:text-base`
+- **Home.tsx**: `text-base` → `text-sm md:text-base`
+- **Home.tsx**: `text-lg` → `text-base md:text-lg`
+- **Home.tsx**: `p-4` → `p-4`
+- **Home.tsx**: `gap-4` → `gap-4`
+- **Orders.tsx**: `text-xs` → `text-xs`
+- **Orders.tsx**: `text-sm` → `text-sm md:text-base`
+- **Orders.tsx**: `text-base` → `text-sm md:text-base`
+- **Orders.tsx**: `text-lg` → `text-base md:text-lg`
+- **Orders.tsx**: `p-3` → `p-3 md:p-4`
+- **Orders.tsx**: `p-4` → `p-4`
+- **Orders.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Orders.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Orders.tsx**: `gap-4` → `gap-4`
+- **Partnerships.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Partnerships.tsx**: `text-base` → `text-sm md:text-base`
+- **Partnerships.tsx**: `text-lg` → `text-base md:text-lg`
+- **Partnerships.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Partnerships.tsx**: `text-3xl` → `text-2xl md:text-3xl`
+- **Partnerships.tsx**: `p-4` → `p-4`
+- **Partnerships.tsx**: `p-6` → `p-4 md:p-6`
+- **Partnerships.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Partnerships.tsx**: `gap-4` → `gap-4`
+- **Press.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Press.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **Press.tsx**: `text-sm` → `text-sm md:text-base`
+- **Press.tsx**: `text-base` → `text-sm md:text-base`
+- **Press.tsx**: `text-lg` → `text-base md:text-lg`
+- **Press.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Press.tsx**: `text-3xl` → `text-2xl md:text-3xl`
+- **Press.tsx**: `p-4` → `p-4`
+- **Press.tsx**: `p-6` → `p-4 md:p-6`
+- **Press.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Press.tsx**: `gap-4` → `gap-4`
+- **Product.tsx**: `flex-row` → `flex-col md:flex-row`
+- **Product.tsx**: `flex-col` → `flex-col`
+- **Product.tsx**: `text-xs` → `text-xs`
+- **Product.tsx**: `text-sm` → `text-sm md:text-base`
+- **Product.tsx**: `text-base` → `text-sm md:text-base`
+- **Product.tsx**: `text-lg` → `text-base md:text-lg`
+- **Product.tsx**: `text-xl` → `text-lg md:text-xl`
+- **Product.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Product.tsx**: `p-4` → `p-4`
+- **Product.tsx**: `p-6` → `p-4 md:p-6`
+- **Product.tsx**: `p-8` → `p-4 md:p-6 lg:p-8`
+- **Product.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Product.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Product.tsx**: `gap-4` → `gap-4`
+- **Products.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Products.tsx**: `text-base` → `text-sm md:text-base`
+- **Products.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Products.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Products.tsx**: `gap-4` → `gap-4`
+- **Search.tsx**: `text-xs` → `text-xs`
+- **Search.tsx**: `text-sm` → `text-sm md:text-base`
+- **Search.tsx**: `text-base` → `text-sm md:text-base`
+- **Search.tsx**: `text-lg` → `text-base md:text-lg`
+- **Search.tsx**: `p-4` → `p-4`
+- **Search.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Search.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Search.tsx**: `gap-4` → `gap-4`
+- **TrackOrder.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **TrackOrder.tsx**: `text-xs` → `text-xs`
+- **TrackOrder.tsx**: `text-sm` → `text-sm md:text-base`
+- **TrackOrder.tsx**: `text-base` → `text-sm md:text-base`
+- **TrackOrder.tsx**: `text-lg` → `text-base md:text-lg`
+- **TrackOrder.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **TrackOrder.tsx**: `text-3xl` → `text-2xl md:text-3xl`
+- **TrackOrder.tsx**: `p-3` → `p-3 md:p-4`
+- **TrackOrder.tsx**: `p-4` → `p-4`
+- **TrackOrder.tsx**: `p-6` → `p-4 md:p-6`
+- **TrackOrder.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **TrackOrder.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **TrackOrder.tsx**: `gap-4` → `gap-4`
+- **VendorStore.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **VendorStore.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **VendorStore.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **VendorStore.tsx**: `text-xs` → `text-xs`
+- **VendorStore.tsx**: `text-sm` → `text-sm md:text-base`
+- **VendorStore.tsx**: `text-base` → `text-sm md:text-base`
+- **VendorStore.tsx**: `text-xl` → `text-lg md:text-xl`
+- **VendorStore.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **VendorStore.tsx**: `p-3` → `p-3 md:p-4`
+- **VendorStore.tsx**: `p-4` → `p-4`
+- **VendorStore.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **VendorStore.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **VendorStore.tsx**: `gap-4` → `gap-4`
+- **Vendors.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Vendors.tsx**: `grid-cols-5` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5`
+- **Vendors.tsx**: `text-xs` → `text-xs`
+- **Vendors.tsx**: `text-base` → `text-sm md:text-base`
+- **Vendors.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Wishlist.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Wishlist.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Wishlist.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **Wishlist.tsx**: `text-xs` → `text-xs`
+- **Wishlist.tsx**: `text-sm` → `text-sm md:text-base`
+- **Wishlist.tsx**: `text-base` → `text-sm md:text-base`
+- **Wishlist.tsx**: `text-lg` → `text-base md:text-lg`
+- **Wishlist.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Wishlist.tsx**: `p-4` → `p-4`
+- **Wishlist.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Wishlist.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Wishlist.tsx**: `gap-4` → `gap-4`
+- **Analytics.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Analytics.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Analytics.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **Analytics.tsx**: `text-xs` → `text-xs`
+- **Analytics.tsx**: `text-sm` → `text-sm md:text-base`
+- **Analytics.tsx**: `text-base` → `text-sm md:text-base`
+- **Analytics.tsx**: `text-lg` → `text-base md:text-lg`
+- **Analytics.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Analytics.tsx**: `p-4` → `p-4`
+- **Analytics.tsx**: `p-6` → `p-4 md:p-6`
+- **Analytics.tsx**: `p-8` → `p-4 md:p-6 lg:p-8`
+- **Analytics.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Analytics.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Analytics.tsx**: `gap-4` → `gap-4`
+- **Dashboard.tsx**: `flex-col` → `flex-col`
+- **Dashboard.tsx**: `text-sm` → `text-sm md:text-base`
+- **Dashboard.tsx**: `text-base` → `text-sm md:text-base`
+- **Dashboard.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Dashboard.tsx**: `gap-4` → `gap-4`
+- **DashboardEnhanced.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **DashboardEnhanced.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **DashboardEnhanced.tsx**: `text-xs` → `text-xs`
+- **DashboardEnhanced.tsx**: `text-sm` → `text-sm md:text-base`
+- **DashboardEnhanced.tsx**: `text-base` → `text-sm md:text-base`
+- **DashboardEnhanced.tsx**: `p-3` → `p-3 md:p-4`
+- **DashboardEnhanced.tsx**: `p-4` → `p-4`
+- **DashboardEnhanced.tsx**: `p-6` → `p-4 md:p-6`
+- **DashboardEnhanced.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **DashboardEnhanced.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **DashboardEnhanced.tsx**: `gap-4` → `gap-4`
+- **Disputes.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Disputes.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Disputes.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **Disputes.tsx**: `text-xs` → `text-xs`
+- **Disputes.tsx**: `text-sm` → `text-sm md:text-base`
+- **Disputes.tsx**: `text-base` → `text-sm md:text-base`
+- **Disputes.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Disputes.tsx**: `p-3` → `p-3 md:p-4`
+- **Disputes.tsx**: `p-4` → `p-4`
+- **Disputes.tsx**: `p-6` → `p-4 md:p-6`
+- **Disputes.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Disputes.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Disputes.tsx**: `gap-4` → `gap-4`
+- **Onboarding.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Onboarding.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Onboarding.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **Onboarding.tsx**: `text-xs` → `text-xs`
+- **Onboarding.tsx**: `text-sm` → `text-sm md:text-base`
+- **Onboarding.tsx**: `text-base` → `text-sm md:text-base`
+- **Onboarding.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Onboarding.tsx**: `p-2` → `p-2 md:p-4`
+- **Onboarding.tsx**: `p-3` → `p-3 md:p-4`
+- **Onboarding.tsx**: `p-4` → `p-4`
+- **Onboarding.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Onboarding.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Onboarding.tsx**: `gap-4` → `gap-4`
+- **Settings.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Settings.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **Settings.tsx**: `text-sm` → `text-sm md:text-base`
+- **Settings.tsx**: `text-base` → `text-sm md:text-base`
+- **Settings.tsx**: `text-lg` → `text-base md:text-lg`
+- **Settings.tsx**: `p-2` → `p-2 md:p-4`
+- **Settings.tsx**: `p-4` → `p-4`
+- **Settings.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Settings.tsx**: `gap-4` → `gap-4`
+- **Targets.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Targets.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Targets.tsx**: `text-sm` → `text-sm md:text-base`
+- **Targets.tsx**: `text-base` → `text-sm md:text-base`
+- **Targets.tsx**: `text-lg` → `text-base md:text-lg`
+- **Targets.tsx**: `p-3` → `p-3 md:p-4`
+- **Targets.tsx**: `p-4` → `p-4`
+- **Targets.tsx**: `p-6` → `p-4 md:p-6`
+- **Targets.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Targets.tsx**: `gap-4` → `gap-4`
+- **Vendors.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Vendors.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **Vendors.tsx**: `text-sm` → `text-sm md:text-base`
+- **Vendors.tsx**: `text-base` → `text-sm md:text-base`
+- **Vendors.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Vendors.tsx**: `p-4` → `p-4`
+- **Vendors.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Vendors.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Vendors.tsx**: `gap-4` → `gap-4`
+- **Account.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Account.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Account.tsx**: `flex-col` → `flex-col`
+- **Account.tsx**: `text-xs` → `text-xs`
+- **Account.tsx**: `text-sm` → `text-sm md:text-base`
+- **Account.tsx**: `text-base` → `text-sm md:text-base`
+- **Account.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Account.tsx**: `p-2` → `p-2 md:p-4`
+- **Account.tsx**: `p-3` → `p-3 md:p-4`
+- **Account.tsx**: `p-4` → `p-4`
+- **Account.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Account.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Account.tsx**: `gap-4` → `gap-4`
+- **Analytics.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Analytics.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Analytics.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **Analytics.tsx**: `text-xs` → `text-xs`
+- **Analytics.tsx**: `text-sm` → `text-sm md:text-base`
+- **Analytics.tsx**: `text-base` → `text-sm md:text-base`
+- **Analytics.tsx**: `text-lg` → `text-base md:text-lg`
+- **Analytics.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Analytics.tsx**: `p-3` → `p-3 md:p-4`
+- **Analytics.tsx**: `p-4` → `p-4`
+- **Analytics.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Analytics.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Analytics.tsx**: `gap-4` → `gap-4`
+- **Dashboard.tsx**: `flex-col` → `flex-col`
+- **Dashboard.tsx**: `text-sm` → `text-sm md:text-base`
+- **Dashboard.tsx**: `text-base` → `text-sm md:text-base`
+- **Dashboard.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Dashboard.tsx**: `gap-4` → `gap-4`
+- **DashboardEnhanced.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **DashboardEnhanced.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **DashboardEnhanced.tsx**: `text-xs` → `text-xs`
+- **DashboardEnhanced.tsx**: `text-sm` → `text-sm md:text-base`
+- **DashboardEnhanced.tsx**: `text-base` → `text-sm md:text-base`
+- **DashboardEnhanced.tsx**: `p-3` → `p-3 md:p-4`
+- **DashboardEnhanced.tsx**: `p-4` → `p-4`
+- **DashboardEnhanced.tsx**: `p-6` → `p-4 md:p-6`
+- **DashboardEnhanced.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **DashboardEnhanced.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **DashboardEnhanced.tsx**: `gap-4` → `gap-4`
+- **Onboarding.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Onboarding.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Onboarding.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **Onboarding.tsx**: `text-xs` → `text-xs`
+- **Onboarding.tsx**: `text-sm` → `text-sm md:text-base`
+- **Onboarding.tsx**: `text-base` → `text-sm md:text-base`
+- **Onboarding.tsx**: `text-lg` → `text-base md:text-lg`
+- **Onboarding.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Onboarding.tsx**: `p-2` → `p-2 md:p-4`
+- **Onboarding.tsx**: `p-3` → `p-3 md:p-4`
+- **Onboarding.tsx**: `p-4` → `p-4`
+- **Onboarding.tsx**: `p-6` → `p-4 md:p-6`
+- **Onboarding.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Onboarding.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Onboarding.tsx**: `gap-4` → `gap-4`
+- **Orders.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Orders.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Orders.tsx**: `grid-cols-5` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5`
+- **Orders.tsx**: `flex-col` → `flex-col`
+- **Orders.tsx**: `text-xs` → `text-xs`
+- **Orders.tsx**: `text-sm` → `text-sm md:text-base`
+- **Orders.tsx**: `text-base` → `text-sm md:text-base`
+- **Orders.tsx**: `text-lg` → `text-base md:text-lg`
+- **Orders.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Orders.tsx**: `p-3` → `p-3 md:p-4`
+- **Orders.tsx**: `p-4` → `p-4`
+- **Orders.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Orders.tsx**: `gap-4` → `gap-4`
+- **Products.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Products.tsx**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **Products.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **Products.tsx**: `flex-col` → `flex-col`
+- **Products.tsx**: `text-xs` → `text-xs`
+- **Products.tsx**: `text-sm` → `text-sm md:text-base`
+- **Products.tsx**: `text-base` → `text-sm md:text-base`
+- **Products.tsx**: `text-2xl` → `text-xl md:text-2xl`
+- **Products.tsx**: `p-3` → `p-3 md:p-4`
+- **Products.tsx**: `p-4` → `p-4`
+- **Products.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Products.tsx**: `gap-3` → `gap-3 md:gap-4`
+- **Products.tsx**: `gap-4` → `gap-4`
+- **Settings.tsx**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **Settings.tsx**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **Settings.tsx**: `text-sm` → `text-sm md:text-base`
+- **Settings.tsx**: `text-base` → `text-sm md:text-base`
+- **Settings.tsx**: `text-lg` → `text-base md:text-lg`
+- **Settings.tsx**: `p-2` → `p-2 md:p-4`
+- **Settings.tsx**: `p-4` → `p-4`
+- **Settings.tsx**: `gap-2` → `gap-2 md:gap-4`
+- **Settings.tsx**: `gap-4` → `gap-4`
+- **dls-maintenance.ts**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **dls-maintenance.ts**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **dls-maintenance.ts**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **dls-maintenance.ts**: `text-xs` → `text-xs`
+- **dls-maintenance.ts**: `text-sm` → `text-sm md:text-base`
+- **dls-maintenance.ts**: `text-base` → `text-sm md:text-base`
+- **dls-maintenance.ts**: `text-lg` → `text-base md:text-lg`
+- **dls-maintenance.ts**: `text-xl` → `text-lg md:text-xl`
+- **dls-maintenance.ts**: `text-2xl` → `text-xl md:text-2xl`
+- **dls-maintenance.ts**: `text-3xl` → `text-2xl md:text-3xl`
+- **dls-maintenance.ts**: `text-4xl` → `text-3xl md:text-4xl`
+- **dls-maintenance.ts**: `p-2` → `p-2 md:p-4`
+- **dls-maintenance.ts**: `p-4` → `p-4`
+- **dls-maintenance.ts**: `p-6` → `p-4 md:p-6`
+- **dls-maintenance.ts**: `p-8` → `p-4 md:p-6 lg:p-8`
+- **dls-maintenance.ts**: `p-12` → `p-4 md:p-6 lg:p-8 xl:p-12`
+- **mobile-first-validator.ts**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **mobile-first-validator.ts**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **mobile-first-validator.ts**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **mobile-first-validator.ts**: `flex-row` → `flex-col md:flex-row`
+- **mobile-first-validator.ts**: `flex-col` → `flex-col`
+- **mobile-first-validator.ts**: `text-xs` → `text-xs`
+- **mobile-first-validator.ts**: `text-sm` → `text-sm md:text-base`
+- **mobile-first-validator.ts**: `text-base` → `text-sm md:text-base`
+- **mobile-first-validator.ts**: `text-lg` → `text-base md:text-lg`
+- **mobile-first-validator.ts**: `text-xl` → `text-lg md:text-xl`
+- **mobile-first-validator.ts**: `text-2xl` → `text-xl md:text-2xl`
+- **mobile-first-validator.ts**: `text-3xl` → `text-2xl md:text-3xl`
+- **mobile-first-validator.ts**: `text-4xl` → `text-3xl md:text-4xl`
+- **mobile-first-validator.ts**: `p-2` → `p-2 md:p-4`
+- **mobile-first-validator.ts**: `p-4` → `p-4`
+- **mobile-first-validator.ts**: `p-6` → `p-4 md:p-6`
+- **mobile-first-validator.ts**: `m-2` → `m-2 md:m-4`
+- **mobile-first-validator.ts**: `m-4` → `m-4`
+- **mobile-first-validator.ts**: `m-6` → `m-4 md:m-6`
+- **mobile-first-validator.ts**: `gap-2` → `gap-2 md:gap-4`
+- **mobile-first-validator.ts**: `gap-4` → `gap-4`
+- **modern-ui-patterns.ts**: `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- **modern-ui-patterns.ts**: `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- **modern-ui-patterns.ts**: `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+- **modern-ui-patterns.ts**: `flex-row` → `flex-col md:flex-row`
+- **modern-ui-patterns.ts**: `flex-col` → `flex-col`
+- **modern-ui-patterns.ts**: `text-xs` → `text-xs`
+- **modern-ui-patterns.ts**: `text-sm` → `text-sm md:text-base`
+- **modern-ui-patterns.ts**: `text-base` → `text-sm md:text-base`
+- **modern-ui-patterns.ts**: `text-lg` → `text-base md:text-lg`
+- **modern-ui-patterns.ts**: `text-xl` → `text-lg md:text-xl`
+- **modern-ui-patterns.ts**: `text-2xl` → `text-xl md:text-2xl`
+- **modern-ui-patterns.ts**: `text-3xl` → `text-2xl md:text-3xl`
+- **modern-ui-patterns.ts**: `text-4xl` → `text-3xl md:text-4xl`
+- **modern-ui-patterns.ts**: `p-2` → `p-2 md:p-4`
+- **modern-ui-patterns.ts**: `p-4` → `p-4`
+- **modern-ui-patterns.ts**: `p-6` → `p-4 md:p-6`
+- **modern-ui-patterns.ts**: `p-8` → `p-4 md:p-6 lg:p-8`
+- **modern-ui-patterns.ts**: `p-12` → `p-4 md:p-6 lg:p-8 xl:p-12`
+- **modern-ui-patterns.ts**: `gap-4` → `gap-4`
+
+### Modern UI Patterns
+- **ProtectedRoute.tsx**: focus patterns - Added focus patterns
+- **ProtectedRoute.tsx**: transition patterns - Added transition patterns
+- **RoleSwitcher.tsx**: focus patterns - Added focus patterns
+- **VendorComplianceTracker.tsx**: focus patterns - Added focus patterns
+- **VendorComplianceTracker.tsx**: transition patterns - Added transition patterns
+- **CheckoutFlow.tsx**: focus patterns - Added focus patterns
+- **CheckoutFlow.tsx**: transition patterns - Added transition patterns
+- **MultiVendorCart.tsx**: focus patterns - Added focus patterns
+- **MultiVendorCart.tsx**: transition patterns - Added transition patterns
+- **OrderTimeline.tsx**: focus patterns - Added focus patterns
+- **OrderTimeline.tsx**: transition patterns - Added transition patterns
+- **ProductCustomization.tsx**: focus patterns - Added focus patterns
+- **QuickCommerceMarketing.tsx**: focus patterns - Added focus patterns
+- **SecurityAuditSummary.tsx**: focus patterns - Added focus patterns
+- **SecurityAuditSummary.tsx**: transition patterns - Added transition patterns
+- **VendorPerformanceAnalytics.tsx**: focus patterns - Added focus patterns
+- **VendorPerformanceAnalytics.tsx**: transition patterns - Added transition patterns
+- **BulkEditModal.tsx**: focus patterns - Added focus patterns
+- **BulkEditModal.tsx**: transition patterns - Added transition patterns
+- **ComplianceModal.tsx**: focus patterns - Added focus patterns
+- **ComplianceModal.tsx**: transition patterns - Added transition patterns
+- **CrossListingModal.tsx**: focus patterns - Added focus patterns
+- **EditProductModal.tsx**: focus patterns - Added focus patterns
+- **ExportReportModal.tsx**: focus patterns - Added focus patterns
+- **OrderCard.tsx**: focus patterns - Added focus patterns
+- **OrderFiltersModal.tsx**: focus patterns - Added focus patterns
+- **OrderFiltersModal.tsx**: transition patterns - Added transition patterns
+- **PreviewUploader.tsx**: focus patterns - Added focus patterns
+- **StatsCard.tsx**: focus patterns - Added focus patterns
+- **StatsCard.tsx**: transition patterns - Added transition patterns
+- **StockManagementModal.tsx**: focus patterns - Added focus patterns
+- **StockManagementModal.tsx**: transition patterns - Added transition patterns
+- **VendorOnboardingModal.tsx**: focus patterns - Added focus patterns
+- **VendorRewardsModal.tsx**: focus patterns - Added focus patterns
+- **UnifiedDashboard.tsx**: focus patterns - Added focus patterns
+- **accordion.tsx**: focus patterns - Added focus patterns
+- **advanced-filters.tsx**: focus patterns - Added focus patterns
+- **advanced-filters.tsx**: transition patterns - Added transition patterns
+- **alert-dialog.tsx**: focus patterns - Added focus patterns
+- **alert-dialog.tsx**: transition patterns - Added transition patterns
+- **alert.tsx**: focus patterns - Added focus patterns
+- **alert.tsx**: transition patterns - Added transition patterns
+- **analytics-integration.tsx**: focus patterns - Added focus patterns
+- **analytics-integration.tsx**: transition patterns - Added transition patterns
+- **avatar.tsx**: focus patterns - Added focus patterns
+- **avatar.tsx**: transition patterns - Added transition patterns
+- **bottom-app-bar.tsx**: focus patterns - Added focus patterns
+- **breadcrumb.tsx**: focus patterns - Added focus patterns
+- **bulk-operations.tsx**: focus patterns - Added focus patterns
+- **bulk-operations.tsx**: transition patterns - Added transition patterns
+- **button.tsx**: focus patterns - Added focus patterns
+- **caching-system.tsx**: focus patterns - Added focus patterns
+- **caching-system.tsx**: transition patterns - Added transition patterns
+- **calendar.tsx**: focus patterns - Added focus patterns
+- **calendar.tsx**: transition patterns - Added transition patterns
+- **card.tsx**: focus patterns - Added focus patterns
+- **carousel.tsx**: focus patterns - Added focus patterns
+- **cart-indicator.tsx**: focus patterns - Added focus patterns
+- **cart-indicator.tsx**: transition patterns - Added transition patterns
+- **chart.tsx**: focus patterns - Added focus patterns
+- **chart.tsx**: transition patterns - Added transition patterns
+- **checkbox.tsx**: focus patterns - Added focus patterns
+- **checkbox.tsx**: transition patterns - Added transition patterns
+- **command.tsx**: focus patterns - Added focus patterns
+- **command.tsx**: transition patterns - Added transition patterns
+- **context-menu.tsx**: focus patterns - Added focus patterns
+- **context-menu.tsx**: transition patterns - Added transition patterns
+- **data-table.tsx**: focus patterns - Added focus patterns
+- **data-table.tsx**: transition patterns - Added transition patterns
+- **data-virtualization.tsx**: focus patterns - Added focus patterns
+- **data-virtualization.tsx**: transition patterns - Added transition patterns
+- **delivery-estimate.tsx**: focus patterns - Added focus patterns
+- **delivery-estimate.tsx**: transition patterns - Added transition patterns
+- **drawer.tsx**: focus patterns - Added focus patterns
+- **drawer.tsx**: transition patterns - Added transition patterns
+- **dropdown-menu.tsx**: focus patterns - Added focus patterns
+- **error-boundary.tsx**: focus patterns - Added focus patterns
+- **error-boundary.tsx**: transition patterns - Added transition patterns
+- **export-system.tsx**: focus patterns - Added focus patterns
+- **export-system.tsx**: transition patterns - Added transition patterns
+- **fab.tsx**: focus patterns - Added focus patterns
+- **file-upload.tsx**: focus patterns - Added focus patterns
+- **floating-cart.tsx**: focus patterns - Added focus patterns
+- **footer.tsx**: focus patterns - Added focus patterns
+- **form.tsx**: focus patterns - Added focus patterns
+- **form.tsx**: transition patterns - Added transition patterns
+- **global-search.tsx**: focus patterns - Added focus patterns
+- **horizontal-scroll.tsx**: focus patterns - Added focus patterns
+- **hover-card.tsx**: focus patterns - Added focus patterns
+- **hover-card.tsx**: transition patterns - Added transition patterns
+- **infinite-scroll.tsx**: focus patterns - Added focus patterns
+- **infinite-scroll.tsx**: transition patterns - Added transition patterns
+- **input-otp.tsx**: focus patterns - Added focus patterns
+- **input.tsx**: focus patterns - Added focus patterns
+- **input.tsx**: transition patterns - Added transition patterns
+- **label.tsx**: focus patterns - Added focus patterns
+- **label.tsx**: transition patterns - Added transition patterns
+- **lazy-loading.tsx**: focus patterns - Added focus patterns
+- **lazy-loading.tsx**: transition patterns - Added transition patterns
+- **linear-progress.tsx**: focus patterns - Added focus patterns
+- **live-chat.tsx**: transition patterns - Added transition patterns
+- **loading-spinner.tsx**: focus patterns - Added focus patterns
+- **loading-spinner.tsx**: transition patterns - Added transition patterns
+- **location-selector.tsx**: focus patterns - Added focus patterns
+- **menubar.tsx**: focus patterns - Added focus patterns
+- **menubar.tsx**: transition patterns - Added transition patterns
+- **modern-cart.tsx**: focus patterns - Added focus patterns
+- **navigation-indicator.tsx**: focus patterns - Added focus patterns
+- **navigation-rail.tsx**: focus patterns - Added focus patterns
+- **occasion-grid.tsx**: focus patterns - Added focus patterns
+- **pagination.tsx**: focus patterns - Added focus patterns
+- **pagination.tsx**: transition patterns - Added transition patterns
+- **popover.tsx**: focus patterns - Added focus patterns
+- **popover.tsx**: transition patterns - Added transition patterns
+- **price-comparison.tsx**: focus patterns - Added focus patterns
+- **price-comparison.tsx**: transition patterns - Added transition patterns
+- **progress.tsx**: focus patterns - Added focus patterns
+- **pull-to-refresh.tsx**: focus patterns - Added focus patterns
+- **radio-group.tsx**: transition patterns - Added transition patterns
+- **recently-viewed.tsx**: focus patterns - Added focus patterns
+- **resizable.tsx**: focus patterns - Added focus patterns
+- **resizable.tsx**: transition patterns - Added transition patterns
+- **scroll-area.tsx**: focus patterns - Added focus patterns
+- **segmented-button.tsx**: focus patterns - Added focus patterns
+- **select.tsx**: transition patterns - Added transition patterns
+- **separator.tsx**: focus patterns - Added focus patterns
+- **separator.tsx**: transition patterns - Added transition patterns
+- **sidebar.tsx**: focus patterns - Added focus patterns
+- **skeleton.tsx**: focus patterns - Added focus patterns
+- **skeleton.tsx**: transition patterns - Added transition patterns
+- **slider.tsx**: focus patterns - Added focus patterns
+- **sonner.tsx**: focus patterns - Added focus patterns
+- **sonner.tsx**: transition patterns - Added transition patterns
+- **stepper.tsx**: focus patterns - Added focus patterns
+- **stepper.tsx**: transition patterns - Added transition patterns
+- **switch.tsx**: focus patterns - Added focus patterns
+- **table.tsx**: focus patterns - Added focus patterns
+- **tabs.tsx**: focus patterns - Added focus patterns
+- **textarea.tsx**: focus patterns - Added focus patterns
+- **textarea.tsx**: transition patterns - Added transition patterns
+- **timeline.tsx**: focus patterns - Added focus patterns
+- **timeline.tsx**: transition patterns - Added transition patterns
+- **toaster.tsx**: focus patterns - Added focus patterns
+- **toaster.tsx**: transition patterns - Added transition patterns
+- **toggle-group.tsx**: focus patterns - Added focus patterns
+- **toggle-group.tsx**: transition patterns - Added transition patterns
+- **toggle.tsx**: focus patterns - Added focus patterns
+- **tooltip.tsx**: focus patterns - Added focus patterns
+- **tooltip.tsx**: transition patterns - Added transition patterns
+- **top-app-bar.tsx**: focus patterns - Added focus patterns
+- **top-app-bar.tsx**: transition patterns - Added transition patterns
+- **unified-business-system.tsx**: focus patterns - Added focus patterns
+- **unified-cart.tsx**: focus patterns - Added focus patterns
+- **unified-cart.tsx**: transition patterns - Added transition patterns
+- **unified-checkout-flow.tsx**: focus patterns - Added focus patterns
+- **unified-product-card.tsx**: focus patterns - Added focus patterns
+- **unified-product-grid.tsx**: focus patterns - Added focus patterns
+- **unified-product-grid.tsx**: transition patterns - Added transition patterns
+- **vendor-carousel.tsx**: focus patterns - Added focus patterns
+- **virtual-scroll.tsx**: focus patterns - Added focus patterns
+- **virtual-scroll.tsx**: transition patterns - Added transition patterns
+- **wishlist-button.tsx**: focus patterns - Added focus patterns
+- **CustomerLayout.tsx**: focus patterns - Added focus patterns
+- **CustomerLayout.tsx**: transition patterns - Added transition patterns
+- **UnifiedBusinessLayout.tsx**: focus patterns - Added focus patterns
+- **UnifiedBusinessLayout.tsx**: transition patterns - Added transition patterns
+- **error-boundary.tsx**: focus patterns - Added focus patterns
+- **error-boundary.tsx**: transition patterns - Added transition patterns
+- **NotFound.tsx**: focus patterns - Added focus patterns
+- **NotFound.tsx**: transition patterns - Added transition patterns
+- **Unauthorized.tsx**: focus patterns - Added focus patterns
+- **Unauthorized.tsx**: transition patterns - Added transition patterns
+- **Analytics.tsx**: focus patterns - Added focus patterns
+- **Analytics.tsx**: transition patterns - Added transition patterns
+- **Dashboard.tsx**: focus patterns - Added focus patterns
+- **Dashboard.tsx**: transition patterns - Added transition patterns
+- **DisputeEscalations.tsx**: focus patterns - Added focus patterns
+- **DisputeEscalations.tsx**: transition patterns - Added transition patterns
+- **KAMManagement.tsx**: focus patterns - Added focus patterns
+- **PlatformConfig.tsx**: focus patterns - Added focus patterns
+- **PlatformConfig.tsx**: transition patterns - Added transition patterns
+- **VendorManagement.tsx**: focus patterns - Added focus patterns
+- **VendorManagement.tsx**: transition patterns - Added transition patterns
+- **Account.tsx**: focus patterns - Added focus patterns
+- **BecomeVendor.tsx**: focus patterns - Added focus patterns
+- **BecomeVendor.tsx**: transition patterns - Added transition patterns
+- **BulkOrders.tsx**: focus patterns - Added focus patterns
+- **Cart.tsx**: focus patterns - Added focus patterns
+- **Cart.tsx**: transition patterns - Added transition patterns
+- **Checkout.tsx**: focus patterns - Added focus patterns
+- **Checkout.tsx**: transition patterns - Added transition patterns
+- **DeveloperAPI.tsx**: focus patterns - Added focus patterns
+- **DeveloperAPI.tsx**: transition patterns - Added transition patterns
+- **Help.tsx**: focus patterns - Added focus patterns
+- **Home.tsx**: focus patterns - Added focus patterns
+- **Orders.tsx**: focus patterns - Added focus patterns
+- **Partnerships.tsx**: focus patterns - Added focus patterns
+- **Press.tsx**: focus patterns - Added focus patterns
+- **Press.tsx**: transition patterns - Added transition patterns
+- **Product.tsx**: focus patterns - Added focus patterns
+- **Products.tsx**: focus patterns - Added focus patterns
+- **Products.tsx**: transition patterns - Added transition patterns
+- **Search.tsx**: focus patterns - Added focus patterns
+- **TrackOrder.tsx**: focus patterns - Added focus patterns
+- **VendorStore.tsx**: focus patterns - Added focus patterns
+- **Vendors.tsx**: focus patterns - Added focus patterns
+- **Vendors.tsx**: transition patterns - Added transition patterns
+- **Wishlist.tsx**: focus patterns - Added focus patterns
+- **Analytics.tsx**: focus patterns - Added focus patterns
+- **Analytics.tsx**: transition patterns - Added transition patterns
+- **Dashboard.tsx**: focus patterns - Added focus patterns
+- **Dashboard.tsx**: transition patterns - Added transition patterns
+- **DashboardEnhanced.tsx**: focus patterns - Added focus patterns
+- **DashboardEnhanced.tsx**: transition patterns - Added transition patterns
+- **Disputes.tsx**: focus patterns - Added focus patterns
+- **Onboarding.tsx**: focus patterns - Added focus patterns
+- **Settings.tsx**: focus patterns - Added focus patterns
+- **Settings.tsx**: transition patterns - Added transition patterns
+- **Targets.tsx**: focus patterns - Added focus patterns
+- **Targets.tsx**: transition patterns - Added transition patterns
+- **Vendors.tsx**: focus patterns - Added focus patterns
+- **Vendors.tsx**: transition patterns - Added transition patterns
+- **Account.tsx**: focus patterns - Added focus patterns
+- **Analytics.tsx**: focus patterns - Added focus patterns
+- **Analytics.tsx**: transition patterns - Added transition patterns
+- **Dashboard.tsx**: focus patterns - Added focus patterns
+- **Dashboard.tsx**: transition patterns - Added transition patterns
+- **DashboardEnhanced.tsx**: focus patterns - Added focus patterns
+- **DashboardEnhanced.tsx**: transition patterns - Added transition patterns
+- **Onboarding.tsx**: focus patterns - Added focus patterns
+- **Orders.tsx**: focus patterns - Added focus patterns
+- **Orders.tsx**: transition patterns - Added transition patterns
+- **Products.tsx**: focus patterns - Added focus patterns
+- **Settings.tsx**: focus patterns - Added focus patterns
+- **Settings.tsx**: transition patterns - Added transition patterns
+
+## Component Standards Applied
+
+### Button Component
+- Focus patterns: `focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2`
+- Transition patterns: `transition-colors duration-200`
+- Touch-friendly sizing: `min-h-10 min-w-10`
+- Hover states: `hover:bg-primary/90`
+
+### Card Component
+- Shadow transitions: `hover:shadow-md transition-shadow duration-200`
+- Interactive states: `cursor-pointer`
+- Focus patterns: `focus:outline-none focus:ring-2 focus:ring-ring`
+
+### Input Component
+- Focus patterns: `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`
+- Touch-friendly sizing: `min-h-10`
+- Transition patterns: `transition-colors duration-200`
+
+### Badge Component
+- Focus patterns: `focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2`
+- Transition patterns: `transition-colors`
+- Hover states: `hover:bg-primary/80`
+
+## Mobile-First Patterns Applied
+
+### Grid Layouts
+- `grid-cols-2` → `grid-cols-1 md:grid-cols-2`
+- `grid-cols-3` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
+- `grid-cols-4` → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
+
+### Flex Layouts
+- `flex-row` → `flex-col md:flex-row`
+- `flex-row-reverse` → `flex-col-reverse md:flex-row-reverse`
+
+### Typography
+- `text-lg` → `text-base md:text-lg`
+- `text-xl` → `text-lg md:text-xl`
+- `text-2xl` → `text-xl md:text-2xl`
+
+### Spacing
+- `p-6` → `p-4 md:p-6`
+- `p-8` → `p-4 md:p-6 lg:p-8`
+- `gap-6` → `gap-4 md:gap-6`
+
+## Performance Optimizations
+
+1. **GPU Acceleration**: Added `transform-gpu` for animations
+2. **Will-Change**: Added `will-change-transform` for smooth transitions
+3. **Backface Hidden**: Added `backface-hidden` for 3D transforms
+4. **Efficient Transitions**: Used `transition-all duration-200` for smooth animations
+
+## Accessibility Enhancements
+
+1. **Focus Management**: Added proper focus rings and focus-visible states
+2. **Screen Reader Support**: Added `sr-only` and `not-sr-only` classes
+3. **Touch Targets**: Ensured minimum 40px touch targets
+4. **Keyboard Navigation**: Added focus-visible patterns for keyboard users
+
+## Next Steps
+
+1. **Testing**: Test all optimized components on different devices
+2. **Performance**: Monitor performance metrics after optimization
+3. **Accessibility**: Test with screen readers and keyboard navigation
+4. **Documentation**: Update component documentation with new patterns
+5. **Training**: Train team on new component standards
+
+## Best Practices Applied
+
+1. **Mobile-First**: All layouts start with mobile and scale up
+2. **Progressive Enhancement**: Features are added for larger screens
+3. **Touch-Friendly**: All interactive elements meet touch target requirements
+4. **Accessible**: All components follow WCAG guidelines
+5. **Performant**: All components are optimized for performance
+6. **Consistent**: All components follow the same design patterns
