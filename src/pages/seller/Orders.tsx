@@ -134,7 +134,7 @@ const Orders = () => {
       accessorKey: "product",
       header: "Product",
       cell: ({ row }) => (
-        <div className="max-w-[200px] truncate">
+        <div className="w-full max-w-[200px] sm:max-w-[200px] truncate">
           {row.getValue("product")}
         </div>
       ),

@@ -159,8 +159,8 @@ export default function TrackOrder() {
     if (!isCurrent) return "text-muted-foreground";
     
     switch (status) {
-      case "delivered": return "text-green-600";
-      case "out_for_delivery": return "text-blue-600";
+      case "delivered": return "text-success";
+      case "out_for_delivery": return "text-primary";
       default: return "text-primary";
     }
   };
@@ -282,16 +282,16 @@ export default function TrackOrder() {
               {currentOrder.currentStatus === "out_for_delivery" && currentOrder.deliveryPartner && (
                 <Card>
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-blue-600">
+                    <CardTitle className="flex items-center gap-2 text-primary">
                       <Navigation className="h-5 w-5" />
                       Live Tracking
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="flex items-center justify-between p-4 bg-blue-50 rounded-lg">
+                    <div className="flex items-center justify-between p-4 bg-primary/10 rounded-lg">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                          <Truck className="h-6 w-6 text-blue-600" />
+                        <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center">
+                          <Truck className="h-6 w-6 text-primary" />
                         </div>
                         <div>
                           <p className="font-medium">Your delivery partner</p>

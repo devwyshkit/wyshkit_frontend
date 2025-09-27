@@ -77,19 +77,19 @@ export const BusinessStatsCard = ({
 }: BusinessStatsCardProps) => {
   const getStatusColor = () => {
     const colors = {
-      success: 'text-green-600 bg-green-50 border-green-200',
-      warning: 'text-yellow-600 bg-yellow-50 border-yellow-200',
-      error: 'text-red-600 bg-red-50 border-red-200',
-      info: 'text-blue-600 bg-blue-50 border-blue-200'
+      success: 'text-success bg-success/10 border-success/20',
+      warning: 'text-warning bg-warning/10 border-warning/20',
+      error: 'text-destructive bg-destructive/10 border-destructive/20',
+      info: 'text-primary bg-primary/10 border-primary/20'
     };
     return colors[status];
   };
 
   const getRoleColor = () => {
     const colors = {
-      seller: 'bg-blue-100 text-blue-600',
-      kam: 'bg-purple-100 text-purple-600',
-      admin: 'bg-red-100 text-red-600'
+      seller: 'bg-primary/20 text-primary',
+      kam: 'bg-secondary/20 text-secondary',
+      admin: 'bg-destructive/20 text-destructive'
     };
     return colors[role];
   };
@@ -120,13 +120,13 @@ export const BusinessStatsCard = ({
               
               {trend && (
                 <div className="flex items-center gap-1">
-                  {trend.direction === 'up' && <TrendingUp className="h-3 w-3 text-green-600" />}
-                  {trend.direction === 'down' && <TrendingDown className="h-3 w-3 text-red-600" />}
-                  {trend.direction === 'stable' && <div className="h-3 w-3 rounded-full bg-gray-400" />}
+                  {trend.direction === 'up' && <TrendingUp className="h-3 w-3 text-success" />}
+                  {trend.direction === 'down' && <TrendingDown className="h-3 w-3 text-destructive" />}
+                  {trend.direction === 'stable' && <div className="h-3 w-3 rounded-full bg-muted" />}
                   <span className={cn(
                     "text-xs font-medium",
-                    trend.direction === 'up' ? 'text-green-600' : 
-                    trend.direction === 'down' ? 'text-red-600' : 'text-gray-600'
+                    trend.direction === 'up' ? 'text-success' : 
+                    trend.direction === 'down' ? 'text-destructive' : 'text-muted-foreground'
                   )}>
                     {trend.value}
                   </span>
@@ -187,9 +187,9 @@ export const BusinessOrderCard = ({
 
   const getPriorityColor = () => {
     const colors = {
-      low: 'bg-gray-100 text-gray-600',
-      medium: 'bg-yellow-100 text-yellow-600',
-      high: 'bg-red-100 text-red-600'
+      low: 'bg-muted text-muted-foreground',
+      medium: 'bg-warning/20 text-warning',
+      high: 'bg-destructive/20 text-destructive'
     };
     return colors[priority];
   };
@@ -235,11 +235,11 @@ export const BusinessOrderCard = ({
               <StatusIcon className="h-3 w-3" />
               <Badge className={cn(
                 "text-xs px-2 py-0.5",
-                status === 'pending' && "bg-yellow-100 text-yellow-800 border-yellow-200",
-                status === 'approved' && "bg-green-100 text-green-800 border-green-200",
-                status === 'rejected' && "bg-red-100 text-red-800 border-red-200",
-                status === 'completed' && "bg-blue-100 text-blue-800 border-blue-200",
-                status === 'cancelled' && "bg-gray-100 text-gray-800 border-gray-200"
+                status === 'pending' && "bg-warning/20 text-warning border-warning/20",
+                status === 'approved' && "bg-success/20 text-success border-success/20",
+                status === 'rejected' && "bg-destructive/20 text-destructive border-destructive/20",
+                status === 'completed' && "bg-primary/20 text-primary border-primary/20",
+                status === 'cancelled' && "bg-muted text-muted-foreground border-muted"
               )}>
                 {status}
               </Badge>
@@ -604,8 +604,8 @@ export const BusinessLoadingSkeleton = ({
             <div className="flex items-center space-x-4">
               <Skeleton className="h-12 w-12 rounded-full" />
               <div className="space-y-2 flex-1">
-                <Skeleton className="h-4 w-[250px]" />
-                <Skeleton className="h-4 w-[200px]" />
+                <Skeleton className="h-4 w-full max-w-[250px] sm:w-[250px]" />
+                <Skeleton className="h-4 w-full max-w-[200px] sm:w-[200px]" />
               </div>
               <Skeleton className="h-8 w-20" />
             </div>

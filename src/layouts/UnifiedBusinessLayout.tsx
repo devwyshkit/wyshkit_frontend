@@ -40,7 +40,7 @@ const getRoleConfig = (role: "seller" | "admin" | "kam") => {
       title: "Seller Central",
       subtitle: "Manage your business",
       logo: "/wyshkit-seller-logo.png",
-      primaryColor: "bg-blue-600",
+      primaryColor: "bg-primary",
       navigation: [
         { icon: LayoutDashboard, label: "Dashboard", path: "/seller/dashboard" },
         { icon: Package, label: "Products", path: "/seller/products" },
@@ -53,7 +53,7 @@ const getRoleConfig = (role: "seller" | "admin" | "kam") => {
       title: "KAM Portal",
       subtitle: "Key Account Management",
       logo: "/wyshkit-business-logo.png",
-      primaryColor: "bg-purple-600",
+      primaryColor: "bg-secondary",
       navigation: [
         { icon: LayoutDashboard, label: "Dashboard", path: "/kam/dashboard" },
         { icon: Users, label: "Vendors", path: "/kam/vendors" },
@@ -66,7 +66,7 @@ const getRoleConfig = (role: "seller" | "admin" | "kam") => {
       title: "Admin Panel",
       subtitle: "Platform Management",
       logo: "/wyshkit-business-logo.png",
-      primaryColor: "bg-red-600",
+      primaryColor: "bg-destructive",
       navigation: [
         { icon: LayoutDashboard, label: "Dashboard", path: "/admin/dashboard" },
         { icon: Users, label: "Vendors", path: "/admin/vendor-management" },
@@ -117,7 +117,7 @@ export default function UnifiedBusinessLayout({ role }: UnifiedBusinessLayoutPro
             <div className="flex items-center gap-2">
               <Button size="icon" variant="ghost" className="h-8 w-8 relative">
                 <Bell className="h-4 w-4" />
-                <Badge className="absolute -top-1 -right-1 h-4 w-4 p-0 text-xs bg-red-500">3</Badge>
+                <Badge className="absolute -top-1 -right-1 h-4 w-4 p-0 text-xs bg-destructive">3</Badge>
               </Button>
               <Button size="icon" variant="ghost" className="h-8 w-8">
                 <User className="h-4 w-4" />
@@ -189,7 +189,7 @@ export default function UnifiedBusinessLayout({ role }: UnifiedBusinessLayoutPro
           <div className="flex items-center gap-2">
             <Button size="icon" variant="ghost" className="h-8 w-8 relative">
               <Bell className="h-4 w-4" />
-              <Badge className="absolute -top-1 -right-1 h-4 w-4 p-0 text-xs bg-red-500">3</Badge>
+              <Badge className="absolute -top-1 -right-1 h-4 w-4 p-0 text-xs bg-destructive">3</Badge>
             </Button>
             <Button size="icon" variant="ghost" className="h-8 w-8">
               <User className="h-4 w-4" />

@@ -129,9 +129,9 @@ const AdminKAMManagement = () => {
 
   const getPerformanceColor = (performance: string) => {
     switch (performance) {
-      case 'excellent': return 'bg-success/20 text-green-800';
-      case 'good': return 'bg-blue-100 text-blue-800';
-      case 'needs_attention': return 'bg-orange-100 text-orange-800';
+      case 'excellent': return 'bg-success/20 text-success';
+      case 'good': return 'bg-primary/20 text-primary';
+      case 'needs_attention': return 'bg-warning/20 text-warning';
       default: return 'bg-muted text-gray-800';
     }
   };
@@ -386,7 +386,7 @@ const AdminKAMManagement = () => {
                           <div 
                             className={`h-2 rounded-full ${
                               kam.assignedVendors > kam.monthlyTarget ? 'bg-destructive' : 
-                              kam.assignedVendors > kam.monthlyTarget * 0.8 ? 'bg-yellow-500' : 'bg-success'
+                              kam.assignedVendors > kam.monthlyTarget * 0.8 ? 'bg-accent' : 'bg-success'
                             }`}
                             style={{ width: `${Math.min((kam.assignedVendors / kam.monthlyTarget) * 100, 100)}%` }}
                           ></div>
