@@ -86,7 +86,7 @@ export const HorizontalScroll = ({
     }
   }, [children, cardType]);
 
-  const scrollTo = (direction: "left" | "right") => {
+  const scrollTo = useCallback((direction: "left" | "right") => {
     if (!scrollRef.current) return;
     
     const scrollAmount = scrollRef.current.clientWidth * 0.85;
@@ -98,7 +98,29 @@ export const HorizontalScroll = ({
       left: newScrollLeft,
       behavior: "smooth"
     });
-  };
+  }, [])
+  // Touch support for mobile scrolling
+  const handleTouchStart = useCallback((e) => {
+    const startX = e.touches[0].clientX;
+    const startScrollLeft = scrollRef.current?.scrollLeft || 0;
+    
+    const handleTouchMove = (e) => {
+      if (!scrollRef.current) return;
+      const currentX = e.touches[0].clientX;
+      const diffX = startX - currentX;
+      scrollRef.current.scrollLeft = startScrollLeft + diffX;
+    };
+    
+    const handleTouchEnd = () => {
+      document.removeEventListener('touchmove', handleTouchMove);
+      document.removeEventListener('touchend', handleTouchEnd);
+    };
+    
+    document.addEventListener('touchmove', handleTouchMove);
+    document.addEventListener('touchend', handleTouchEnd);
+  }, []);
+
+;
 
   useEffect(() => {
     checkScrollability();
@@ -164,6 +186,7 @@ export const HorizontalScroll = ({
       {/* Scrollable Container */}
       <div
         ref={scrollRef}
+        onTouchStart={handleTouchStart}
         className={cn(
           "flex overflow-x-auto scroll-smooth mobile-container-fix",
           "snap-x snap-mandatory",
@@ -181,7 +204,8 @@ export const HorizontalScroll = ({
           WebkitOverflowScrolling: "touch",
           scrollbarWidth: "none", 
           msOverflowStyle: "none",
-          scrollBehavior: "smooth"
+          scrollBehavior: "smooth",
+          overscrollBehaviorX: "contain"
         }}
         role="list"
         aria-label="Horizontal scroll content"

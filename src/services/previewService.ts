@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 interface PreviewItem {
   id: string;
@@ -24,16 +24,39 @@ export const usePreviewService = (): PreviewService => {
 
   useEffect(() => {
     // Load previews from localStorage or API
-    const savedPreviews = localStorage.getItem('previews');
-    if (savedPreviews) {
-      setPreviews(JSON.parse(savedPreviews));
+    try {
+      const savedPreviews = localStorage.getItem('previews');
+      if (savedPreviews) {
+        setPreviews(JSON.parse(savedPreviews));
+      }
+    } catch (error) {
+      console.warn('Failed to load previews from localStorage:', error);
+      // Continue with empty array
+      setPreviews([]);
     }
   }, []);
 
-  const savePreviews = (newPreviews: PreviewItem[]) => {
-    setPreviews(newPreviews);
-    localStorage.setItem('previews', JSON.stringify(newPreviews));
-  };
+  const savePreviews = useCallback((newPreviews: PreviewItem[]) => {
+    try {
+      setPreviews(newPreviews);
+      localStorage.setItem('previews', JSON.stringify(newPreviews));
+    } catch (error) {
+      console.warn('Failed to save previews to localStorage:', error);
+      // Fallback: just update state without localStorage
+      setPreviews(newPreviews);
+    }
+  }, [])
+  const clearPreviews = useCallback(() => {
+    try {
+      setPreviews([]);
+      localStorage.removeItem('previews');
+    } catch (error) {
+      console.warn('Failed to clear previews from localStorage:', error);
+      setPreviews([]);
+    }
+  }, []);
+
+;
 
   const getPreview = (id: string): PreviewItem | null => {
     return previews.find(preview => preview.id === id) || null;
@@ -75,7 +98,8 @@ export const usePreviewService = (): PreviewService => {
     addPreview,
     updatePreview,
     deletePreview,
-    searchPreviews
+    searchPreviews,
+    clearPreviews
   };
 };
 

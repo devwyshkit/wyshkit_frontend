@@ -247,6 +247,27 @@ All colors MUST be HSL. Visual-first approach with warm, gift-focused palette.
     overflow-x: hidden;
   }
   
+  
+  /* Horizontal Scroll Container Override */
+  .mobile-container-fix.horizontal-scroll,
+  .mobile-container-fix .horizontal-scroll {
+    overflow-x: auto !important;
+    overflow-x: overlay !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Ensure carousel containers can scroll */
+  .horizontal-scroll-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .horizontal-scroll-container::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Z-Index Utility Classes */
   .z-app-bar { z-index: 50; }
   .z-bottom-bar { z-index: 40; } 

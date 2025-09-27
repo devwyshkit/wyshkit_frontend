@@ -76,6 +76,19 @@ const getRoleConfig = (role: "seller" | "admin" | "kam") => {
       ]
     }
   };
+  const handleLogoClick = () => {
+    if (role === 'seller') {
+      navigate('/seller/dashboard');
+    } else if (role === 'kam') {
+      navigate('/kam/dashboard');
+    } else if (role === 'admin') {
+      navigate('/admin/dashboard');
+    } else {
+      navigate('/');
+    }
+  };
+
+
   
   return configs[role];
 };
@@ -88,12 +101,6 @@ export default function UnifiedBusinessLayout({ role }: UnifiedBusinessLayoutPro
   
   const config = getRoleConfig(role);
   const navigationItems = config.navigation;
-  
-  
-  const handleLogoClick = () => {
-    navigate(`/${role}/dashboard`);
-  };
-
 
   // Mobile Layout - Following Customer UI DLS
   if (isMobile) {
@@ -111,7 +118,17 @@ export default function UnifiedBusinessLayout({ role }: UnifiedBusinessLayoutPro
               <img 
                 src={config.logo} 
                 alt={config.title} 
-                className="w-10 h-10 rounded-xl object-contain"
+                className="w-10 h-10 rounded-xl object-contain cursor-pointer hover:opacity-80 transition-opacity"
+                onClick={handleLogoClick}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleLogoClick();
+                  }
+                }}
+                aria-label={`Go to ${config.title} dashboard`}
               />
               <div>
                 <p className="text-sm font-medium text-foreground">{config.title}</p>
@@ -166,7 +183,17 @@ export default function UnifiedBusinessLayout({ role }: UnifiedBusinessLayoutPro
             <img 
               src={config.logo} 
               alt={config.title} 
-              className="w-8 h-8 rounded-lg object-contain"
+              className="w-8 h-8 rounded-lg object-contain cursor-pointer hover:opacity-80 transition-opacity"
+              onClick={handleLogoClick}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleLogoClick();
+                }
+              }}
+              aria-label={`Go to ${config.title} dashboard`}
             />
             <div>
               <p className="text-sm font-medium text-foreground">{config.title}</p>
