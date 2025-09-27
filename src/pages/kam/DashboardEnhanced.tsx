@@ -330,7 +330,7 @@ const KAMDashboardEnhanced = () => {
                       <div className="text-right">
                         <p className="font-semibold">{vendor.revenue}</p>
                         <div className="flex items-center gap-1">
-                          <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+                          <Star className="h-3 w-3 fill-accent text-accent" />
                           <span className="text-sm">{vendor.rating}</span>
                         </div>
                         <Button size="sm" variant="outline" onClick={() => handleViewVendor(vendor.id)}>

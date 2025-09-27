@@ -143,7 +143,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     key={i}
                     className={cn(
                       "h-3 w-3",
-                      i < Math.floor(rating) ? "fill-yellow-400 text-yellow-400" : "text-gray-300"
+                      i < Math.floor(rating) ? "fill-accent text-accent" : "text-muted-foreground"
                     )}
                   />
                 ))}

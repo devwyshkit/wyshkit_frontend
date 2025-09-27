@@ -365,7 +365,7 @@ export const BusinessVendorCard = ({
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1">
-              <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+              <Star className="h-3 w-3 fill-accent text-accent" />
               <span className="text-sm font-medium">{rating}</span>
             </div>
             <div className="flex items-center gap-3 text-xs text-muted-foreground">

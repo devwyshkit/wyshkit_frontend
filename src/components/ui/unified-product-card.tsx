@@ -375,7 +375,7 @@ export const UnifiedProductCard = ({
               )}
             </div>
             <div className="flex items-center gap-1">
-              <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+              <Star className="h-3 w-3 fill-accent text-accent" />
               <span className="text-sm font-medium">{product.rating}</span>
               {variant !== 'modern' && (
                 <span className="text-xs text-muted-foreground">({product.reviewCount})</span>
@@ -396,7 +396,7 @@ export const UnifiedProductCard = ({
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <div className="flex items-center gap-1">
                 <span>{product.vendor.name}</span>
-                <Star className="h-2 w-2 fill-yellow-400 text-yellow-400" />
+                <Star className="h-2 w-2 fill-accent text-accent" />
                 <span>{product.vendor.rating}</span>
               </div>
               <div className="flex items-center gap-1">

@@ -24,7 +24,7 @@ const StatsCard = ({ icon: Icon, label, value, trend, format = "number", color =
             <span className="text-2xl font-semibold">{value}</span>
             <div className="flex">
               {[...Array(5)].map((_, i) => (
-                <span key={i} className={`text-sm ${i < Math.floor(Number(value)) ? 'text-yellow-400' : 'text-gray-300'}`}>
+                <span key={i} className={`text-sm ${i < Math.floor(Number(value)) ? 'text-accent' : 'text-muted-foreground'}`}>
                   ★
                 </span>
               ))}
