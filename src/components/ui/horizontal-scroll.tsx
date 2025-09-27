@@ -188,7 +188,7 @@ export const HorizontalScroll = ({
         ref={scrollRef}
         onTouchStart={handleTouchStart}
         className={cn(
-          "flex overflow-x-auto scroll-smooth mobile-container-fix",
+          "flex overflow-x-auto scroll-smooth mobile-container-fix horizontal-scroll-container",
           "snap-x snap-mandatory",
           "[&>*]:snap-align-start",
           snapAlign === "center" && "[&>*]:snap-align-center",

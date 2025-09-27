@@ -194,7 +194,7 @@ const DashboardEnhanced = () => {
   ];
 
   const handleOrderAction = (orderId: string, action: string) => {
-    console.log(`${action} order:`, orderId);
+    // TODO: Implement order action functionality
   };
 
   const handleViewOrder = (orderId: string) => {
@@ -228,7 +228,9 @@ const DashboardEnhanced = () => {
             <GlobalSearch
               value={searchQuery}
               onChange={setSearchQuery}
-              onSearch={(query) => console.log('Search:', query)}
+              onSearch={(query) => {
+            // TODO: Implement search functionality
+          }}
               placeholder="Search orders, products, customers..."
               context="seller"
               variant="business"

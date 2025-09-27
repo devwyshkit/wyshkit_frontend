@@ -68,7 +68,7 @@ const KAMSettings = () => {
   });
 
   const handleSave = () => {
-    console.log('Saving KAM settings...');
+    // TODO: Implement KAM settings save functionality
   };
 
   return (

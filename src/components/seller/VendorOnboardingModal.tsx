@@ -233,7 +233,7 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
                         </div>
                       ) : (
                         <div className="space-y-2">
-                          <FileText className="h-12 w-12 mx-auto text-gray-400" />
+                          <FileText className="h-12 w-12 mx-auto text-muted-foreground" />
                           <p className="font-medium">Upload GST Certificate</p>
                           <p className="text-sm text-muted-foreground">PDF, JPG, PNG up to 10MB</p>
                         </div>
@@ -274,7 +274,7 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
                         </div>
                       ) : (
                         <div className="space-y-2">
-                          <CreditCard className="h-12 w-12 mx-auto text-gray-400" />
+                          <CreditCard className="h-12 w-12 mx-auto text-muted-foreground" />
                           <p className="font-medium">Upload PAN Card</p>
                           <p className="text-sm text-muted-foreground">PDF, JPG, PNG up to 10MB</p>
                         </div>
@@ -308,7 +308,7 @@ const VendorOnboardingModal = ({ isOpen, onClose, onComplete }: VendorOnboarding
                     />
                     <label htmlFor="shop-upload" className="cursor-pointer">
                       <div className="space-y-2">
-                        <Camera className="h-12 w-12 mx-auto text-gray-400" />
+                        <Camera className="h-12 w-12 mx-auto text-muted-foreground" />
                         <p className="font-medium">Upload Shop Photo</p>
                         <p className="text-sm text-muted-foreground">Clear photo of your business premises</p>
                       </div>

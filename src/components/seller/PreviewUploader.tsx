@@ -110,8 +110,8 @@ const PreviewUploader = ({ orderId, onUpload, onCancel }: PreviewUploaderProps) 
           ) : (
             <div className="text-center">
               <div className="flex justify-center gap-2 mb-2">
-                <Upload className="h-6 w-6 text-gray-400" />
-                <Camera className="h-6 w-6 text-gray-400" />
+                <Upload className="h-6 w-6 text-muted-foreground" />
+                <Camera className="h-6 w-6 text-muted-foreground" />
               </div>
               <p className="text-sm text-muted-foreground mb-2">
                 Drop image here or browse

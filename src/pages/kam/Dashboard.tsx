@@ -133,7 +133,7 @@ const Dashboard = () => {
   ];
 
   const handleTaskAction = (taskId: string, action: string) => {
-    console.log(`${action} task:`, taskId);
+    // TODO: Implement task action functionality
     // Handle task actions
   };
 
